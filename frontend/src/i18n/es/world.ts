@@ -16,7 +16,7 @@ export default {
     places: 'sitios',
   },
   search: {
-    placePlaceholder: 'Buscar ciudad o sitio para añadir…',
+    addCity: 'Añadir ciudad o sitio',
     countryPlaceholder: 'Marcar países visitados…',
     addCountries: 'Añadir país | Añadir {n} países',
   },
@@ -68,6 +68,8 @@ export default {
     allCountries: 'Todos los países',
     anySource: 'Cualquier origen',
     anyYear: 'Cualquier año',
+    anyContinent: 'Cualquier continente',
+    countriesOnly: 'Solo países',
     fromTrips: 'De viajes',
     manual: 'Añadidos a mano',
     searchPlaceholder: 'Filtrar por nombre, nota o viaje…',
@@ -100,6 +102,8 @@ export default {
     editNote: 'Editar nota',
     cityCount: 'ninguna ciudad | 1 ciudad dentro | {n} ciudades dentro',
     regionCount: 'ninguna región | 1 región marcada | {n} regiones marcadas',
+    hideDetails: 'Ocultar ciudades y sitios',
+    showDetails: 'Mostrar ciudades y sitios',
   },
   mark: {
     hint: 'ponle fecha si te acuerdas',
@@ -107,6 +111,8 @@ export default {
   form: {
     addTitle: 'Añadir al mapa',
     editTitle: 'Editar lugar',
+    searchLocation: 'Buscar ubicación',
+    searchLocationPlaceholder: 'Escribe una ciudad o sitio…',
     name: 'Nombre',
     kind: 'Tipo',
     country: 'País',

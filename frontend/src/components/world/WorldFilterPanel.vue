@@ -6,6 +6,7 @@ import InputText from 'primevue/inputtext'
 import MultiSelect from 'primevue/multiselect'
 import CountrySelect from '../ui/CountrySelect.vue'
 import type { WorldFilterState } from '../../utils/worldGrouping'
+import { CONTINENT_KEYS, CONTINENT_ORDER } from '../../continents'
 
 // Filtros del diario (mismo patrón que ExpenseFilterPanel: recibe el estado
 // reactivo y lo muta; las opciones que dependen de los datos vienen dadas).
@@ -16,9 +17,10 @@ const props = defineProps<{
   /** años con entradas, del más reciente al más antiguo */
   yearOptions: { value: number; label: string }[]
   activeFilterCount: number
+  countriesOnly: boolean
 }>()
 
-defineEmits<{ clear: [] }>()
+defineEmits<{ clear: []; 'update:countriesOnly': [value: boolean] }>()
 
 const { t } = useI18n()
 
@@ -33,6 +35,10 @@ const sourceFilterOptions = computed(() => [
   { value: 'auto', label: t('world.filters.fromTrips') },
   { value: 'manual', label: t('world.filters.manual') },
 ])
+
+const continentFilterOptions = computed(() =>
+  CONTINENT_ORDER.map((value) => ({ value, label: t(CONTINENT_KEYS[value]) })),
+)
 
 const filters = computed(() => props.filters)
 </script>
@@ -63,6 +69,15 @@ const filters = computed(() => props.filters)
       class="flex-1 min-w-menu sm:flex-none sm:w-52"
     />
     <MultiSelect
+      v-model="filters.continents"
+      :options="continentFilterOptions"
+      optionLabel="label"
+      optionValue="value"
+      :placeholder="t('world.filters.anyContinent')"
+      :maxSelectedLabels="1"
+      class="flex-1 min-w-menu sm:flex-none sm:w-48"
+    />
+    <MultiSelect
       v-model="filters.sources"
       :options="sourceFilterOptions"
       optionLabel="label"
@@ -79,6 +94,14 @@ const filters = computed(() => props.filters)
       :placeholder="t('world.filters.anyYear')"
       :maxSelectedLabels="2"
       class="flex-1 min-w-menu sm:flex-none sm:w-40"
+    />
+    <Button
+      :label="t('world.filters.countriesOnly')"
+      icon="pi pi-flag"
+      :severity="countriesOnly ? 'primary' : 'secondary'"
+      :outlined="!countriesOnly"
+      size="small"
+      @click="$emit('update:countriesOnly', !countriesOnly)"
     />
     <Button
       v-if="activeFilterCount"

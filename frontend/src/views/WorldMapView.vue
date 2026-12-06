@@ -28,7 +28,6 @@ import {
   emptyWorldFilters,
   filterWorldPlaces,
   groupByCountry,
-  inferCountryCode,
   sortCountryGroups,
   worldStats,
 } from '../utils/worldGrouping'
@@ -59,10 +58,12 @@ const sortableView = computed(() => viewMode.value !== 'map')
 // filtros (colapsados bajo el botón "Filtros", como en el home)
 const filters = reactive(emptyWorldFilters())
 const showFilters = ref(false)
-const activeFilterCount = computed(() => countWorldFilters(filters))
+const countriesOnly = ref(false)
+const activeFilterCount = computed(() => countWorldFilters(filters) + (countriesOnly.value ? 1 : 0))
 
 function clearFilters() {
   Object.assign(filters, emptyWorldFilters())
+  countriesOnly.value = false
 }
 
 
@@ -75,7 +76,6 @@ const yearFilterOptions = computed(() => {
 })
 
 // alta
-const searchValue = ref<string | GeocodeResult>('')
 const addCountryCodes = ref<string[]>([])
 const addingCountry = ref(false)
 
@@ -87,7 +87,10 @@ const showDialog = ref(false)
 onMounted(() => store.load().then(() => mapPanel.value?.fitAll()))
 
 const filtered = computed(() => filterWorldPlaces(store.items, filters))
-const groups = computed(() => sortCountryGroups(groupByCountry(filtered.value), sortDesc.value))
+const listItems = computed(() =>
+  countriesOnly.value ? filtered.value.filter((place) => place.kind === 'country') : filtered.value,
+)
+const groups = computed(() => sortCountryGroups(groupByCountry(listItems.value), sortDesc.value))
 const stats = computed(() => worldStats(store.items))
 // la cronología muestra los años con lo que pasa el filtro y marca con un hueco
 // lo que se queda fuera (así la línea no miente sobre lo que hubo)
@@ -117,16 +120,9 @@ function flyTo(place: WorldPlace) {
 
 // ---- alta desde el buscador ----
 
-function onGeocodeSelect(result: GeocodeResult) {
-  const r = result
+function openNewPlace() {
   editing.value = null
-  prefill.value = {
-    name: r.display_name.split(',')[0].trim(),
-    kind: 'city',
-    lat: r.lat,
-    lon: r.lon,
-    country_code: inferCountryCode(r.display_name),
-  }
+  prefill.value = null
   showDialog.value = true
 }
 
@@ -284,10 +280,9 @@ function bulkDelete() {
 
     <WorldAddBar
       v-model:codes="addCountryCodes"
-      v-model:search="searchValue"
       :markedCountryCodes="markedCountryCodes"
       :adding="addingCountry"
-      @geocode-select="onGeocodeSelect"
+      @add-city="openNewPlace"
       @add="addCountries"
     />
 
@@ -327,7 +322,9 @@ function bulkDelete() {
             :journalCountryCodes="journalCountryCodes"
             :yearOptions="yearFilterOptions"
             :activeFilterCount="activeFilterCount"
+            :countriesOnly="countriesOnly"
             @clear="clearFilters"
+            @update:countriesOnly="countriesOnly = $event"
           />
         </div>
       </CollapsePanel>
@@ -390,7 +387,7 @@ function bulkDelete() {
         :groups="groups"
         :selectedId="selectedId"
         :empty="!store.loading && !store.items.length"
-        :noMatch="!!store.items.length && !filtered.length"
+        :noMatch="!!store.items.length && !listItems.length"
         :lockedCodes="lockedCodes"
         @fly-to="flyTo"
         @edit="openEdit"

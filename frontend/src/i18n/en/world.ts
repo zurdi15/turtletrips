@@ -16,7 +16,7 @@ export default {
     places: 'places',
   },
   search: {
-    placePlaceholder: 'Search for a city or place to add…',
+    addCity: 'Add city or place',
     countryPlaceholder: 'Mark countries as visited…',
     addCountries: 'Add country | Add {n} countries',
   },
@@ -68,6 +68,8 @@ export default {
     allCountries: 'All countries',
     anySource: 'Any source',
     anyYear: 'Any year',
+    anyContinent: 'Any continent',
+    countriesOnly: 'Countries only',
     fromTrips: 'From trips',
     manual: 'Added by hand',
     searchPlaceholder: 'Filter by name, note or trip…',
@@ -100,6 +102,8 @@ export default {
     editNote: 'Edit note',
     cityCount: 'no cities | 1 city inside | {n} cities inside',
     regionCount: 'no regions | 1 region marked | {n} regions marked',
+    hideDetails: 'Hide cities and places',
+    showDetails: 'Show cities and places',
   },
   mark: {
     hint: 'add the date if you remember it',
@@ -107,6 +111,8 @@ export default {
   form: {
     addTitle: 'Add to the map',
     editTitle: 'Edit place',
+    searchLocation: 'Search location',
+    searchLocationPlaceholder: 'Type a city or place…',
     name: 'Name',
     kind: 'Type',
     country: 'Country',

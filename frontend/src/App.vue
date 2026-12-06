@@ -5,6 +5,7 @@ import Toast from 'primevue/toast'
 import ConfirmDialog from 'primevue/confirmdialog'
 import AppNav from './components/app/AppNav.vue'
 import AppBottomNav from './components/app/AppBottomNav.vue'
+import BackToTopButton from './components/ui/BackToTopButton.vue'
 import { useMediaQuery } from './composables/useMediaQuery'
 import { AUTH_ROUTES } from './router'
 
@@ -60,6 +61,7 @@ function onViewBeforeEnter() {
     <Transition name="tt-fade">
       <AppBottomNav v-if="navVisible && !isDesktop" />
     </Transition>
+    <BackToTopButton />
     <Toast position="bottom-right" />
     <ConfirmDialog class="w-full max-w-md mx-4" />
   </div>

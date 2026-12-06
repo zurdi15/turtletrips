@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import AutoComplete from 'primevue/autocomplete'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import Select from 'primevue/select'
@@ -12,6 +13,8 @@ import UploadButton from '../ui/UploadButton.vue'
 import type { WorldPlace, WorldPlaceKind } from '../../api/types'
 import { intlLocale } from '../../i18n'
 import { displayName } from '../../utils/worldGrouping'
+import { inferCountryCode } from '../../utils/worldGrouping'
+import { useGeocodeSearch } from '../../composables/useGeocode'
 import { visitMonths, visitYears } from '../../utils/worldDates'
 import ImageFramer from '../ui/ImageFramer.vue'
 import type { Focus } from '../../utils/imageFocus'
@@ -51,6 +54,8 @@ const formCountry = ref<string | null>(null)
 // cuándo se visitó (opcional, retroactivo): alimenta las estadísticas anuales
 const formYear = ref<number | null>(null)
 const formMonth = ref<number | null>(null)
+const searchValue = ref<string | null>(null)
+const { results: geoResults, loading: geoLoading, search: geoSearch } = useGeocodeSearch()
 
 const kindOptions = computed(() => [
   { value: 'city', label: t('world.kind.city') },
@@ -64,6 +69,15 @@ const kindOptions = computed(() => [
 ])
 
 const noCountryOption = computed(() => ({ value: null, label: t('world.noCountry') }))
+
+function onGeocodeSelect(event: { value: { display_name: string; lat: number; lon: number } }) {
+  const result = event.value
+  formName.value = result.display_name.split(',')[0].trim()
+  formLat.value = result.lat
+  formLon.value = result.lon
+  formCountry.value = inferCountryCode(result.display_name)
+  searchValue.value = null
+}
 
 // ---- postal (solo países ya guardados; se sube al momento) ----
 
@@ -130,6 +144,7 @@ const { saving, save } = useFormDialog({
       photoUrl.value = null
       photoFocus.value = { x: 0.5, y: 0.5 }
     }
+    searchValue.value = null
   },
   validate: () => (formName.value.trim() ? null : t('world.form.nameRequired')),
   submit() {
@@ -164,6 +179,18 @@ const { saving, save } = useFormDialog({
     :saveLabel="place ? t('common.actions.save') : t('common.actions.add')"
     @save="save"
   >
+    <FormField :label="t('world.form.searchLocation')">
+      <AutoComplete
+        v-model="searchValue"
+        :suggestions="geoResults"
+        optionLabel="display_name"
+        :placeholder="t('world.form.searchLocationPlaceholder')"
+        :loading="geoLoading"
+        class="w-full [&_input]:w-full"
+        @complete="(event) => geoSearch(event.query)"
+        @item-select="onGeocodeSelect"
+      />
+    </FormField>
     <FormField :label="t('world.form.name')" required>
       <InputText v-model="formName" autofocus />
     </FormField>

@@ -1,4 +1,5 @@
 import type { WorldPlace, WorldPlaceKind } from '../api/types'
+import { CONTINENT_BY_CODE, type ContinentKey } from '../continents'
 import { COUNTRIES, countryName, flagEmoji } from '../countries'
 import { intlLocale } from '../i18n'
 
@@ -34,11 +35,12 @@ export interface WorldFilterState {
   kinds: WorldPlaceKind[]
   sources: ('auto' | 'manual')[]
   countries: string[] // códigos ISO
+  continents: ContinentKey[]
   years: number[] // años de visita
 }
 
 export function emptyWorldFilters(): WorldFilterState {
-  return { searchText: '', kinds: [], sources: [], countries: [], years: [] }
+  return { searchText: '', kinds: [], sources: [], countries: [], continents: [], years: [] }
 }
 
 export function countWorldFilters(f: WorldFilterState): number {
@@ -47,6 +49,7 @@ export function countWorldFilters(f: WorldFilterState): number {
     (f.kinds.length ? 1 : 0) +
     (f.sources.length ? 1 : 0) +
     (f.countries.length ? 1 : 0) +
+    (f.continents.length ? 1 : 0) +
     (f.years.length ? 1 : 0)
   )
 }
@@ -57,6 +60,8 @@ export function filterWorldPlaces(items: WorldPlace[], f: WorldFilterState): Wor
     if (f.sources.length && !f.sources.includes(p.auto ? 'auto' : 'manual')) return false
     if (f.countries.length && !(p.country_code && f.countries.includes(p.country_code)))
       return false
+    const continent = p.country_code ? CONTINENT_BY_CODE.get(p.country_code) : undefined
+    if (f.continents.length && (!continent || !f.continents.includes(continent))) return false
     if (f.years.length && !(p.visited_year != null && f.years.includes(p.visited_year)))
       return false
     if (f.searchText) {

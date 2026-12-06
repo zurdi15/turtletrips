@@ -15,6 +15,7 @@ export default {
     filters: 'Filters',
     more: 'More actions',
     changeColor: 'Change color',
+    backToTop: 'Back to top',
   },
   nav: {
     trips: 'Trips',

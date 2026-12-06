@@ -16,6 +16,7 @@ export default {
     filters: 'Filtros',
     more: 'Más acciones',
     changeColor: 'Cambiar color',
+    backToTop: 'Volver arriba',
   },
   // navegación principal (AppNav)
   nav: {

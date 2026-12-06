@@ -33,6 +33,7 @@ const props = defineProps<{
 const emit = defineEmits<{ edit: [place: WorldPlace] }>()
 
 const selectedId = defineModel<number | null>('selectedId', { default: null })
+const showDetailMarkers = ref(true)
 
 const tiles = useMapTiles()
 const { centerFor } = useCountryCenter()
@@ -250,6 +251,7 @@ onBeforeUnmount(() => {
 const markers = computed(() => {
   const list: { place: WorldPlace; pos: [number, number] }[] = []
   for (const place of props.places) {
+    if (!showDetailMarkers.value && place.kind !== 'country') continue
     // con sus regiones abiertas, la bandera del país sobra y encima roba el
     // clic de la región que tiene debajo (markerPane 600 > overlayPane 400)
     if (place.kind === 'country' && place.country_code && regionCountries.value.has(place.country_code)) continue
@@ -433,6 +435,16 @@ defineExpose({ flyTo, fitAll })
         </LCircleMarker>
       </template>
     </LMap>
+    <Button
+      class="absolute top-2 right-2 z-map-overlay"
+      :icon="showDetailMarkers ? 'pi pi-eye-slash' : 'pi pi-eye'"
+      severity="secondary"
+      outlined
+      rounded
+      :aria-label="$t(showDetailMarkers ? 'world.map.hideDetails' : 'world.map.showDetails')"
+      v-tooltip.bottom="$t(showDetailMarkers ? 'world.map.hideDetails' : 'world.map.showDetails')"
+      @click="showDetailMarkers = !showDetailMarkers"
+    />
     <!-- países con regiones a la vista: arriba a la derecha porque el control
          de zoom ocupa la izquierda y la ficha sale por abajo -->
     <div

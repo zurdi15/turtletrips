@@ -95,6 +95,9 @@ describe('filterWorldPlaces', () => {
     expect(filterWorldPlaces(items, f)[0].name).toBe('Sevilla')
     f.countries = ['ES', 'JP']
     expect(filterWorldPlaces(items, f)).toHaveLength(2)
+    f.countries = []
+    f.continents = ['europe']
+    expect(filterWorldPlaces(items, f)).toHaveLength(1)
   })
 
   it('countWorldFilters cuenta un punto por grupo activo, no por valor', () => {
@@ -107,6 +110,8 @@ describe('filterWorldPlaces', () => {
     f.searchText = 'kioto'
     f.years = [2020]
     expect(countWorldFilters(f)).toBe(3)
+    f.continents = ['asia']
+    expect(countWorldFilters(f)).toBe(4)
   })
 
   it('busca en nombre traducido, nota y viaje de origen', () => {
