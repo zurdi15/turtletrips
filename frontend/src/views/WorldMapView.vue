@@ -334,7 +334,7 @@ function bulkDelete() {
       v-if="viewMode === 'map'"
       ref="mapPanel"
       v-model:selectedId="selectedId"
-      :places="filtered"
+      :places="listItems"
       :diary="store.items"
       :showEmptyHint="!store.loading && !store.items.length"
       @edit="openEdit"
