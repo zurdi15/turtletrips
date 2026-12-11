@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-183 -190 366 366" aria-label="Turtle Trips">
-  <!-- Favicon = la tortuga del README (docs/assets/logo.svg). La tinta del cuerpo
-       sigue el esquema de color del sistema, como el <picture> del README; la
-       placa verde es fija. Los PNG del manifest (pwa/apple/maskable) son la
-       baldosa verde con la tortuga blanca: la pantalla de inicio necesita fondo. -->
-  <style>
-    .tt-body { fill: #0F172A; }
-    @media (prefers-color-scheme: dark) { .tt-body { fill: #E2E8F0; } }
-  </style>
-  <defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- La tortuga del README sobre el cuadrado redondeado verde claro que
+       comparten las apps de la casa. -->
+  <rect width="512" height="512" rx="98" fill="#d6f5e3"/>
+  <g transform="translate(256 256) scale(1.12) translate(-256 -256)">
+    <g transform="translate(256 263)">
+<defs>
     <mask id="tt-fav-scutes">
       <rect x="-183" y="-190" width="366" height="366" fill="white" />
       <ellipse cx="0" cy="18" rx="94" ry="106" fill="none" stroke="black" stroke-width="10" />
@@ -23,7 +20,7 @@
     </mask>
   </defs>
   <g mask="url(#tt-fav-scutes)">
-    <g class="tt-body">
+    <g fill="#0F172A">
       <ellipse cx="0" cy="0" rx="62" ry="23" transform="translate(-94,-62) rotate(40)" />
       <ellipse cx="0" cy="0" rx="62" ry="23" transform="translate(94,-62) rotate(-40)" />
       <ellipse cx="0" cy="0" rx="44" ry="18" transform="translate(-72,102) rotate(-45)" />
@@ -35,4 +32,7 @@
     </g>
   </g>
   <polygon points="0,-23 35.5,-2.5 35.5,38.5 0,59 -35.5,38.5 -35.5,-2.5" fill="#10B981" />
+
+    </g>
+  </g>
 </svg>
