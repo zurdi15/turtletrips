@@ -79,7 +79,9 @@ async function submit() {
     <Button
       v-if="session.sso"
       data-testid="sso-btn"
-      :label="t('auth.sso.button')"
+      label="SSO"
+      icon="pi pi-sign-in"
+      :aria-label="t('auth.sso.button')"
       :outlined="session.passwordLogin"
       :loading="redirecting"
       @click="startSso"

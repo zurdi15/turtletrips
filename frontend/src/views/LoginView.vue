@@ -33,7 +33,7 @@ watch(
 )
 
 const title = computed(() =>
-  mode.value === 'bootstrap' ? t('auth.bootstrap.title') : t('auth.login.title'),
+  mode.value === 'bootstrap' ? t('auth.bootstrap.title') : 'Turtle Trips',
 )
 const subtitle = computed(() =>
   mode.value === 'bootstrap' ? undefined : t('auth.login.subtitle'),
