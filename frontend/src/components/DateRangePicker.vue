@@ -141,7 +141,7 @@ function onDayHover(meta: CalendarDay) {
   <div ref="wrapEl" class="grid grid-cols-2 gap-2">
     <button
       type="button"
-      class="flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-surface w-full text-left transition-colors focus:outline-none border-line hover:border-line-strong"
+      class="flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-surface w-full text-left transition-colors focus:outline-none border-line-strong hover:border-ink-faint"
       :class="{ '!border-emerald-500 ring-1 !ring-emerald-500': open && active === 'start' }"
       @click="openFor('start', $event)"
     >
@@ -160,7 +160,7 @@ function onDayHover(meta: CalendarDay) {
     </button>
     <button
       type="button"
-      class="flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-surface w-full text-left transition-colors focus:outline-none border-line hover:border-line-strong"
+      class="flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-surface w-full text-left transition-colors focus:outline-none border-line-strong hover:border-ink-faint"
       :class="{ '!border-emerald-500 ring-1 !ring-emerald-500': open && active === 'end' }"
       @click="openFor('end', $event)"
     >

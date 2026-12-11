@@ -2,6 +2,7 @@ import { createApp, watch } from 'vue'
 import { createPinia } from 'pinia'
 import PrimeVue from 'primevue/config'
 import Aura from '@primeuix/themes/aura'
+import { definePreset } from '@primeuix/themes'
 import ToastService from 'primevue/toastservice'
 import ConfirmationService from 'primevue/confirmationservice'
 import Tooltip from 'primevue/tooltip'
@@ -18,6 +19,7 @@ import { primevueEn } from './locale/en'
 import { i18n, initLocale, type AppLocale } from './i18n'
 import { initTheme } from './composables/useTheme'
 import { setUnauthorizedHandler } from './api/client'
+import { PRIMEVUE_DARK_SURFACE } from './theme'
 import { useSessionStore } from './stores/session'
 
 // anti-flash: el último tema/idioma conocidos (localStorage) hasta que
@@ -30,13 +32,17 @@ const PRIMEVUE_LOCALES: Record<AppLocale, typeof primevueEs> = {
   en: primevueEn,
 }
 
+const preset = definePreset(Aura, {
+  semantic: { colorScheme: { dark: { surface: PRIMEVUE_DARK_SURFACE } } },
+})
+
 const app = createApp(App)
 app.use(createPinia())
 app.use(router)
 app.use(i18n)
 app.use(PrimeVue, {
   theme: {
-    preset: Aura,
+    preset,
     options: { darkModeSelector: '.tt-dark' },
   },
   locale: PRIMEVUE_LOCALES[i18n.global.locale.value as AppLocale],

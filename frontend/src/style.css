@@ -34,7 +34,7 @@
   --tt-ink: theme('colors.slate.700');
   --tt-ink-secondary: theme('colors.slate.600');
   --tt-ink-muted: theme('colors.slate.500');
-  --tt-ink-faint: theme('colors.slate.400'); /* invariante entre modos */
+  --tt-ink-faint: theme('colors.slate.400');
   --tt-ink-disabled: theme('colors.slate.300');
   /* acentos por rol de dominio */
   --tt-brand: theme('colors.emerald.600');
@@ -144,23 +144,26 @@ body.p-overflow-hidden {
    superficie y funcionan sobre cualquier fondo (tarjeta o página). */
 html.tt-dark {
   color-scheme: dark;
-  --tt-page-bg: theme('colors.slate.900');
-  --tt-surface: theme('colors.slate.800');
-  --tt-surface-soft: #162032; /* entre slate-800 y 900, fuera de paleta a propósito */
-  --tt-surface-muted: theme('colors.slate.700');
-  --tt-surface-strong: theme('colors.slate.700');
-  --tt-surface-hover: rgb(51 65 85 / 0.4); /* slate-700/40 */
-  --tt-line: theme('colors.slate.700');
-  --tt-line-subtle: rgb(51 65 85 / 0.6);
-  --tt-line-faint: rgb(51 65 85 / 0.4);
-  --tt-line-strong: theme('colors.slate.600');
-  --tt-ink-strong: theme('colors.slate.50');
-  --tt-ink-heading: theme('colors.slate.100');
-  --tt-ink: theme('colors.slate.200');
-  --tt-ink-secondary: theme('colors.slate.300');
-  --tt-ink-muted: theme('colors.slate.400');
-  /* --tt-ink-faint no cambia */
-  --tt-ink-disabled: theme('colors.slate.600');
+  /* casi negro y sin tinte, como el resto de apps; la rampa slate es azulada
+     y se queda solo para el modo claro. En rgb() porque no hay escalón de
+     Tailwind a estas alturas */
+  --tt-page-bg: rgb(12 12 14);
+  --tt-surface: rgb(20 20 23);
+  --tt-surface-soft: rgb(16 16 18); /* entre la página y la tarjeta */
+  --tt-surface-muted: rgb(31 31 35);
+  --tt-surface-strong: rgb(42 42 47);
+  --tt-surface-hover: rgb(63 63 70 / 0.35); /* zinc-700/35 */
+  --tt-line: rgb(38 38 42);
+  --tt-line-subtle: rgb(38 38 42 / 0.7);
+  --tt-line-faint: rgb(38 38 42 / 0.5);
+  --tt-line-strong: rgb(56 56 62);
+  --tt-ink-strong: theme('colors.zinc.50');
+  --tt-ink-heading: theme('colors.zinc.100');
+  --tt-ink: theme('colors.zinc.200');
+  --tt-ink-secondary: theme('colors.zinc.300');
+  --tt-ink-muted: theme('colors.zinc.400');
+  --tt-ink-faint: rgb(134 134 142); /* zinc-500 se perdía en los textos pequeños */
+  --tt-ink-disabled: theme('colors.zinc.600');
   --tt-brand: theme('colors.emerald.400');
   --tt-brand-strong: theme('colors.emerald.300');
   --tt-brand-tint: color-mix(in srgb, var(--p-primary-color) 18%, transparent);
@@ -187,7 +190,7 @@ html.tt-dark {
   --tt-cal-page-bg: transparent;
   --tt-cal-ink: var(--tt-ink-secondary);
   --tt-cal-ink-strong: var(--tt-ink);
-  --tt-chart-grid: rgb(51 65 85 / 0.6);
+  --tt-chart-grid: rgb(63 63 70 / 0.5);
   --tt-range-inrange-bg: color-mix(in srgb, var(--p-primary-900) 55%, transparent);
   --tt-range-inrange-text: var(--p-primary-200);
   --tt-trip-span-bg: color-mix(in srgb, var(--p-primary-400) 12%, transparent);

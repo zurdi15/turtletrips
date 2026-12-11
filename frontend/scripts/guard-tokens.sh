@@ -18,8 +18,8 @@ check() {
   fi
 }
 
-# hex fuera de theme.ts (excepciones: --tt-surface-soft en style.css, logo svg)
-check "sin hex fuera de theme.ts" '^(?!.*--tt-surface-soft).*#[0-9a-fA-F]{3,8}\b' src -P \
+# hex fuera de theme.ts (excepción: logo svg)
+check "sin hex fuera de theme.ts" '#[0-9a-fA-F]{3,8}\b' src -P \
   --glob '!**/theme.ts' --glob '!*.test.ts' --glob '!**/assets/**'
 
 # la rampa slate solo puede aparecer en la allowlist (fondos sobre fotos)

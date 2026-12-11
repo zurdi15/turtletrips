@@ -72,14 +72,14 @@ export const WORLD_CHOROPLETH = {
   strokeDark: colors.emerald[300],
   /** países sin visitar: solo un borde tenue, sin relleno */
   idleStroke: colors.slate[400],
-  idleStrokeDark: colors.slate[500],
+  idleStrokeDark: colors.zinc[600],
   /** división interna sin marcar: un punto más oscura que la de países, o se
    *  pierde sobre el beige de la cartografía */
   regionStroke: colors.slate[500],
-  regionStrokeDark: colors.slate[400],
+  regionStrokeDark: colors.zinc[500],
   /** territorios sin código ISO (Kosovo, Somalilandia) o fuera de la app */
   noData: colors.slate[300],
-  noDataDark: colors.slate[600],
+  noDataDark: colors.zinc[700],
 }
 
 /** marcadores de reservas (mapa del viaje y eventos del calendario) */
@@ -105,3 +105,22 @@ export const STATS_NEW_COLOR = colors.emerald[500]
 
 /** serie temporal de la vista de gráficos de gastos */
 export const CHART_LINE_COLOR = colors.sky[500]
+
+/**
+ * Superficies oscuras de PrimeVue (diálogos, campos, desplegables): los mismos
+ * grises sin tinte que los tokens `--tt-*` de style.css.
+ */
+export const PRIMEVUE_DARK_SURFACE = {
+  0: colors.white,
+  50: colors.zinc[50],
+  100: colors.zinc[100],
+  200: colors.zinc[200],
+  300: colors.zinc[300],
+  400: colors.zinc[400],
+  500: colors.zinc[500],
+  600: 'rgb(82 82 91)',
+  700: 'rgb(56 56 62)',
+  800: 'rgb(31 31 35)',
+  900: 'rgb(20 20 23)',
+  950: 'rgb(12 12 14)',
+}
