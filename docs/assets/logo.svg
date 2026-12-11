@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 -200 360 360" aria-label="Turtle Trips">
-  <!-- La tortuga del lockup (docs/assets/lockup-*.svg), sola: marca para README y docs. -->
-  <defs>
-    <mask id="tt-logo-scutes">
-      <rect x="-180" y="-200" width="360" height="360" fill="white" />
-      <!-- anillo que separa caparazón de cabeza/aletas/cola -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- La tortuga del README sobre el cuadrado redondeado verde claro que
+       comparten las apps de la casa. -->
+  <rect width="512" height="512" rx="98" fill="#d6f5e3"/>
+  <g transform="translate(256 256) scale(1.12) translate(-256 -256)">
+    <g transform="translate(256 263)">
+<defs>
+    <mask id="tt-fav-scutes">
+      <rect x="-183" y="-190" width="366" height="366" fill="white" />
       <ellipse cx="0" cy="18" rx="94" ry="106" fill="none" stroke="black" stroke-width="10" />
-      <!-- hueco hexagonal centrado en el centro del caparazón (0,18), R=50 -->
       <polygon points="0,-32 43.3,-7 43.3,43 0,68 -43.3,43 -43.3,-7" fill="black" />
-      <!-- surcos radiales desde cada vértice hasta el anillo -->
       <g stroke="black" stroke-width="10" stroke-linecap="round">
         <line x1="0" y1="-32" x2="0" y2="-88" />
         <line x1="43.3" y1="-7" x2="83.7" y2="-30.3" />
@@ -18,7 +19,7 @@
       </g>
     </mask>
   </defs>
-  <g mask="url(#tt-logo-scutes)">
+  <g mask="url(#tt-fav-scutes)">
     <g fill="#0F172A">
       <ellipse cx="0" cy="0" rx="62" ry="23" transform="translate(-94,-62) rotate(40)" />
       <ellipse cx="0" cy="0" rx="62" ry="23" transform="translate(94,-62) rotate(-40)" />
@@ -30,6 +31,8 @@
       <ellipse cx="0" cy="18" rx="94" ry="106" />
     </g>
   </g>
-  <!-- placa verde: mismo hexágono a R=41, centrado en (0,18) -->
   <polygon points="0,-23 35.5,-2.5 35.5,38.5 0,59 -35.5,38.5 -35.5,-2.5" fill="#10B981" />
+
+    </g>
+  </g>
 </svg>

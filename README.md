@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img src="docs/assets/logo.svg" width="96" alt="Turtle Trips logo" />
-  </picture>
+  <img src="docs/assets/logo.svg" width="96" alt="Turtle Trips logo" />
 </p>
 
 <h1 align="center">Turtle Trips</h1>
@@ -13,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/zurdi15/turtletrips/actions/workflows/ci.yml"><img src="https://github.com/zurdi15/turtletrips/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-  <a href="https://github.com/zurdi15/turtletrips/releases"><img src="https://img.shields.io/github/v/release/zurdi15/turtletrips?sort=semver&amp;color=orange" alt="Release" /></a>
+  <a href="https://github.com/zurdi15/turtletrips/tags"><img src="https://img.shields.io/github/v/tag/zurdi15/turtletrips?sort=semver&amp;label=release&amp;color=orange" alt="Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/zurdi15/turtletrips" alt="License" /></a>
 </p>
 
@@ -34,6 +31,7 @@ Turtle Trips is a **self-hosted, multi-user** app to plan your trips: manage you
 - **Packing templates** — reusable, per traveler: visible to your whole family and appliable to any bag you can edit; each template is edited only by its owner (kids' templates are managed by the whole family).
 - **Links board** — a per-trip tab for loose links (candidate hotels, the visa website, that eSIM blog post…) with notes, grouped into drag & drop blocks.
 - **Multi-user with login** — session cookies with no secrets to configure, per-user theme and language stored in the database, and a profile page (name, color, photo, password). The admin-only Travelers page is the single hub for people: travelers grouped by family with everything inline — manage families, move travelers and handle accounts (a new account can claim an existing virtual traveler).
+- **Single sign-on** — optional login through any OpenID Connect provider, next to or instead of passwords.
 - **World map** — a per-family journal of visited countries, cities and places that **fills itself in** from finished trips where the family took part, and lets you add everything from before the app by hand.
 - **ES/EN** — full Spanish and English UI, switchable from Settings.
 - **PWA** — installable, with app-shell precaching and basic offline support.
