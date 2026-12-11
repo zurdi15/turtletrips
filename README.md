@@ -94,6 +94,7 @@ All settings are environment variables with the `TT_` prefix.
 | `TT_OIDC_CLIENT_ID` | — | Client id registered in the provider (confidential client, PKCE S256, redirect URI `<TT_PUBLIC_URL>/api/v1/auth/oidc/callback`) |
 | `TT_OIDC_CLIENT_SECRET` | — | Client secret |
 | `TT_PUBLIC_URL` | — | External URL of the app |
+| `TT_OIDC_LOGOUT_URL` | — | Where signing out goes, to end the provider session too (Authelia: `https://<authelia>/logout?rd=<TT_PUBLIC_URL>`) |
 | `TT_PASSWORD_LOGIN` | `true` | Set to `false` to leave SSO as the only way in (ignored without SSO) |
 | `TT_SERVE_STATIC` | `true` | Serve the SPA (disable only in dev) |
 

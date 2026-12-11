@@ -2,6 +2,7 @@ import logging
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -205,7 +206,14 @@ def logout(request: Request, response: Response, db: Session = Depends(get_db)):
     token = request.cookies.get(SESSION_COOKIE)
     if token:
         revoke_session(db, token)
-    clear_session_cookie(response)
+    settings = get_settings()
+    if not (settings.oidc_enabled and settings.oidc_logout_url):
+        clear_session_cookie(response)
+        return None
+    # 200 con destino en vez del 204: queda cerrar la sesión del proveedor
+    goodbye = JSONResponse({"redirect": settings.oidc_logout_url})
+    clear_session_cookie(goodbye)
+    return goodbye
 
 
 @router.get("/auth/me", response_model=MeRead)

@@ -106,8 +106,7 @@ function go(to: string) {
 
 async function logout() {
   menu.value?.hide()
-  await session.logout()
-  router.push({ name: 'login' })
+  if (!(await session.logout())) router.push({ name: 'login' })
 }
 </script>
 

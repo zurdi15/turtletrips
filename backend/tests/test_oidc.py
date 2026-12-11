@@ -104,3 +104,18 @@ def test_solo_sso_cierra_el_login_por_contrasena(make_client):
     assert client.get("/api/v1/auth/status").json()["password_login"] is False
     credentials = {"username": ADMIN["username"], "password": ADMIN["password"]}
     assert client.post("/api/v1/auth/login", json=credentials).status_code == 403
+
+
+def test_salir_dice_donde_cerrar_la_sesion_del_proveedor(make_client, monkeypatch):
+    client = make_client(TT_OIDC_LOGOUT_URL="https://sso.example.com/logout")
+    bootstrap(client)
+    resp = client.post("/api/v1/auth/logout")
+    assert resp.status_code == 200
+    assert resp.json() == {"redirect": "https://sso.example.com/logout"}
+    assert client.get("/api/v1/auth/me").status_code == 401
+
+
+def test_sin_url_de_salida_el_logout_se_queda_como_estaba(make_client):
+    client = make_client()
+    bootstrap(client)
+    assert client.post("/api/v1/auth/logout").status_code == 204

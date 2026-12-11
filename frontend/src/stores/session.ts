@@ -108,9 +108,11 @@ export const useSessionStore = defineStore('session', () => {
     loaded.value = true
   }
 
-  async function logout() {
+  /** true si la página se va al proveedor para cerrar también su sesión */
+  async function logout(): Promise<boolean> {
+    let redirect: string | undefined
     try {
-      await api.post('/auth/logout')
+      redirect = (await api.post<{ redirect?: string } | undefined>('/auth/logout'))?.redirect
     } catch {
       /* la sesión local se limpia igual */
     }
@@ -124,6 +126,9 @@ export const useSessionStore = defineStore('session', () => {
         /* sin SW (dev) */
       }
     }
+    if (!redirect) return false
+    window.location.assign(redirect)
+    return true
   }
 
   async function updateSettings(patch: SettingsInput) {
