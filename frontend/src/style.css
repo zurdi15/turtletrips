@@ -58,8 +58,8 @@
   --tt-nature-tint: theme('colors.teal.50');
   --tt-nature-tint-hover: rgb(240 253 250 / 0.5); /* teal-50/50 */
   /* placeholder degradado de tarjetas sin imagen */
-  --tt-media-ph-start: theme('colors.sky.100');
-  --tt-media-ph-end: theme('colors.indigo.100');
+  --tt-media-ph-start: theme('colors.emerald.100');
+  --tt-media-ph-end: theme('colors.teal.200');
   /* calendario / gráficas / selector de rango (asimétricos por modo) */
   --tt-cal-today: var(--p-primary-50);
   --tt-cal-page-bg: theme('colors.white');
@@ -184,8 +184,8 @@ html.tt-dark {
   --tt-nature-strong: theme('colors.teal.300');
   --tt-nature-tint: rgb(19 78 74 / 0.5); /* teal-900/50 */
   --tt-nature-tint-hover: rgb(19 78 74 / 0.3);
-  --tt-media-ph-start: theme('colors.sky.900');
-  --tt-media-ph-end: theme('colors.indigo.900');
+  --tt-media-ph-start: theme('colors.emerald.800');
+  --tt-media-ph-end: theme('colors.emerald.950');
   --tt-cal-today: rgb(14 165 233 / 0.12); /* sky-500/12 */
   --tt-cal-page-bg: transparent;
   --tt-cal-ink: var(--tt-ink-secondary);

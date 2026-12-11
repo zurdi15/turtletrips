@@ -20,9 +20,9 @@ defineProps<{ trip: Trip; image: string | null }>()
         :focus-x="trip.cover_url ? trip.cover_focus_x : null"
         :focus-y="trip.cover_url ? trip.cover_focus_y : null"
       />
-      <div v-else class="h-56 bg-gradient-to-br from-sky-700 to-indigo-900" />
+      <div v-else class="h-56 bg-gradient-to-br from-emerald-600 to-emerald-950" />
       <div
-        class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"
+        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
       />
       <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white">
         <div class="flex items-end justify-between gap-3 sm:gap-4 flex-wrap">
