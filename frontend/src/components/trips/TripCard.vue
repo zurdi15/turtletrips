@@ -24,7 +24,7 @@ defineProps<{ trip: Trip; image: string | null }>()
         />
         <div
           v-else
-          class="w-full h-full flex items-center justify-center text-4xl bg-gradient-to-br from-media-ph-start to-media-ph-end"
+          class="w-full h-full flex items-center justify-center text-4xl bg-linear-to-br from-media-ph-start to-media-ph-end"
         >
           <template v-if="trip.countries.length">
             {{ trip.countries.map(flagEmoji).join(' ') }}

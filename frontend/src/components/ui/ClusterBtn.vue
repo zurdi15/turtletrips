@@ -28,7 +28,7 @@ const activeIndex = computed(() => props.options.findIndex((o) => o.value === mo
     <span
       v-if="activeIndex >= 0"
       aria-hidden="true"
-      class="tt-cluster-pill absolute top-1 bottom-1 left-1 rounded-md bg-surface shadow-sm"
+      class="tt-cluster-pill absolute top-1 bottom-1 left-1 rounded-md bg-surface shadow-xs"
       :style="{
         width: `calc((100% - 0.5rem) / ${options.length})`,
         transform: `translateX(${activeIndex * 100}%)`,

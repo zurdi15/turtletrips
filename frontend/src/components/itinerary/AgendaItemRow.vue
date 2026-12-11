@@ -96,11 +96,11 @@ defineEmits<{ edit: []; remove: [] }>()
         />
         <!-- la duración multi-día en su propia línea: junto al título quedaba raro en móvil -->
         <div v-if="item.end_day && item.end_day > item.day" class="mt-1">
-          <span class="text-xs px-1.5 py-0.5 rounded bg-nature-tint text-nature-strong">
+          <span class="text-xs px-1.5 py-0.5 rounded-sm bg-nature-tint text-nature-strong">
             {{ $t('itinerary.agenda.rangeBadge', { n: rangeNights(item) + 1, date: fmtDayShort(item.end_day) }) }}
           </span>
         </div>
-        <p v-if="item.notes" class="text-xs text-ink-faint whitespace-pre-line break-words">{{ item.notes }}</p>
+        <p v-if="item.notes" class="text-xs text-ink-faint whitespace-pre-line wrap-break-word">{{ item.notes }}</p>
       </div>
       <RowActions v-if="!readonly" @edit="$emit('edit')" @remove="$emit('remove')" />
     </div>

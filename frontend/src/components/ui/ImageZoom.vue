@@ -163,13 +163,13 @@ defineExpose({ openFrom, close })
       <!-- el fundido es SOLO del fondo: el clon va opaco desde el primer frame -->
       <div ref="backdropEl" class="absolute inset-0 bg-black/70" :class="{ invisible: !ready }" />
       <!-- blanco stock a propósito: papel de postal, invariante al modo oscuro -->
-      <div ref="cardEl" class="relative rounded bg-white p-1.5 shadow-lift" :class="{ invisible: !ready }">
+      <div ref="cardEl" class="relative rounded-sm bg-white p-1.5 shadow-lift" :class="{ invisible: !ready }">
         <img
           ref="imgEl"
           :src="src ?? undefined"
           :alt="alt"
           :style="size ?? undefined"
-          class="tt-lightbox-img block rounded-sm object-cover"
+          class="tt-lightbox-img block rounded-xs object-cover"
         />
       </div>
     </div>

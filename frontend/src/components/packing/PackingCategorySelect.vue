@@ -39,7 +39,7 @@ const selectPt = {
     context.option?.value === NEW_CATEGORY
       ? {
           class:
-            "relative mb-2 !overflow-visible !text-primary after:content-[''] after:absolute after:-inset-x-1 after:-bottom-1 after:border-b after:border-line",
+            "relative mb-2 overflow-visible! text-primary! after:content-[''] after:absolute after:-inset-x-1 after:-bottom-1 after:border-b after:border-line",
         }
       : {},
 }
@@ -94,7 +94,7 @@ async function create() {
       :size="size"
       :placeholder="t('packing.categorySelect.namePlaceholder')"
       :aria-label="t('packing.categorySelect.namePlaceholder')"
-      class="w-full min-w-0 !pr-16"
+      class="w-full min-w-0 pr-16!"
       @keydown.enter.prevent.stop="create"
       @keydown.esc.prevent.stop="creating = false"
     />

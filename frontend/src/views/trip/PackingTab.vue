@@ -491,7 +491,7 @@ async function saveTemplate() {
           :disabled="!reordering || !canEditActive"
           ghost-class="opacity-40"
           tag="ul"
-          class="min-h-[2.25rem]"
+          class="min-h-9"
           @end="persistOrder"
         >
           <template #item="{ element }">

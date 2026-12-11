@@ -383,7 +383,7 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
                 :disabled="!reordering || !canEditDetail"
                 ghost-class="opacity-40"
                 tag="ul"
-                class="min-h-[2rem]"
+                class="min-h-8"
                 @end="persistOrder"
               >
                 <template #item="{ element }">

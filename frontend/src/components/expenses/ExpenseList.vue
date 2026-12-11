@@ -123,7 +123,7 @@ const { rowClass } = useRowFlash({
           <!-- izquierda: título, fecha y categoría -->
           <div class="min-w-0">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="text-sm text-ink break-words min-w-0">{{ entry.row.description }}</span>
+              <span class="text-sm text-ink wrap-break-word min-w-0">{{ entry.row.description }}</span>
               <EntityLink
                 v-if="receiptIds?.has(entry.row.id)"
                 type="attachment"
@@ -187,7 +187,7 @@ const { rowClass } = useRowFlash({
                agolpaba en un churro de líneas cortas -->
           <p
             v-if="entry.row.notes"
-            class="col-span-3 mt-2 text-xs text-ink-faint break-words"
+            class="col-span-3 mt-2 text-xs text-ink-faint wrap-break-word"
           >
             {{ entry.row.notes }}
           </p>

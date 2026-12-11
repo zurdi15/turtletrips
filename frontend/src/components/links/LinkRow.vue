@@ -37,7 +37,7 @@ defineEmits<{ edit: []; remove: [] }>()
             {{ link.title }}
           </span>
           <span
-            class="inline-flex items-center gap-1 text-2xs text-ink-faint truncate max-w-full sm:max-w-[14rem]"
+            class="inline-flex items-center gap-1 text-2xs text-ink-faint truncate max-w-full sm:max-w-56"
           >
             <i class="mdi mdi-open-in-new" />
             {{ linkHost(link.url) }}

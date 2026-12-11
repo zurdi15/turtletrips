@@ -161,7 +161,7 @@ const {
         :options="categoryOptions"
         optionLabel="label"
         optionValue="value"
-        class="flex-1 min-w-[10rem] sm:order-3"
+        class="flex-1 min-w-40 sm:order-3"
       />
       <ClusterBtn
         v-model="filterVisited"

@@ -58,6 +58,6 @@ onMounted(() => {
       @load="loaded = true"
       @error="failed = true"
     />
-    <Skeleton v-if="!loaded && !failed" width="100%" height="100%" class="!absolute inset-0" />
+    <Skeleton v-if="!loaded && !failed" width="100%" height="100%" class="absolute! inset-0" />
   </div>
 </template>

@@ -130,7 +130,7 @@ function rowClass(row: Attachment): string {
           :href="store.downloadUrl(att.id, true)"
           target="_blank"
           rel="noopener"
-          class="flex-1 min-w-0 text-sm font-medium text-ink break-words hover:text-info hover:underline"
+          class="flex-1 min-w-0 text-sm font-medium text-ink wrap-break-word hover:text-info hover:underline"
         >
           {{ att.original_name }}
         </a>

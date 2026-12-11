@@ -141,7 +141,7 @@ function confirmDeletePhoto() {
     <div v-if="!expanded && hasContent" class="px-4 pb-4 flex items-start gap-4">
       <p
         v-if="entry?.text"
-        class="flex-1 min-w-0 text-sm text-ink-secondary leading-relaxed whitespace-pre-line break-words"
+        class="flex-1 min-w-0 text-sm text-ink-secondary leading-relaxed whitespace-pre-line wrap-break-word"
       >
         {{ entry.text }}
       </p>
@@ -149,14 +149,14 @@ function confirmDeletePhoto() {
       <button
         v-if="entry?.photo_url"
         type="button"
-        class="ml-auto shrink-0 w-32 sm:w-44 rotate-1 rounded bg-white p-0.5 shadow-lift flex cursor-zoom-in"
+        class="ml-auto shrink-0 w-32 sm:w-44 rotate-1 rounded-sm bg-white p-0.5 shadow-lift flex cursor-zoom-in"
         @click="zoom?.openFrom($event.currentTarget as HTMLElement)"
       >
         <img
           :src="entry.photo_url"
           :alt="t('itinerary.journal.postcard')"
           loading="lazy"
-          class="block w-full h-24 sm:h-32 rounded-sm object-cover"
+          class="block w-full h-24 sm:h-32 rounded-xs object-cover"
           :style="{ objectPosition: focusStyle(entry.photo_focus_x, entry.photo_focus_y) }"
         />
       </button>

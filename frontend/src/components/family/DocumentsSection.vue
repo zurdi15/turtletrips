@@ -105,7 +105,7 @@ function remove(doc: Document) {
               :href="store.downloadUrl(doc.id, true)"
               target="_blank"
               rel="noopener"
-              class="flex-1 min-w-0 text-sm text-ink break-words hover:text-info hover:underline"
+              class="flex-1 min-w-0 text-sm text-ink wrap-break-word hover:text-info hover:underline"
             >
               {{ doc.original_name }}
             </a>

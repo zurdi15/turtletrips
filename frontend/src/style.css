@@ -1,6 +1,94 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: var(--p-primary-color);
+  --color-page: var(--tt-page-bg);
+
+  --color-surface: var(--tt-surface);
+  --color-surface-soft: var(--tt-surface-soft);
+  --color-surface-muted: var(--tt-surface-muted);
+  --color-surface-strong: var(--tt-surface-strong);
+  --color-surface-hover: var(--tt-surface-hover);
+
+  --color-line: var(--tt-line);
+  --color-line-subtle: var(--tt-line-subtle);
+  --color-line-faint: var(--tt-line-faint);
+  --color-line-strong: var(--tt-line-strong);
+
+  --color-ink: var(--tt-ink);
+  --color-ink-strong: var(--tt-ink-strong);
+  --color-ink-heading: var(--tt-ink-heading);
+  --color-ink-secondary: var(--tt-ink-secondary);
+  --color-ink-muted: var(--tt-ink-muted);
+  --color-ink-faint: var(--tt-ink-faint);
+  --color-ink-disabled: var(--tt-ink-disabled);
+
+  --color-brand: var(--tt-brand);
+  --color-brand-strong: var(--tt-brand-strong);
+  --color-brand-tint: var(--tt-brand-tint);
+  --color-brand-tint-strong: var(--tt-brand-tint-strong);
+
+  --color-info: var(--tt-info);
+  --color-info-strong: var(--tt-info-strong);
+  --color-info-tint: var(--tt-info-tint);
+  --color-info-tint-strong: var(--tt-info-tint-strong);
+  --color-info-edge: var(--tt-info-edge);
+
+  --color-lodging: var(--tt-lodging);
+  --color-lodging-strong: var(--tt-lodging-strong);
+  --color-lodging-tint: var(--tt-lodging-tint);
+  --color-lodging-tint-strong: var(--tt-lodging-tint-strong);
+
+  --color-warn: var(--tt-warn);
+  --color-warn-strong: var(--tt-warn-strong);
+  --color-warn-tint: var(--tt-warn-tint);
+  --color-warn-tint-strong: var(--tt-warn-tint-strong);
+
+  --color-nature-strong: var(--tt-nature-strong);
+  --color-nature-tint: var(--tt-nature-tint);
+  --color-nature-tint-hover: var(--tt-nature-tint-hover);
+
+  --color-media-ph-start: var(--tt-media-ph-start);
+  --color-media-ph-end: var(--tt-media-ph-end);
+
+  --text-2xs: 0.6875rem;
+  --text-3xs: 0.625rem;
+  --text-4xs: 0.5rem;
+
+  --radius-card: var(--tt-radius-card);
+
+  --shadow-lift: var(--tt-shadow-lift);
+  --shadow-marker: var(--tt-shadow-marker);
+
+  --ease-spring: var(--tt-ease-spring);
+  --ease-bounce: var(--tt-ease-bounce);
+
+  --min-width-menu: 9rem;
+
+  --container-note: 16rem;
+
+  --z-index-header: 40;
+  --z-index-map-overlay: 500;
+  --z-index-lightbox: 1200;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 /* ---------------------------------------------------------------------------
    Tokens de diseño (--tt-*): única fuente de verdad de color/movimiento/forma.
@@ -17,52 +105,52 @@
 :root,
 .tt-print-light {
   /* superficies */
-  --tt-page-bg: theme('colors.slate.50');
-  --tt-surface: theme('colors.white');
-  --tt-surface-soft: theme('colors.slate.50');
-  --tt-surface-muted: theme('colors.slate.100');
-  --tt-surface-strong: theme('colors.slate.200');
-  --tt-surface-hover: theme('colors.slate.50');
+  --tt-page-bg: var(--color-slate-50);
+  --tt-surface: var(--color-white);
+  --tt-surface-soft: var(--color-slate-50);
+  --tt-surface-muted: var(--color-slate-100);
+  --tt-surface-strong: var(--color-slate-200);
+  --tt-surface-hover: var(--color-slate-50);
   /* bordes / anillos */
-  --tt-line: theme('colors.slate.200');
-  --tt-line-subtle: theme('colors.slate.100');
-  --tt-line-faint: theme('colors.slate.50');
-  --tt-line-strong: theme('colors.slate.300');
+  --tt-line: var(--color-slate-200);
+  --tt-line-subtle: var(--color-slate-100);
+  --tt-line-faint: var(--color-slate-50);
+  --tt-line-strong: var(--color-slate-300);
   /* texto (rampa slate 900→300) */
-  --tt-ink-strong: theme('colors.slate.900');
-  --tt-ink-heading: theme('colors.slate.800');
-  --tt-ink: theme('colors.slate.700');
-  --tt-ink-secondary: theme('colors.slate.600');
-  --tt-ink-muted: theme('colors.slate.500');
-  --tt-ink-faint: theme('colors.slate.400');
-  --tt-ink-disabled: theme('colors.slate.300');
+  --tt-ink-strong: var(--color-slate-900);
+  --tt-ink-heading: var(--color-slate-800);
+  --tt-ink: var(--color-slate-700);
+  --tt-ink-secondary: var(--color-slate-600);
+  --tt-ink-muted: var(--color-slate-500);
+  --tt-ink-faint: var(--color-slate-400);
+  --tt-ink-disabled: var(--color-slate-300);
   /* acentos por rol de dominio */
-  --tt-brand: theme('colors.emerald.600');
-  --tt-brand-strong: theme('colors.emerald.700');
+  --tt-brand: var(--color-emerald-600);
+  --tt-brand-strong: var(--color-emerald-700);
   --tt-brand-tint: var(--p-primary-50);
-  --tt-brand-tint-strong: theme('colors.emerald.100');
-  --tt-info: theme('colors.sky.600'); /* transporte, links */
-  --tt-info-strong: theme('colors.sky.700');
-  --tt-info-tint: theme('colors.sky.50');
-  --tt-info-tint-strong: theme('colors.sky.100');
-  --tt-info-edge: theme('colors.sky.200');
-  --tt-lodging: theme('colors.violet.600');
-  --tt-lodging-strong: theme('colors.violet.700');
-  --tt-lodging-tint: theme('colors.violet.50');
-  --tt-lodging-tint-strong: theme('colors.violet.100');
-  --tt-warn: theme('colors.amber.600'); /* fondo común, avisos */
-  --tt-warn-strong: theme('colors.amber.700');
-  --tt-warn-tint: theme('colors.amber.50');
-  --tt-warn-tint-strong: theme('colors.amber.100');
-  --tt-nature-strong: theme('colors.teal.700');
-  --tt-nature-tint: theme('colors.teal.50');
+  --tt-brand-tint-strong: var(--color-emerald-100);
+  --tt-info: var(--color-sky-600); /* transporte, links */
+  --tt-info-strong: var(--color-sky-700);
+  --tt-info-tint: var(--color-sky-50);
+  --tt-info-tint-strong: var(--color-sky-100);
+  --tt-info-edge: var(--color-sky-200);
+  --tt-lodging: var(--color-violet-600);
+  --tt-lodging-strong: var(--color-violet-700);
+  --tt-lodging-tint: var(--color-violet-50);
+  --tt-lodging-tint-strong: var(--color-violet-100);
+  --tt-warn: var(--color-amber-600); /* fondo común, avisos */
+  --tt-warn-strong: var(--color-amber-700);
+  --tt-warn-tint: var(--color-amber-50);
+  --tt-warn-tint-strong: var(--color-amber-100);
+  --tt-nature-strong: var(--color-teal-700);
+  --tt-nature-tint: var(--color-teal-50);
   --tt-nature-tint-hover: rgb(240 253 250 / 0.5); /* teal-50/50 */
   /* placeholder degradado de tarjetas sin imagen */
-  --tt-media-ph-start: theme('colors.emerald.100');
-  --tt-media-ph-end: theme('colors.teal.200');
+  --tt-media-ph-start: var(--color-emerald-100);
+  --tt-media-ph-end: var(--color-teal-200);
   /* calendario / gráficas / selector de rango (asimétricos por modo) */
   --tt-cal-today: var(--p-primary-50);
-  --tt-cal-page-bg: theme('colors.white');
+  --tt-cal-page-bg: var(--color-white);
   --tt-cal-ink: var(--p-text-color);
   --tt-cal-ink-strong: var(--p-text-color);
   --tt-chart-grid: rgb(226 232 240 / 0.8);
@@ -73,7 +161,7 @@
   --tt-trip-span-bg: color-mix(in srgb, var(--p-primary-500) 8%, transparent);
   --tt-trip-span-line: color-mix(in srgb, var(--p-primary-500) 45%, transparent);
   --tt-range-preview-bg: color-mix(in srgb, var(--p-primary-500) 55%, transparent);
-  --tt-range-preview-text: theme('colors.white');
+  --tt-range-preview-text: var(--color-white);
   /* movimiento */
   --tt-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   /* muelle con rebote: se pasa de largo y vuelve — para los indicadores que
@@ -91,7 +179,7 @@
   --tt-stagger-step: 40ms; /* cascada estándar (tope 8 pasos) */
   --tt-stagger-step-dense: 25ms; /* cascada densa de filas de tabla (tope 11) */
   /* forma */
-  --tt-radius-card: theme('borderRadius.xl');
+  --tt-radius-card: var(--radius-xl);
   --tt-shadow-lift: 0 10px 24px -14px rgb(15 23 42 / 0.35);
   --tt-shadow-marker: 0 1px 4px rgb(0 0 0 / 0.45);
   --tt-shadow-flag: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4));
@@ -157,35 +245,35 @@ html.tt-dark {
   --tt-line-subtle: rgb(38 38 42 / 0.7);
   --tt-line-faint: rgb(38 38 42 / 0.5);
   --tt-line-strong: rgb(56 56 62);
-  --tt-ink-strong: theme('colors.zinc.50');
-  --tt-ink-heading: theme('colors.zinc.100');
-  --tt-ink: theme('colors.zinc.200');
-  --tt-ink-secondary: theme('colors.zinc.300');
-  --tt-ink-muted: theme('colors.zinc.400');
+  --tt-ink-strong: var(--color-zinc-50);
+  --tt-ink-heading: var(--color-zinc-100);
+  --tt-ink: var(--color-zinc-200);
+  --tt-ink-secondary: var(--color-zinc-300);
+  --tt-ink-muted: var(--color-zinc-400);
   --tt-ink-faint: rgb(134 134 142); /* zinc-500 se perdía en los textos pequeños */
-  --tt-ink-disabled: theme('colors.zinc.600');
-  --tt-brand: theme('colors.emerald.400');
-  --tt-brand-strong: theme('colors.emerald.300');
+  --tt-ink-disabled: var(--color-zinc-600);
+  --tt-brand: var(--color-emerald-400);
+  --tt-brand-strong: var(--color-emerald-300);
   --tt-brand-tint: color-mix(in srgb, var(--p-primary-color) 18%, transparent);
   --tt-brand-tint-strong: rgb(6 78 59 / 0.6); /* emerald-900/60 */
-  --tt-info: theme('colors.sky.400');
-  --tt-info-strong: theme('colors.sky.300');
+  --tt-info: var(--color-sky-400);
+  --tt-info-strong: var(--color-sky-300);
   --tt-info-tint: rgb(12 74 110 / 0.45); /* sky-900/45 */
   --tt-info-tint-strong: rgb(12 74 110 / 0.45);
   --tt-info-edge: rgb(12 74 110 / 0.8);
-  --tt-lodging: theme('colors.violet.400');
-  --tt-lodging-strong: theme('colors.violet.300');
+  --tt-lodging: var(--color-violet-400);
+  --tt-lodging-strong: var(--color-violet-300);
   --tt-lodging-tint: rgb(76 29 149 / 0.35); /* violet-900/35 */
   --tt-lodging-tint-strong: rgb(76 29 149 / 0.35);
-  --tt-warn: theme('colors.amber.400');
-  --tt-warn-strong: theme('colors.amber.300');
+  --tt-warn: var(--color-amber-400);
+  --tt-warn-strong: var(--color-amber-300);
   --tt-warn-tint: rgb(120 53 15 / 0.35); /* amber-900/35 */
   --tt-warn-tint-strong: rgb(120 53 15 / 0.35);
-  --tt-nature-strong: theme('colors.teal.300');
+  --tt-nature-strong: var(--color-teal-300);
   --tt-nature-tint: rgb(19 78 74 / 0.5); /* teal-900/50 */
   --tt-nature-tint-hover: rgb(19 78 74 / 0.3);
-  --tt-media-ph-start: theme('colors.emerald.800');
-  --tt-media-ph-end: theme('colors.emerald.950');
+  --tt-media-ph-start: var(--color-emerald-800);
+  --tt-media-ph-end: var(--color-emerald-950);
   --tt-cal-today: rgb(14 165 233 / 0.12); /* sky-500/12 */
   --tt-cal-page-bg: transparent;
   --tt-cal-ink: var(--tt-ink-secondary);
@@ -258,8 +346,8 @@ body {
    página y el grupo se difumina; en oscuro sí contrasta. Se sube a slate-200
    solo en claro — el chip de la opción activa sigue siendo blanco. */
 html:not(.tt-dark) .p-selectbutton .p-togglebutton {
-  background: theme('colors.slate.200');
-  border-color: theme('colors.slate.200');
+  background: var(--color-slate-200);
+  border-color: var(--color-slate-200);
 }
 
 /* QuantityStepper (− n +): número estrecho y botones algo más finos que los
@@ -851,12 +939,12 @@ html:not(.tt-dark) .p-selectbutton .p-togglebutton {
   color: var(--tt-range-inrange-text);
 }
 .tt-range-panel .p-datepicker-day:has(.tt-sel-day-first) {
-  border-start-start-radius: theme('borderRadius.lg');
-  border-end-start-radius: theme('borderRadius.lg');
+  border-start-start-radius: var(--radius-lg);
+  border-end-start-radius: var(--radius-lg);
 }
 .tt-range-panel .p-datepicker-day:has(.tt-sel-day-last) {
-  border-start-end-radius: theme('borderRadius.lg');
-  border-end-end-radius: theme('borderRadius.lg');
+  border-start-end-radius: var(--radius-lg);
+  border-end-end-radius: var(--radius-lg);
 }
 .tt-range-panel .p-datepicker-day:has(.tt-sel-day-open-top) {
   border-start-start-radius: 0;
@@ -879,7 +967,7 @@ html:not(.tt-dark) .p-selectbutton .p-togglebutton {
 .tt-range-panel .p-datepicker-day:not(.p-disabled):hover:has(.tt-range-end) {
   /* los extremos van en primary-500 pleno en ambos modos */
   background: var(--p-primary-500);
-  color: theme('colors.white');
+  color: var(--color-white);
 }
 .tt-range-panel .p-datepicker-day:has(.tt-range-preview),
 .tt-range-panel .p-datepicker-day:not(.p-disabled):hover:has(.tt-range-preview) {
@@ -908,13 +996,13 @@ td.p-datepicker-day-cell:has(.tt-trip-day) {
 /* los topes: el primer día cierra por la izquierda y el último por la derecha */
 td.p-datepicker-day-cell:has(.tt-trip-day-first) {
   --tt-span-left: inset 1px 0 0 var(--tt-trip-span-line);
-  border-start-start-radius: theme('borderRadius.lg');
-  border-end-start-radius: theme('borderRadius.lg');
+  border-start-start-radius: var(--radius-lg);
+  border-end-start-radius: var(--radius-lg);
 }
 td.p-datepicker-day-cell:has(.tt-trip-day-last) {
   --tt-span-right: inset -1px 0 0 var(--tt-trip-span-line);
-  border-start-end-radius: theme('borderRadius.lg');
-  border-end-end-radius: theme('borderRadius.lg');
+  border-start-end-radius: var(--radius-lg);
+  border-end-end-radius: var(--radius-lg);
 }
 /* la casilla de arriba (o de abajo) también es del viaje: se quita la línea y
    las semanas dejan de ser franjas sueltas para formar UN área */
@@ -942,7 +1030,7 @@ td.p-datepicker-day-cell:has(.tt-trip-day-open-bottom) {
    Aquí se rescata SOLO el tamaño 4xs (el chevron de las notas de gastos):
    arreglarlo para todos los tamaños encogería de golpe media app. */
 .pi.text-4xs {
-  font-size: theme('fontSize.4xs');
+  font-size: var(--text-4xs);
 }
 
 /* ---------------------------------------------------------------------------
@@ -966,7 +1054,7 @@ td.p-datepicker-day-cell:has(.tt-trip-day-open-bottom) {
   }
   html,
   body {
-    background: theme('colors.white');
+    background: var(--color-white);
   }
   /* el mapa es una imagen: nunca debe partirse ni desbordar la caja */
   .leaflet-container {

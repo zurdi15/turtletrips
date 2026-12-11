@@ -59,7 +59,7 @@ const groupSelectPt = {
     context.option?.value === NEW_GROUP
       ? {
           class:
-            "relative mb-2 !overflow-visible !text-primary after:content-[''] after:absolute after:-inset-x-1 after:-bottom-1 after:border-b after:border-line",
+            "relative mb-2 overflow-visible! text-primary! after:content-[''] after:absolute after:-inset-x-1 after:-bottom-1 after:border-b after:border-line",
         }
       : {},
 }

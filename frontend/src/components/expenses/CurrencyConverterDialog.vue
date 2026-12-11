@@ -120,7 +120,7 @@ function swap() {
         <div class="flex flex-col gap-1 min-w-0">
           <label class="text-sm font-medium">{{ t('expenses.converter.to') }}</label>
           <div
-            class="rounded-lg bg-surface-soft border border-line px-3 py-2 text-lg font-semibold text-ink tabular-nums truncate min-h-[2.75rem]"
+            class="rounded-lg bg-surface-soft border border-line px-3 py-2 text-lg font-semibold text-ink tabular-nums truncate min-h-11"
           >
             <span v-if="result != null">{{ formatMoney(result, to) }}</span>
             <span v-else-if="loading" class="text-ink-faint text-sm">…</span>

@@ -122,7 +122,7 @@ function confirm() {
         v-model="note"
         rows="2"
         autoResize
-        class="w-full mt-2 !text-sm"
+        class="w-full mt-2 text-sm!"
         :placeholder="t('world.form.notePlaceholder')"
       />
 

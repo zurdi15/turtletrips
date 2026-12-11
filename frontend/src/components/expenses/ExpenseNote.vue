@@ -57,7 +57,7 @@ function toggle() {
     <span
       ref="textEl"
       class="min-w-0 flex-1"
-      :class="open ? 'whitespace-pre-line break-words' : 'block truncate'"
+      :class="open ? 'whitespace-pre-line wrap-break-word' : 'block truncate'"
     >
       {{ text }}
     </span>

@@ -62,7 +62,7 @@ function copy() {
           <InputText
             :modelValue="url"
             readonly
-            class="flex-1 font-mono !text-xs"
+            class="flex-1 font-mono text-xs!"
             @focus="($event.target as HTMLInputElement).select()"
           />
           <Button

@@ -341,7 +341,7 @@ function openNew(day?: string) {
           group="itinerary"
           item-key="id"
           handle=".drag-handle"
-          :class="{ 'min-h-[2.5rem]': dayIsEmpty(day) }"
+          :class="{ 'min-h-10': dayIsEmpty(day) }"
           @end="persistOrder"
         >
           <template #item="{ element }">

@@ -16,13 +16,13 @@ defineProps<{ trip: Trip; image: string | null }>()
       <CoverImage
         v-if="image"
         :src="image"
-        img-class="block w-full h-auto min-h-40 max-h-[26rem] object-cover group-hover:scale-105 transition-transform duration-700"
+        img-class="block w-full h-auto min-h-40 max-h-104 object-cover group-hover:scale-105 transition-transform duration-700"
         :focus-x="trip.cover_url ? trip.cover_focus_x : null"
         :focus-y="trip.cover_url ? trip.cover_focus_y : null"
       />
-      <div v-else class="h-56 bg-gradient-to-br from-emerald-600 to-emerald-950" />
+      <div v-else class="h-56 bg-linear-to-br from-emerald-600 to-emerald-950" />
       <div
-        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+        class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"
       />
       <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white">
         <div class="flex items-end justify-between gap-3 sm:gap-4 flex-wrap">
@@ -45,7 +45,7 @@ defineProps<{ trip: Trip; image: string | null }>()
           </div>
           <div
             v-if="daysUntil(trip.start_date)"
-            class="text-center bg-white/15 backdrop-blur rounded-card px-3 py-2 sm:px-5 sm:py-3"
+            class="text-center bg-white/15 backdrop-blur-sm rounded-card px-3 py-2 sm:px-5 sm:py-3"
           >
             <p class="text-xl sm:text-3xl font-bold leading-none">{{ daysUntil(trip.start_date) }}</p>
             <p class="text-xs text-white/80 mt-1">{{ $t('trips.stats.daysToStart') }}</p>

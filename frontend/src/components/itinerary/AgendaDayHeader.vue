@@ -78,7 +78,7 @@ const issuesPopover = ref<InstanceType<typeof Popover> | null>(null)
       <Pill
         v-if="transfers"
         icon="mdi mdi-map-marker-distance"
-        class="!bg-surface"
+        class="bg-surface!"
         v-tooltip.top="$t('itinerary.transfers.estimate')"
       >
         <span class="tabular-nums">{{ transfers }}</span>

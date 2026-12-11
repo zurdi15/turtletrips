@@ -69,7 +69,7 @@ const { saving, save } = useFormDialog({
         <InputText v-model="name" />
       </FormField>
       <FormField :label="t('packing.quantity')">
-        <QuantityStepper v-model="quantity" :label="t('packing.quantity')" class="!w-auto" />
+        <QuantityStepper v-model="quantity" :label="t('packing.quantity')" class="w-auto!" />
       </FormField>
     </div>
     <div class="grid grid-cols-2 gap-3">

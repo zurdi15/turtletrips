@@ -41,13 +41,13 @@ const allCountriesOption = computed(() => ({
       :options="statusOptions"
       optionLabel="label"
       optionValue="value"
-      class="flex-1 min-w-[8rem] sm:flex-none sm:w-44"
+      class="flex-1 min-w-32 sm:flex-none sm:w-44"
     />
     <CountrySelect
       v-model="country"
       :codes="countryCodes"
       :emptyOption="allCountriesOption"
-      class="flex-1 min-w-[8rem] sm:flex-none sm:w-48"
+      class="flex-1 min-w-32 sm:flex-none sm:w-48"
     />
     <Button
       v-if="activeCount"

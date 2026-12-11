@@ -131,7 +131,7 @@ function onKeydown(event: KeyboardEvent) {
     <div class="relative">
       <div
         ref="frameEl"
-        class="relative overflow-hidden border border-line select-none outline-none"
+        class="relative overflow-hidden border border-line select-none outline-hidden"
         :class="[
           circle ? 'rounded-full' : 'rounded-card',
           active ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-default',

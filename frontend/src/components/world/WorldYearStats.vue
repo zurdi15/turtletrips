@@ -201,7 +201,7 @@ const chartOptions = computed(() => {
           type="bar"
           :data="chartData"
           :options="chartOptions"
-          class="h-full [&_canvas]:!w-full"
+          class="h-full [&_canvas]:w-full!"
         />
       </div>
     </div>

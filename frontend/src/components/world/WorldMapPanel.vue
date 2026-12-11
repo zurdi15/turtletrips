@@ -470,7 +470,7 @@ defineExpose({ flyTo, fitAll })
       class="absolute bottom-6 left-1/2 -translate-x-1/2 z-map-overlay pointer-events-none"
     >
       <div
-        class="bg-white/95 backdrop-blur rounded-card border border-line shadow-lg px-4 py-3 text-center"
+        class="bg-white/95 backdrop-blur-sm rounded-card border border-line shadow-lg px-4 py-3 text-center"
       >
         <p class="font-medium text-ink">🌍 {{ $t('world.empty.title') }}</p>
         <p class="text-xs text-ink-muted mt-0.5">

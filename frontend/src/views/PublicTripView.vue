@@ -230,10 +230,10 @@ const has = (scope: string) => !!trip.value?.scopes.includes(scope as never)
             :key="place.id"
             class="bg-surface rounded-card border border-line px-3 py-2 min-w-0"
           >
-            <p class="text-sm font-medium text-ink break-words">{{ place.name }}</p>
+            <p class="text-sm font-medium text-ink wrap-break-word">{{ place.name }}</p>
             <!-- la dirección se parte en varias líneas: a quien recibe el enlace
                  le sirve entera, no cortada con puntos suspensivos -->
-            <p v-if="place.address" class="text-xs text-ink-faint break-words">{{ place.address }}</p>
+            <p v-if="place.address" class="text-xs text-ink-faint wrap-break-word">{{ place.address }}</p>
             <a
               v-if="place.url"
               :href="place.url"
@@ -282,7 +282,7 @@ const has = (scope: string) => !!trip.value?.scopes.includes(scope as never)
               <p v-else-if="booking.origin || booking.destination" class="text-xs text-ink-muted">
                 {{ booking.origin ?? '?' }} → {{ booking.destination ?? '?' }}
               </p>
-              <p v-if="booking.address" class="text-xs text-ink-faint break-words">
+              <p v-if="booking.address" class="text-xs text-ink-faint wrap-break-word">
                 {{ booking.address }}
               </p>
             </div>

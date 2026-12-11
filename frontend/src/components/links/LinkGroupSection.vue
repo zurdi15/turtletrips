@@ -76,7 +76,7 @@ const DEFAULT_ICON = LINK_GROUP_ICONS[0]
         :disabled="!reorderable"
         ghost-class="opacity-40"
         tag="div"
-        class="tt-stagger divide-y divide-line-subtle min-h-[2.75rem]"
+        class="tt-stagger divide-y divide-line-subtle min-h-11"
         @end="$emit('reorder')"
       >
         <template #item="{ element }">

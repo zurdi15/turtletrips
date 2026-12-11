@@ -29,7 +29,7 @@ withDefaults(
       <Skeleton shape="circle" size="1.25rem" class="shrink-0" />
       <Skeleton width="5rem" height="0.9rem" class="shrink-0" />
       <Skeleton :width="i % 2 ? '40%' : '55%'" height="0.9rem" />
-      <Skeleton width="4rem" height="0.9rem" class="!ml-auto shrink-0" />
+      <Skeleton width="4rem" height="0.9rem" class="ml-auto! shrink-0" />
     </div>
   </div>
 

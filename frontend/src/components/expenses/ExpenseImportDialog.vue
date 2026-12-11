@@ -73,11 +73,11 @@ async function confirmImport() {
     <div v-if="!preview" class="flex flex-col gap-4">
       <p class="text-sm text-ink-secondary">
         {{ $t('expenses.import.introColumns') }}
-        <code class="text-xs bg-surface-muted px-1 rounded">{{ $t('expenses.import.columnsExample') }}</code>
+        <code class="text-xs bg-surface-muted px-1 rounded-sm">{{ $t('expenses.import.columnsExample') }}</code>
         {{ $t('expenses.import.introAmounts') }}
-        <code class="text-xs bg-surface-muted px-1 rounded">1.528,00 €</code> {{ $t('expenses.import.introDates') }}
-        <code class="text-xs bg-surface-muted px-1 rounded">{{ $t('expenses.import.dateFormat') }}</code> {{ $t('expenses.import.or') }}
-        <code class="text-xs bg-surface-muted px-1 rounded">10 febrero 2026</code>.
+        <code class="text-xs bg-surface-muted px-1 rounded-sm">1.528,00 €</code> {{ $t('expenses.import.introDates') }}
+        <code class="text-xs bg-surface-muted px-1 rounded-sm">{{ $t('expenses.import.dateFormat') }}</code> {{ $t('expenses.import.or') }}
+        <code class="text-xs bg-surface-muted px-1 rounded-sm">10 febrero 2026</code>.
         {{ $t('expenses.import.introRest') }}
       </p>
       <UploadButton

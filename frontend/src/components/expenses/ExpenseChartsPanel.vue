@@ -51,7 +51,7 @@ const {
     </p>
     <div
       v-else
-      class="mx-auto h-[22rem] sm:h-[26rem]"
+      class="mx-auto h-88 sm:h-104"
       :class="chartJsType === 'doughnut' ? 'max-w-xl' : ''"
     >
       <Chart
@@ -59,7 +59,7 @@ const {
         :type="chartJsType"
         :data="chartData"
         :options="chartOptions"
-        class="h-full [&_canvas]:!w-full"
+        class="h-full [&_canvas]:w-full!"
       />
     </div>
     <p class="text-xs text-ink-faint mt-3 text-center">
