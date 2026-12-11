@@ -7,6 +7,11 @@ export default {
     submit: 'Entrar',
     error: 'No se pudo iniciar sesión',
   },
+  sso: {
+    button: 'Entrar con SSO',
+    failed: 'No se pudo entrar con SSO. Inténtalo de nuevo.',
+    unknownUser: 'Tu usuario de SSO no tiene cuenta aquí. Pídesela a quien administra la instancia.',
+  },
   bootstrap: {
     title: 'Crea la cuenta de administrador',
     hint: 'Primer arranque: esta cuenta gestionará los usuarios y las familias de la instancia.',

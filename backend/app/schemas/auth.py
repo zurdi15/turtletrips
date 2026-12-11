@@ -14,6 +14,8 @@ def _check_password_bytes(value: str) -> str:
 
 class AuthStatus(BaseModel):
     bootstrapped: bool
+    sso: bool = False
+    password_login: bool = True
 
 
 class LoginRequest(BaseModel):

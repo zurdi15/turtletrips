@@ -1,4 +1,5 @@
 import logging
+import secrets
 import threading
 from pathlib import Path
 
@@ -6,6 +7,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.engine import Engine
+from starlette.middleware.sessions import SessionMiddleware
 
 from .auth import get_current_user, require_admin
 from .config import get_settings
@@ -36,6 +38,7 @@ from .routers import (
     weather,
     world,
 )
+from .routers.oidc import create_oidc_router
 from .services.categories import ensure_default_categories_all
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
@@ -115,6 +118,19 @@ def create_app(engine: Engine | None = None) -> FastAPI:
     app.include_router(auth.router, prefix=API_PREFIX)
     app.include_router(itinerary.public_router, prefix=API_PREFIX)
     app.include_router(share.public_router, prefix=API_PREFIX)
+    if settings.oidc_enabled:
+        # cookie efímera solo para el ida y vuelta al proveedor (state, nonce y
+        # PKCE); la clave puede ser nueva en cada arranque porque nada de larga
+        # vida va firmado con ella
+        app.add_middleware(
+            SessionMiddleware,
+            secret_key=secrets.token_urlsafe(32),
+            session_cookie="tt_oidc",
+            max_age=600,
+            same_site="lax",
+            https_only=settings.public_url.startswith("https://"),
+        )
+        app.include_router(create_oidc_router(settings), prefix=API_PREFIX)
 
     # sembrar categorías por defecto de cada familia (idempotente)
     with app.state.sessionmaker() as session:

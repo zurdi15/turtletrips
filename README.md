@@ -92,6 +92,11 @@ All settings are environment variables with the `TT_` prefix.
 | `TT_COOKIE_SECURE` | `false` | Mark the session cookie as `Secure` (enable behind HTTPS) |
 | `TT_SESSION_TTL_DAYS` | `30` | Session lifetime; it renews itself while the app is in use |
 | `TT_PASSWORD_RESET_TTL_MINUTES` | `60` | Validity of a password-reset link |
+| `TT_OIDC_ISSUER` | — | OpenID Connect issuer URL. SSO turns on when this, the client id, the client secret and `TT_PUBLIC_URL` are all set |
+| `TT_OIDC_CLIENT_ID` | — | Client id registered in the provider (confidential client, PKCE S256, redirect URI `<TT_PUBLIC_URL>/api/v1/auth/oidc/callback`) |
+| `TT_OIDC_CLIENT_SECRET` | — | Client secret |
+| `TT_PUBLIC_URL` | — | External URL of the app |
+| `TT_PASSWORD_LOGIN` | `true` | Set to `false` to leave SSO as the only way in (ignored without SSO) |
 | `TT_SERVE_STATIC` | `true` | Serve the SPA (disable only in dev) |
 
 ### Data
@@ -104,7 +109,7 @@ docker compose stop && tar czf tt-backup.tar.gz -C /path/to/your/data . && docke
 
 ### Reverse proxy & authentication
 
-The app ships with its own login (session cookie, `HttpOnly` + `SameSite=Lax`), so a reverse proxy with auth is not required. If you keep one, leave `/api/v1/calendar/*` and `/api/v1/public/*` exempt: the calendar subscription and the read-only share links are public feeds with their own tokens. Set `TT_COOKIE_SECURE=true` when serving over HTTPS. There is no outgoing mail: password-reset links are printed in the server logs (`docker logs`) for the admin to hand out.
+The app ships with its own login (session cookie, `HttpOnly` + `SameSite=Lax`), so a reverse proxy with auth is not required. With SSO (OpenID Connect) configured, a user signs in to the existing account whose username matches theirs in the provider; SSO never creates accounts. If you keep one, leave `/api/v1/calendar/*` and `/api/v1/public/*` exempt: the calendar subscription and the read-only share links are public feeds with their own tokens. Set `TT_COOKIE_SECURE=true` when serving over HTTPS. There is no outgoing mail: password-reset links are printed in the server logs (`docker logs`) for the admin to hand out.
 
 > [!NOTE]
 > Locked out of the only admin account? Reset it by hand against the volume: `sqlite3 /data/app.db "DELETE FROM users; DELETE FROM sessions;"` — the next visit shows the admin bootstrap screen again (travelers, trips and data are untouched).

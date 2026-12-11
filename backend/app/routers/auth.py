@@ -58,7 +58,12 @@ def _find_user(db: Session, username: str) -> User | None:
 def auth_status(db: Session = Depends(get_db)):
     """Público: la pantalla de login decide si ofrecer el alta del primer admin."""
     count = db.scalar(select(func.count(User.id)))
-    return {"bootstrapped": bool(count)}
+    settings = get_settings()
+    return {
+        "bootstrapped": bool(count),
+        "sso": settings.oidc_enabled,
+        "password_login": settings.password_login_enabled,
+    }
 
 
 @router.post("/auth/bootstrap", response_model=MeRead, status_code=201)
@@ -103,6 +108,8 @@ def bootstrap(payload: BootstrapRequest, response: Response, db: Session = Depen
 
 @router.post("/auth/login", response_model=MeRead)
 def login(payload: LoginRequest, response: Response, db: Session = Depends(get_db)):
+    if not get_settings().password_login_enabled:
+        raise HTTPException(status_code=403, detail="Aquí solo se entra con SSO")
     user = _find_user(db, payload.username)
     if user is None:
         dummy_password_check(payload.password)

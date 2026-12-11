@@ -7,6 +7,11 @@ export default {
     submit: 'Sign in',
     error: 'Could not sign in',
   },
+  sso: {
+    button: 'Sign in with SSO',
+    failed: 'SSO sign-in failed. Try again.',
+    unknownUser: 'Your SSO user has no account here. Ask whoever administers the instance.',
+  },
   bootstrap: {
     title: 'Create the admin account',
     hint: 'First run: this account will manage the users and families of the instance.',

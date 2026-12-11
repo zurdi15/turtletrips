@@ -9,7 +9,7 @@ from conftest import ADMIN, bootstrap, login, make_user
 
 def test_status_and_bootstrap_flow(app):
     with TestClient(app) as c:
-        assert c.get("/api/v1/auth/status").json() == {"bootstrapped": False}
+        assert c.get("/api/v1/auth/status").json()["bootstrapped"] is False
         # sin sesión, la API está cerrada pero health y auth son públicos
         assert c.get("/api/v1/trips").status_code == 401
         assert c.get("/api/v1/health").status_code == 200
@@ -24,7 +24,7 @@ def test_status_and_bootstrap_flow(app):
         assert me["traveler"]["has_user"] is True
         assert me["family"]["name"] == "Familia"
 
-        assert c.get("/api/v1/auth/status").json() == {"bootstrapped": True}
+        assert c.get("/api/v1/auth/status").json()["bootstrapped"] is True
         # la cookie de sesión abre la API
         assert c.get("/api/v1/trips").status_code == 200
         # segundo bootstrap rechazado

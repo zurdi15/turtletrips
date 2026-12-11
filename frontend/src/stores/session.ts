@@ -20,6 +20,8 @@ export const useSessionStore = defineStore('session', () => {
   const loading = ref(false)
   // resultado de /auth/status: null = aún no consultado
   const bootstrapped = ref<boolean | null>(null)
+  const sso = ref(false)
+  const passwordLogin = ref(true)
   let inflight: Promise<void> | null = null
 
   const isAuthenticated = computed(() => me.value !== null)
@@ -83,7 +85,14 @@ export const useSessionStore = defineStore('session', () => {
   }
 
   async function fetchStatus() {
-    const status = await api.get<{ bootstrapped: boolean }>('/auth/status')
+    // sso y password_login opcionales: un backend anterior no los manda
+    const status = await api.get<{
+      bootstrapped: boolean
+      sso?: boolean
+      password_login?: boolean
+    }>('/auth/status')
+    sso.value = status.sso ?? false
+    passwordLogin.value = status.password_login ?? true
     bootstrapped.value = status.bootstrapped
     return status.bootstrapped
   }
@@ -159,6 +168,8 @@ export const useSessionStore = defineStore('session', () => {
     loaded,
     loading,
     bootstrapped,
+    sso,
+    passwordLogin,
     isAuthenticated,
     isAdmin,
     travelerId,
