@@ -21,6 +21,9 @@ const notify = useNotify()
 const session = useSessionStore()
 const travelers = useTravelersStore()
 
+// con la sesión ya abierta nadie ha preguntado todavía cómo se puede entrar
+if (session.bootstrapped === null) session.fetchStatus()
+
 const traveler = computed(() => session.me?.traveler ?? null)
 const name = ref(traveler.value?.name ?? '')
 watch(traveler, (v) => {
@@ -213,7 +216,11 @@ async function removeAvatar() {
         </dl>
       </section>
 
-      <section class="bg-surface rounded-card border border-line p-5">
+      <!-- con SSO como única entrada la contraseña no sirve para nada -->
+      <section
+        v-if="session.bootstrapped !== null && session.passwordLogin"
+        class="bg-surface rounded-card border border-line p-5"
+      >
         <h2 class="font-semibold text-ink mb-1">{{ t('profile.passwordSection.title') }}</h2>
         <p class="text-xs text-ink-faint mb-4">{{ t('profile.passwordSection.hint') }}</p>
         <PasswordChangeForm />

@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 import type { ThemePref } from '../api/types'
 
-const themePref = ref<ThemePref>('light')
+const themePref = ref<ThemePref>('system')
 const isDark = ref(false)
 
 /** Pura (testeable sin DOM): resuelve si toca modo oscuro. */
@@ -28,9 +28,9 @@ export function setThemePref(pref: ThemePref) {
 /** Llamar antes de montar la app para evitar el destello de tema equivocado */
 export function initTheme() {
   const stored = localStorage.getItem('tt-theme')
-  // sin preferencia guardada el tema por defecto es el claro
+  // sin preferencia guardada (un dispositivo nuevo, en el login) manda el sistema
   const pref: ThemePref =
-    stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'light'
+    stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system'
   themePref.value = pref
   isDark.value = resolveDark(pref, systemDark())
   apply()
