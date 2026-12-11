@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ClusterBtn from '../ui/ClusterBtn.vue'
-import { setLocale, type AppLocale } from '../../i18n'
+import { applyVisitorLocale, setLocale, type AppLocale } from '../../i18n'
+import { useSessionStore } from '../../stores/session'
 
 // Marco de las pantallas sin sesión (login, alta del admin, recuperación):
 // icono, título y el selector de idioma pre-sesión. Mismas medidas que
@@ -11,6 +12,12 @@ import { setLocale, type AppLocale } from '../../i18n'
 defineProps<{ title: string; subtitle?: string }>()
 
 const { t, locale } = useI18n()
+const session = useSessionStore()
+
+// sin selector (solo SSO) y sin cuenta todavía, manda el navegador
+watchEffect(() => {
+  if (!session.passwordLogin) applyVisitorLocale()
+})
 
 // pre-sesión: la elección vive en localStorage; tras el login manda la de la
 // cuenta (y el bootstrap crea la cuenta con el idioma elegido aquí)
@@ -26,7 +33,8 @@ const languageOptions = [
 </script>
 
 <template>
-  <div class="min-h-[80vh] flex flex-col items-center justify-center gap-4">
+  <!-- el main de la app ya pone 1.5rem arriba y abajo: así la tarjeta queda centrada en la pantalla -->
+  <div class="min-h-[calc(100dvh-3rem)] flex flex-col items-center justify-center gap-4">
     <div class="w-full max-w-sm bg-surface border border-line rounded-card shadow-lift p-6 text-center tt-anim-rise">
       <img src="/favicon.svg" alt="" class="mx-auto w-16 h-16" />
       <h1 class="mt-4 text-base font-semibold text-ink-heading">{{ title }}</h1>
@@ -35,7 +43,10 @@ const languageOptions = [
         <slot />
       </div>
     </div>
+    <!-- con SSO como única entrada la pantalla es la misma que en el resto de
+         apps: sin selector de idioma -->
     <ClusterBtn
+      v-if="session.passwordLogin"
       v-model="language"
       :options="languageOptions"
       size="small"
