@@ -21,7 +21,7 @@
     "@fullcalendar/vue3": "^6.1.15",
     "@mdi/font": "^7.4.47",
     "@vue-leaflet/vue-leaflet": "^0.10.1",
-    "audhumla": "^0.24.0",
+    "audhumla": "^0.24.1",
     "chart.js": "^4.4.7",
     "leaflet": "^1.9.4",
     "pinia": "^3.0.1",

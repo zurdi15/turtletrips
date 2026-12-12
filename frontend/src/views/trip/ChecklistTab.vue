@@ -53,26 +53,23 @@ const { showForm, editing, openNew, openEdit, removeItem } = useCrudView<Checkli
 
 <template>
   <div>
-    <div class="flex items-center justify-between mb-4">
-      <AuButton
-        variant="primary"
-        class="w-full sm:w-auto"
-        @click="openNew"
-      >
+    <!-- alta y progreso en la misma fila -->
+    <div class="flex items-center gap-4 mb-4">
+      <AuButton variant="primary" @click="openNew">
         <template #icon><i class="pi pi-plus" /></template>
         {{ $t('checklist.newTask') }}
       </AuButton>
-    </div>
-
-    <TabSkeleton v-if="initialLoading" variant="table" :rows="4" />
-
-    <template v-else>
-      <div v-if="store.items.length" class="mb-4">
+      <div v-if="!initialLoading && store.items.length" class="flex-1 min-w-0">
         <ProgressMeter :value="progressPct" />
         <p class="text-xs text-ink-faint mt-1">
           {{ t('checklist.progress', { done: doneCount, total: store.items.length }) }}
         </p>
       </div>
+    </div>
+
+    <TabSkeleton v-if="initialLoading" variant="table" :rows="4" />
+
+    <template v-else>
 
       <EmptyState
         v-if="!store.items.length"

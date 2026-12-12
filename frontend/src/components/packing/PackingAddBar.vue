@@ -56,11 +56,13 @@ async function add() {
     <AuTooltip :content="t('packing.addBar.linkTooltip')" side="top">
       <AuIconButton
         :label="t('packing.addBar.linkTooltip')"
-        :variant="!showUrlField ? 'secondary' : 'secondary'"
+        variant="secondary"
+        :aria-pressed="showUrlField"
+        :class="showUrlField && 'bg-surface-sunken'"
         @click="showUrlField = !showUrlField"
       >
-      <template #icon><i class="pi pi-link" /></template>
-    </AuIconButton>
+        <template #icon><i class="pi pi-link" /></template>
+      </AuIconButton>
     </AuTooltip>
     <AuInput
       v-if="showUrlField"
@@ -70,7 +72,7 @@ async function add() {
       @keyup.enter="add"
     />
     <AuButton
- collapse-label
+      collapse-label
       variant="primary"
       class="shrink-0"
       @click="add"

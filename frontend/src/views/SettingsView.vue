@@ -202,7 +202,7 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
             @keyup.enter="addCategory(section.kind)"
           />
           <AuButton
- collapse-label
+            collapse-label
             variant="primary" class="shrink-0"
             @click="addCategory(section.kind)"
           >

@@ -68,7 +68,7 @@ function gapLabel(gap: LodgingGap): string {
   :as="RouterLink"
   :to="{ name: 'trip-bookings', params: { id: trip.id } }"
   class="shrink-0"
- collapse-label
+          collapse-label
           variant="ghost"
           size="sm"
         >

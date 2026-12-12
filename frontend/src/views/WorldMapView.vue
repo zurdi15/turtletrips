@@ -366,7 +366,7 @@ function bulkDelete() {
         </span>
         <span class="flex-1" />
         <AuButton
- collapse-label
+          collapse-label
           variant="secondary"
           tone="danger"
           :loading="bulkWorking"

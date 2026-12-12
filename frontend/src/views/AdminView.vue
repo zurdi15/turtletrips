@@ -243,7 +243,7 @@ async function moveFamily(familyId: number | null) {
             @keyup.enter="addFamily"
           />
           <AuButton
- collapse-label
+            collapse-label
             variant="secondary" class="shrink-0"
             @click="addFamily"
           >

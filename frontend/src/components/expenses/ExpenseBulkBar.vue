@@ -61,7 +61,7 @@ function onPayer(value: number | 'none' | 'common' | null) {
     />
     <span class="hidden sm:block flex-1" />
     <AuButton
- collapse-label
+      collapse-label
       variant="secondary"
       tone="danger"
       :loading="working"

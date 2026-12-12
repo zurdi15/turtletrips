@@ -129,7 +129,6 @@ const bags = computed<BagOption[]>(() => {
     travelerId: null,
     label: t('packing.commonBag'),
     color: null,
-    wide: true,
     ...bagProgress(null),
   }
   return [common, ...mine.map(toBag), ...virtuals.map(toBag), ...others.map(toBag)]
@@ -303,7 +302,7 @@ async function saveTemplate() {
   <div>
     <!-- selector de maleta: común + una por viajero -->
     <BagSelector v-model:active="activeTraveler" :bags="bags" class="mb-4">
-      <p v-if="!trip.travelers.length" class="text-xs text-ink-faint sm:ml-2 max-sm:col-span-full self-center">
+      <p v-if="!trip.travelers.length" class="shrink-0 text-xs text-ink-faint sm:ml-2">
         {{ $t('packing.noTravelersHint') }}
       </p>
     </BagSelector>
@@ -354,80 +353,81 @@ async function saveTemplate() {
           </AuTooltip>
         </span>
         <span class="flex-1" />
-        <AuSelect
-          :items="templateOptions"
-          v-model="selectedTemplate"
-          :placeholder="$t('packing.chooseTemplate')"
-          class="w-full sm:w-56"
-          size="sm"
-        >
-          <!-- chip del dueño (dot o avatar) en cada opción y en el valor -->
-          <template #item="{ item }">
-            <span class="flex items-center gap-2 min-w-0 w-full">
-              <span class="w-4 h-4 grid place-items-center shrink-0">
-                <TravelerAvatar
-                  v-if="item.owner"
-                  :name="item.owner.name"
-                  :color="item.owner.color"
-                  :avatar-url="item.owner.avatar_url"
-                  :focus-x="item.owner.avatar_focus_x"
-                  :focus-y="item.owner.avatar_focus_y"
-                  size="xs"
-                />
+        <!-- plantilla y sus acciones en una fila; en móvil los botones se quedan en icono -->
+        <div class="flex items-center gap-2 max-sm:w-full">
+          <AuSelect
+            :items="templateOptions"
+            v-model="selectedTemplate"
+            :placeholder="$t('packing.chooseTemplate')"
+            class="flex-1 min-w-0 sm:flex-none sm:w-56"
+          >
+            <!-- chip del dueño (dot o avatar) en cada opción y en el valor -->
+            <template #item="{ item }">
+              <span class="flex items-center gap-2 min-w-0 w-full">
+                <span class="w-4 h-4 grid place-items-center shrink-0">
+                  <TravelerAvatar
+                    v-if="item.owner"
+                    :name="item.owner.name"
+                    :color="item.owner.color"
+                    :avatar-url="item.owner.avatar_url"
+                    :focus-x="item.owner.avatar_focus_x"
+                    :focus-y="item.owner.avatar_focus_y"
+                    size="xs"
+                  />
+                </span>
+                <span class="flex-1 truncate">{{ item.name }}</span>
+                <span class="text-xs text-ink-faint shrink-0">{{ item.count }}</span>
               </span>
-              <span class="flex-1 truncate">{{ item.name }}</span>
-              <span class="text-xs text-ink-faint shrink-0">{{ item.count }}</span>
-            </span>
-          </template>
-          <template #value="{ placeholder }">
-            <span v-if="selectedTemplateOption" class="flex items-center gap-2 min-w-0">
-              <span class="w-4 h-4 grid place-items-center shrink-0">
-                <TravelerAvatar
-                  v-if="selectedTemplateOption.owner"
-                  :name="selectedTemplateOption.owner.name"
-                  :color="selectedTemplateOption.owner.color"
-                  :avatar-url="selectedTemplateOption.owner.avatar_url"
-                  :focus-x="selectedTemplateOption.owner.avatar_focus_x"
-                  :focus-y="selectedTemplateOption.owner.avatar_focus_y"
-                  size="xs"
-                />
+            </template>
+            <template #value="{ placeholder }">
+              <span v-if="selectedTemplateOption" class="flex items-center gap-2 min-w-0">
+                <span class="w-4 h-4 grid place-items-center shrink-0">
+                  <TravelerAvatar
+                    v-if="selectedTemplateOption.owner"
+                    :name="selectedTemplateOption.owner.name"
+                    :color="selectedTemplateOption.owner.color"
+                    :avatar-url="selectedTemplateOption.owner.avatar_url"
+                    :focus-x="selectedTemplateOption.owner.avatar_focus_x"
+                    :focus-y="selectedTemplateOption.owner.avatar_focus_y"
+                    size="xs"
+                  />
+                </span>
+                <span class="truncate">{{ selectedTemplateOption.name }}</span>
               </span>
-              <span class="truncate">{{ selectedTemplateOption.name }}</span>
-            </span>
-            <span v-else>{{ placeholder }}</span>
-          </template>
-        </AuSelect>
-        <AuTooltip v-if="selectedTemplate != null && canEditActive" :content="$t('packing.applyTooltip')" side="bottom">
-          <AuButton
-            variant="secondary"
-            size="sm"
-            @click="applyTemplate"
-          >
-          <template #icon><i class="pi pi-download" /></template>
-          {{ $t('packing.apply') }}
-        </AuButton>
-        </AuTooltip>
-        <!-- sincronizar escribe la plantilla: solo si es tuya o de un virtual tuyo -->
-        <AuTooltip v-if="selectedTemplate != null && activeItems.length && canSyncSelected && canEditActive" :content="$t('packing.syncTooltip')" side="bottom">
-          <AuIconButton
-            :label="$t('packing.syncTooltip')"
-            variant="secondary"
-            size="sm"
-            @click="syncTemplate"
-          >
-          <template #icon><i class="pi pi-sync" /></template>
-        </AuIconButton>
-        </AuTooltip>
-        <AuTooltip v-if="activeItems.length && canTemplateActive" :content="$t('packing.newTemplateTooltip')" side="bottom">
-          <AuButton
-            variant="secondary"
-            size="sm"
-            @click="showSaveTemplate = true"
-          >
-          <template #icon><i class="pi pi-save" /></template>
-          {{ $t('packing.newTemplate') }}
-        </AuButton>
-        </AuTooltip>
+              <span v-else>{{ placeholder }}</span>
+            </template>
+          </AuSelect>
+          <AuTooltip v-if="selectedTemplate != null && canEditActive" :content="$t('packing.applyTooltip')" side="bottom">
+            <AuButton
+              variant="secondary"
+              collapse-label
+              @click="applyTemplate"
+            >
+            <template #icon><i class="pi pi-download" /></template>
+            {{ $t('packing.apply') }}
+          </AuButton>
+          </AuTooltip>
+          <!-- sincronizar escribe la plantilla: solo si es tuya o de un virtual tuyo -->
+          <AuTooltip v-if="selectedTemplate != null && activeItems.length && canSyncSelected && canEditActive" :content="$t('packing.syncTooltip')" side="bottom">
+            <AuIconButton
+              :label="$t('packing.syncTooltip')"
+              variant="secondary"
+              @click="syncTemplate"
+            >
+            <template #icon><i class="pi pi-sync" /></template>
+          </AuIconButton>
+          </AuTooltip>
+          <AuTooltip v-if="activeItems.length && canTemplateActive" :content="$t('packing.newTemplateTooltip')" side="bottom">
+            <AuButton
+              variant="secondary"
+              collapse-label
+              @click="showSaveTemplate = true"
+            >
+            <template #icon><i class="pi pi-save" /></template>
+            {{ $t('packing.newTemplate') }}
+          </AuButton>
+          </AuTooltip>
+        </div>
       </div>
       <div v-if="activeProgress.total" class="mt-3">
         <ProgressMeter :value="activeProgress.pct" />
@@ -453,8 +453,7 @@ async function saveTemplate() {
       <AuTooltip :content="reordering ? $t('packing.reorderDone') : $t('packing.reorder')" side="bottom">
         <AuIconButton
           :label="reordering ? $t('packing.reorderDone') : $t('packing.reorder')"
-          :variant="!reordering ? 'secondary' : 'secondary'"
-          size="sm"
+                    size="sm"
           :aria-pressed="reordering"
           @click="reordering = !reordering"
         >
