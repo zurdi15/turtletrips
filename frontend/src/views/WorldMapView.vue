@@ -366,13 +366,14 @@ function bulkDelete() {
         </span>
         <span class="flex-1" />
         <AuButton
+ collapse-label
           variant="secondary"
           tone="danger"
           :loading="bulkWorking"
           @click="bulkDelete"
         >
           <template #icon><i class="pi pi-trash" /></template>
-          <span class="max-sm:sr-only">{{ t('common.actions.delete') }}</span>
+          {{ t('common.actions.delete') }}
         </AuButton>
         <AuTooltip :content="t('world.bulk.clearSelection')" side="bottom">
           <AuIconButton

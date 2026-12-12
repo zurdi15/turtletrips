@@ -257,6 +257,7 @@ defineExpose({ validate, submit })
     <FormField :label="t('trips.form.budget')">
       <AuNumberInput
         v-model="budget"
+        :currency="baseCurrency"
         :locale="numberLocale"
         :min="0"
         :placeholder="t('trips.form.budgetPlaceholder')"

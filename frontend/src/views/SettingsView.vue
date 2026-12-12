@@ -202,11 +202,12 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
             @keyup.enter="addCategory(section.kind)"
           />
           <AuButton
+ collapse-label
             variant="primary" class="shrink-0"
             @click="addCategory(section.kind)"
           >
             <template #icon><i class="pi pi-plus" /></template>
-      <span class="max-sm:sr-only">{{ t('common.actions.add') }}</span>
+      {{ t('common.actions.add') }}
     </AuButton>
         </div>
       </section>

@@ -65,10 +65,11 @@ function gapLabel(gap: LodgingGap): string {
       </div>
       <router-link :to="{ name: 'trip-bookings', params: { id: trip.id } }" class="shrink-0">
         <AuButton
+ collapse-label
           variant="ghost"
           size="sm"
         >
-          <span class="max-sm:sr-only">{{ $t('trips.lodging.viewBookings') }}</span>
+          {{ $t('trips.lodging.viewBookings') }}
           <template #icon-end><i class="pi pi-arrow-right" /></template>
         </AuButton>
       </router-link>

@@ -37,10 +37,11 @@ function onChange(event: Event) {
       :tone="severity === 'danger' ? 'danger' : 'default'"
       :size="size === 'small' ? 'sm' : size === 'large' ? 'lg' : 'md'"
       :loading="loading"
+      :collapse-label="collapseLabel"
       @click="input?.click()"
     >
       <template #icon><i :class="icon" /></template>
-      <span :class="{ 'max-sm:sr-only': collapseLabel }">{{ label }}</span>
+      {{ label }}
     </AuButton>
   </span>
 </template>

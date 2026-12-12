@@ -243,11 +243,12 @@ async function moveFamily(familyId: number | null) {
             @keyup.enter="addFamily"
           />
           <AuButton
+ collapse-label
             variant="secondary" class="shrink-0"
             @click="addFamily"
           >
             <template #icon><i class="pi pi-plus" /></template>
-      <span class="max-sm:sr-only">{{ t('common.actions.add') }}</span>
+      {{ t('common.actions.add') }}
     </AuButton>
         </div>
       </div>
