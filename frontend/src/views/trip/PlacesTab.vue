@@ -161,7 +161,7 @@ const {
           }}
         </span>
         <span class="flex-1" />
-        <ClusterBtn v-model="panel" :options="panelOptions" icon-only :aria-label="t('places.view.label')" />
+        <ClusterBtn v-model="panel" :options="panelOptions" icon-only="mobile" :aria-label="t('places.view.label')" />
         <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
       </div>
       <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->

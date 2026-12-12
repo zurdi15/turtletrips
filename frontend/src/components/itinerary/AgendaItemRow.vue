@@ -69,32 +69,32 @@ defineEmits<{ edit: []; remove: [] }>()
           </span>
           <ForecastChip v-if="forecast" :forecast="forecast" />
         </p>
-        <span class="font-medium text-ink">{{ item.title }}</span>
-        <!-- enlaces compactos: solo icono, el detalle vive en el tooltip -->
-        <span v-if="readonly && placeName" class="ml-2 text-xs text-ink-faint">{{ placeName }}</span>
-        <EntityLink
-          v-if="!readonly && item.place_id && placeName"
-          type="place"
-          :tripId="tripId"
-          :targetId="item.place_id"
-          :tooltip="$t('itinerary.agenda.placeTooltip', { name: placeName })"
-          class="ml-2"
-        />
-        <EntityLink
-          v-if="!readonly && item.booking_id && bookingTitle"
-          type="booking"
-          :tripId="tripId"
-          :targetId="item.booking_id"
-          :tooltip="$t('itinerary.agenda.bookingTooltip', { name: bookingTitle })"
-          class="ml-2"
-        />
-        <EntityLink
-          v-if="!readonly && item.booking_id && expenseId"
-          type="expense"
-          :tripId="tripId"
-          :targetId="expenseId"
-          class="ml-2"
-        />
+        <!-- título y enlaces en una fila con hueco propio: EntityLink no hereda clases -->
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+          <span class="font-medium text-ink">{{ item.title }}</span>
+          <!-- enlaces compactos: solo icono, el detalle vive en el tooltip -->
+          <span v-if="readonly && placeName" class="text-xs text-ink-faint">{{ placeName }}</span>
+          <EntityLink
+            v-if="!readonly && item.place_id && placeName"
+            type="place"
+            :tripId="tripId"
+            :targetId="item.place_id"
+            :tooltip="$t('itinerary.agenda.placeTooltip', { name: placeName })"
+          />
+          <EntityLink
+            v-if="!readonly && item.booking_id && bookingTitle"
+            type="booking"
+            :tripId="tripId"
+            :targetId="item.booking_id"
+            :tooltip="$t('itinerary.agenda.bookingTooltip', { name: bookingTitle })"
+          />
+          <EntityLink
+            v-if="!readonly && item.booking_id && expenseId"
+            type="expense"
+            :tripId="tripId"
+            :targetId="expenseId"
+          />
+        </div>
         <!-- la duración multi-día en su propia línea: junto al título quedaba raro en móvil -->
         <div v-if="item.end_day && item.end_day > item.day" class="mt-1">
           <span class="text-xs px-1.5 py-0.5 rounded-sm bg-nature-tint text-nature-strong">

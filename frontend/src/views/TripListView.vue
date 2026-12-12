@@ -111,7 +111,7 @@ function tripImage(trip: Trip): string | null {
       <div class="flex flex-col gap-3">
         <div class="flex items-center gap-2">
           <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
-          <ClusterBtn v-model="grouping" :options="groupingOptions" icon-only :aria-label="t('trips.grouping.label')" />
+          <ClusterBtn v-model="grouping" :options="groupingOptions" icon-only="mobile" :aria-label="t('trips.grouping.label')" />
           <AuButton
             variant="primary"
             class="ml-auto"
