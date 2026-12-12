@@ -50,15 +50,27 @@ async function add() {
 
 <template>
   <div class="flex flex-wrap items-center gap-2">
-    <AuInput v-model="name" :placeholder="placeholder" class="w-full sm:w-56" @keyup.enter="add" />
-    <QuantityStepper v-model="quantity" :label="t('packing.quantity')" size="small" class="shrink-0" />
-    <PackingCategorySelect v-model="category" class="flex-1 min-w-0 sm:flex-none sm:w-44" />
+    <!-- móvil en dos filas: nombre + añadir, y debajo cantidad, categoría (con todo el
+         ancho sobrante, que es lo que hay que poder leer) y enlace. En escritorio, una -->
+    <AuInput v-model="name" :placeholder="placeholder" class="min-w-0 flex-1 sm:order-1 sm:flex-none sm:w-56" @keyup.enter="add" />
+    <AuButton
+      collapse-label
+      variant="primary"
+      class="shrink-0 sm:order-6"
+      @click="add"
+    >
+      <template #icon><i class="pi pi-plus" /></template>
+      {{ t('common.actions.add') }}
+    </AuButton>
+    <span class="basis-full sm:hidden" />
+    <QuantityStepper v-model="quantity" :label="t('packing.quantity')" size="small" class="shrink-0 sm:order-2" />
+    <PackingCategorySelect v-model="category" class="flex-1 min-w-0 sm:order-3 sm:flex-none sm:w-44" />
     <AuTooltip :content="t('packing.addBar.linkTooltip')" side="top">
       <AuIconButton
         :label="t('packing.addBar.linkTooltip')"
         variant="secondary"
         :aria-pressed="showUrlField"
-        :class="showUrlField && 'bg-surface-sunken'"
+        :class="['sm:order-4', showUrlField && 'bg-surface-sunken']"
         @click="showUrlField = !showUrlField"
       >
         <template #icon><i class="pi pi-link" /></template>
@@ -68,17 +80,8 @@ async function add() {
       v-if="showUrlField"
       v-model="url"
       :placeholder="t('packing.addBar.urlPlaceholder')"
-      class="w-full sm:w-56"
+      class="w-full sm:order-5 sm:w-56"
       @keyup.enter="add"
     />
-    <AuButton
-      collapse-label
-      variant="primary"
-      class="shrink-0"
-      @click="add"
-    >
-      <template #icon><i class="pi pi-plus" /></template>
-      {{ t('common.actions.add') }}
-    </AuButton>
   </div>
 </template>

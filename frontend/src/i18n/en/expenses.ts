@@ -111,6 +111,8 @@ export default {
     outOfStatsTooltip: 'Left out of the figures and charts; still counted in the budget and balances',
   },
   charts: {
+    groupBy: 'Group by',
+    typeLabel: 'Chart type',
     dim: {
       category: 'Category',
       payer: 'Payer',

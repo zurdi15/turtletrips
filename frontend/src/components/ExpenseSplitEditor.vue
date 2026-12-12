@@ -151,7 +151,7 @@ function fmt(v: number): string {
     </p>
 
     <div v-if="expanded" class="mt-3 flex flex-col gap-3">
-      <ClusterBtn v-model="mode" :options="modeOptions" size="small" />
+      <ClusterBtn v-model="mode" :options="modeOptions" size="small" block="mobile" />
       <div class="flex flex-col gap-1.5">
         <div v-for="t in travelers" :key="t.id" class="flex items-center gap-2.5">
           <AuCheckbox :modelValue="isChecked(t.id)" :id="`split-${t.id}`" @update:modelValue="toggle(t.id)" />

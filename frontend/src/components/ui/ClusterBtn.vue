@@ -13,13 +13,16 @@ const props = withDefaults(
     size?: 'normal' | 'small'
     /** solo icono (`mobile`: solo por debajo de sm); el label queda como nombre accesible */
     iconOnly?: boolean | 'mobile'
+    /** reparte el ancho de la fila entre las opciones (`mobile`: solo por debajo de sm); si no caben con texto, combínalo con `iconOnly` */
+    block?: boolean | 'mobile'
   }>(),
-  { size: 'normal', iconOnly: false },
+  { size: 'normal', iconOnly: false, block: false },
 )
 
 const model = defineModel<T>({ required: true })
 const attrs = useAttrs()
 const narrow = useMediaQuery('(max-width: 639px)')
+const stretched = computed(() => props.block === true || (props.block === 'mobile' && narrow.value))
 const compact = computed(() => props.iconOnly === true || (props.iconOnly === 'mobile' && narrow.value))
 
 const items = computed(() =>
@@ -38,5 +41,6 @@ const items = computed(() =>
     :items="items"
     :label="String(attrs['aria-label'] ?? '')"
     :size="size === 'small' ? 'sm' : 'md'"
+    :block="stretched"
   />
 </template>

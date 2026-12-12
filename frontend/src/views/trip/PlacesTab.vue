@@ -173,7 +173,7 @@ const {
             class="flex-1 min-w-48"
           />
           <AuSelect :items="categoryOptions" v-model="filterCategory" class="flex-1 min-w-40 sm:max-w-56" />
-          <ClusterBtn v-model="filterVisited" :options="visitedOptions" class="max-sm:w-full" />
+          <ClusterBtn v-model="filterVisited" :options="visitedOptions" block="mobile" class="sm:w-auto" />
         </div>
       </CollapsePanel>
     </div>

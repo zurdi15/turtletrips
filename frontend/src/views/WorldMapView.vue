@@ -299,7 +299,7 @@ function bulkDelete() {
     </WorldAddBar>
     <!-- vista y, plegados debajo, los filtros -->
     <div class="flex flex-col gap-3 mb-4">
-      <ClusterBtn v-model="viewMode" :options="viewOptions" />
+      <ClusterBtn v-model="viewMode" :options="viewOptions" icon-only="mobile" block="mobile" :aria-label="t('world.view.label')" />
       <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->
       <CollapsePanel :open="showFilters" class="-mt-3">
         <div class="pt-3">

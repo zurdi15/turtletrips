@@ -111,6 +111,8 @@ export default {
     outOfStatsTooltip: 'No cuenta en las métricas ni en las gráficas; sí en el presupuesto y los saldos',
   },
   charts: {
+    groupBy: 'Agrupar por',
+    typeLabel: 'Tipo de gráfico',
     dim: {
       category: 'Categoría',
       payer: 'Pagador',

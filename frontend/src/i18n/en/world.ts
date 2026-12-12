@@ -21,6 +21,7 @@ export default {
     addCountries: 'Add country | Add {n} countries',
   },
   view: {
+    label: 'Map view',
     map: 'Map',
     list: 'List',
     years: 'Years',
@@ -46,6 +47,7 @@ export default {
     oceania: 'Oceania',
   },
   years: {
+    metric: 'Metric',
     tripsCount: 'no trips | {n} trip | {n} trips',
     daysCount: 'no days | {n} day | {n} days',
     newPill: 'new',

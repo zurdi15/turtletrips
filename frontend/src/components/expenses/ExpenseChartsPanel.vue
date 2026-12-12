@@ -41,10 +41,18 @@ const {
 
 <template>
   <div class="bg-surface rounded-card border border-line p-4 sm:p-5">
-    <div class="flex flex-wrap items-center gap-2 mb-4">
-      <ClusterBtn v-model="chartDim" :options="dimOptions" size="small" />
-      <span class="flex-1" />
-      <ClusterBtn v-model="chartType" :options="typeOptions" size="small" iconOnly />
+    <div class="flex items-center gap-2 mb-4">
+      <ClusterBtn
+        v-model="chartDim"
+        :options="dimOptions"
+        size="small"
+        icon-only="mobile"
+        block="mobile"
+        :aria-label="$t('expenses.charts.groupBy')"
+        class="max-sm:flex-1"
+      />
+      <span class="hidden sm:block flex-1" />
+      <ClusterBtn v-model="chartType" :options="typeOptions" size="small" iconOnly :aria-label="$t('expenses.charts.typeLabel')" />
     </div>
     <p v-if="!chartSeries.length" class="text-sm text-ink-faint text-center py-10">
       {{ $t('expenses.charts.empty') }}

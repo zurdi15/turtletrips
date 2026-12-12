@@ -194,7 +194,7 @@ const chartOptions = computed(() => {
     </div>
     <!-- gráfico por métrica -->
     <div v-if="visibleYears.length" class="bg-surface rounded-card border border-line p-4 sm:p-5">
-      <ClusterBtn v-model="metric" :options="metricOptions" size="small" class="mb-4" />
+      <ClusterBtn v-model="metric" :options="metricOptions" size="small" icon-only="mobile" block="mobile" :aria-label="t('world.years.metric')" class="mb-4" />
       <div class="h-64 sm:h-72">
         <Chart
           :key="metric"
