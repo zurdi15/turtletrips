@@ -70,7 +70,7 @@ export default {
     dates: 'Dates',
     baseCurrency: 'Base currency',
     secondaryCurrency: 'Secondary currency',
-    secondaryCurrencyHint: 'The destination one: a quick pick when adding an expense. Totals, charts and balances stay in the base.',
+    secondaryCurrencyHint: 'The destination currency: offered when adding an expense. Totals stay in the base.',
     secondaryNone: 'None',
     budget: 'Budget',
     budgetPlaceholder: 'Optional',

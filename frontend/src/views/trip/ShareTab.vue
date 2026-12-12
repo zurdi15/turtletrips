@@ -18,10 +18,9 @@ const printTo = `/trips/${props.trip.id}/print`
   <div class="max-w-3xl mx-auto flex flex-col gap-6">
     <section class="bg-surface rounded-card border border-line p-4 sm:p-6">
       <h3 class="text-sm font-semibold text-ink-secondary">{{ t('share.section.title') }}</h3>
-      <p class="text-sm text-ink-muted mt-1 mb-4">
-        {{ trip.share_token ? t('share.section.active') : t('share.section.inactive') }}
-      </p>
-      <ShareLinkPanel :trip="trip" />
+      <!-- sin enlace, la introducción del panel ya explica qué es -->
+      <p v-if="trip.share_token" class="text-sm text-ink-muted mt-1">{{ t('share.section.active') }}</p>
+      <ShareLinkPanel :trip="trip" class="mt-3" />
     </section>
 
     <section class="bg-surface rounded-card border border-line p-4 sm:p-6">
@@ -31,13 +30,13 @@ const printTo = `/trips/${props.trip.id}/print`
           <p class="text-sm text-ink-muted">{{ t('print.openHint') }}</p>
         </div>
         <AuButton
-  :as="RouterLink"
-  :to="printTo"
-            variant="secondary"
-          >
-            <template #icon><i class="pi pi-print" /></template>
-            {{ t('print.open') }}
-          </AuButton>
+          :as="RouterLink"
+          :to="printTo"
+          variant="secondary"
+        >
+          <template #icon><i class="pi pi-print" /></template>
+          {{ t('print.open') }}
+        </AuButton>
       </div>
     </section>
   </div>

@@ -70,7 +70,7 @@ export default {
     dates: 'Fechas',
     baseCurrency: 'Moneda base',
     secondaryCurrency: 'Moneda secundaria',
-    secondaryCurrencyHint: 'La del destino: aparece como opción rápida al apuntar un gasto. Totales, gráficas y saldos siguen en la base.',
+    secondaryCurrencyHint: 'La del destino: se ofrece al apuntar un gasto. Los totales siguen en la base.',
     secondaryNone: 'Ninguna',
     budget: 'Presupuesto',
     budgetPlaceholder: 'Opcional',

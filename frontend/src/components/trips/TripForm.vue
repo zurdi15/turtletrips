@@ -268,11 +268,10 @@ defineExpose({ validate, submit })
     </FormField>
     <div v-if="trip" class="flex flex-col gap-1">
       <label class="text-sm font-medium">{{ t('trips.form.cover') }}</label>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <input ref="coverInput" type="file" accept="image/*" class="hidden" @change="onCoverChosen" />
         <AuButton
           variant="secondary"
-          size="sm"
           :loading="uploadingCover"
           @click="coverInput?.click()"
         >
@@ -281,17 +280,15 @@ defineExpose({ validate, submit })
         </AuButton>
         <AuButton
           variant="secondary"
-          size="sm"
           @click="togglePhotoSearch"
         >
           <template #icon><i class="pi pi-search" /></template>
           {{ t('trips.form.searchOnline') }}
         </AuButton>
         <AuButton
+          v-if="trip.cover_url"
           variant="ghost"
           tone="danger"
-          size="sm"
-          v-if="trip.cover_url"
           @click="removeCover"
         >
           {{ t('trips.form.removePhoto') }}

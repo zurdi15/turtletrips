@@ -2,7 +2,6 @@ export default {
   section: {
     title: 'Share the trip',
     active: 'This trip has an active read-only public link.',
-    inactive: 'Create a link to show the plan to people who do not use the app.',
   },
   link: {
     intro:
@@ -19,9 +18,7 @@ export default {
     copied: 'Link copied',
     saveError: 'Could not update the link',
     privacy:
-      'Expenses, balances, the budget and booking reference codes never travel.',
-    privacyNotes:
-      'Notes do not travel either: not on the trip, the activities, the places, nor the diary. Hard facts do: times, routes, flight numbers and the weather forecast.',
+      'Never shared: expenses, balances, the budget, booking codes or any notes. Times, routes, flight numbers and the weather are.',
   },
   scopes: {
     itinerary: 'Day-by-day itinerary',

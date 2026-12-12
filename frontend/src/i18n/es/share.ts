@@ -2,7 +2,6 @@ export default {
   section: {
     title: 'Compartir el viaje',
     active: 'El viaje tiene un enlace público de solo lectura activo.',
-    inactive: 'Genera un enlace para enseñar el plan a quien no usa la app.',
   },
   link: {
     intro:
@@ -19,9 +18,7 @@ export default {
     copied: 'Enlace copiado',
     saveError: 'No se pudo actualizar el enlace',
     privacy:
-      'Nunca viajan los gastos, los saldos, el presupuesto ni los códigos de reserva.',
-    privacyNotes:
-      'Tampoco las notas: ni las del viaje, ni las de las actividades, ni las de los sitios, ni el diario. Sí viajan los datos duros: horas, rutas, números de vuelo y la previsión del tiempo.',
+      'Nunca se comparten los gastos, los saldos, el presupuesto, los códigos de reserva ni las notas. Sí las horas, las rutas, los vuelos y el tiempo.',
   },
   scopes: {
     itinerary: 'Itinerario día a día',

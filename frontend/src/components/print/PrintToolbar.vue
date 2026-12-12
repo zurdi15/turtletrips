@@ -15,14 +15,14 @@ defineEmits<{ print: [] }>()
     class="print:hidden sticky top-0 z-header bg-surface border-b border-line px-4 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-2"
   >
     <AuButton
-  :as="RouterLink"
-  :to="backTo"
-        variant="ghost"
-        size="sm"
-      >
-        <template #icon><i class="pi pi-arrow-left" /></template>
-        {{ $t('print.back') }}
-      </AuButton>
+      :as="RouterLink"
+      :to="backTo"
+      variant="ghost"
+      size="sm"
+    >
+      <template #icon><i class="pi pi-arrow-left" /></template>
+      {{ $t('print.back') }}
+    </AuButton>
 
     <label class="flex items-center gap-2 text-sm text-ink-secondary cursor-pointer">
       <AuCheckbox v-model="options.map" />

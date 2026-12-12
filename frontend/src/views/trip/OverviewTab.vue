@@ -120,14 +120,14 @@ const initialLoading = computed(
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-sm font-semibold text-ink-secondary">{{ $t('trips.overview.budget') }}</h3>
           <AuButton
-  :as="RouterLink"
-  :to="{ name: 'trip-expenses', params: { id: trip.id } }"
-              variant="ghost"
-              size="sm"
-            >
-              {{ $t('trips.overview.viewExpenses') }}
-              <template #icon-end><i class="pi pi-arrow-right" /></template>
-            </AuButton>
+            :as="RouterLink"
+            :to="{ name: 'trip-expenses', params: { id: trip.id } }"
+            variant="ghost"
+            size="sm"
+          >
+            {{ $t('trips.overview.viewExpenses') }}
+            <template #icon-end><i class="pi pi-arrow-right" /></template>
+          </AuButton>
         </div>
         <div class="flex items-baseline gap-2">
           <span class="text-2xl font-bold text-ink-heading">
@@ -155,14 +155,14 @@ const initialLoading = computed(
             {{ $t('trips.overview.nextBookings') }}
           </h3>
           <AuButton
-  :as="RouterLink"
-  :to="{ name: 'trip-bookings', params: { id: trip.id } }"
-              variant="ghost"
-              size="sm"
-            >
-              {{ $t('trips.overview.viewBookings') }}
-              <template #icon-end><i class="pi pi-arrow-right" /></template>
-            </AuButton>
+            :as="RouterLink"
+            :to="{ name: 'trip-bookings', params: { id: trip.id } }"
+            variant="ghost"
+            size="sm"
+          >
+            {{ $t('trips.overview.viewBookings') }}
+            <template #icon-end><i class="pi pi-arrow-right" /></template>
+          </AuButton>
         </div>
         <div v-if="nextBookings.length" class="tt-stagger flex flex-col gap-2">
           <div

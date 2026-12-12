@@ -41,9 +41,10 @@ defineEmits<{ remove: [event: Event] }>()
       v-if="removable"
       type="button"
       class="flex items-center text-ink-faint hover:text-ink cursor-pointer"
+      :aria-label="$t('common.actions.removeItem', { name: member.name })"
       @click.stop="$emit('remove', $event)"
     >
-      <i class="pi pi-times-circle text-xs" />
+      <i class="pi pi-times text-3xs" />
     </button>
   </span>
 </template>

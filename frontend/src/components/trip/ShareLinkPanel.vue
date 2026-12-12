@@ -162,11 +162,10 @@ function copy() {
       {{ t('share.link.start') }}
     </AuButton>
 
-    <AuAlert
-      tone="warning"
-    >
-      {{ t('share.link.privacy') }}
-      <span class="block mt-1">{{ t('share.link.privacyNotes') }}</span>
-    </AuAlert>
+    <!-- qué nunca sale del enlace: una nota discreta, no un aviso -->
+    <p class="flex gap-2 text-xs text-ink-faint">
+      <i class="pi pi-lock mt-0.5 shrink-0 text-3xs" />
+      <span>{{ t('share.link.privacy') }}</span>
+    </p>
   </div>
 </template>
