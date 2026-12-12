@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { AuButton, AuInput } from 'audhumla'
-import { computed, onMounted, ref } from 'vue'
+import { AuButton, AuInput, AuMenu, type AuMenuEntry } from 'audhumla'
+import { computed, onMounted, provide, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
-import Popover from '../components/ui/AnchoredPopover.vue'
 import PageHeader from '../components/ui/PageHeader.vue'
 import ColorSwatchPopover from '../components/ui/ColorSwatchPopover.vue'
 import FamilyGroup from '../components/travelers/FamilyGroup.vue'
 import TravelerFormDialog from '../components/travelers/TravelerFormDialog.vue'
+import { renameRequestKey } from '../components/travelers/renameRequest'
 import AccountCreateDialog from '../components/travelers/AccountCreateDialog.vue'
 import ResetPasswordDialog from '../components/travelers/ResetPasswordDialog.vue'
 import type { Traveler } from '../api/types'
@@ -17,6 +17,7 @@ import { useTravelersStore } from '../stores/travelers'
 import { useUsersStore } from '../stores/users'
 import { useConfirmDelete } from '../composables/useConfirmDelete'
 import { useNotify } from '../composables/useNotify'
+import { fontIcon } from '../utils/fontIcon'
 
 const travelers = useTravelersStore()
 const families = useFamiliesStore()
@@ -117,7 +118,8 @@ async function persistFamilyOrder() {
 
 // ---- menú admin por viajero (cuenta + familia) ----
 
-const menuPopover = ref<InstanceType<typeof Popover> | null>(null)
+const menuOpen = ref(false)
+const menuAnchor = ref<HTMLElement | null>(null)
 const menuTarget = ref<Traveler | null>(null)
 const menuUser = computed(() =>
   menuTarget.value ? (userByTraveler.value.get(menuTarget.value.id) ?? null) : null,
@@ -126,26 +128,75 @@ const menuIsSelf = computed(() => menuTarget.value?.id === session.travelerId)
 
 function openMenu(event: Event, traveler: Traveler) {
   menuTarget.value = traveler
-  menuPopover.value?.toggle(event)
+  menuAnchor.value = event.currentTarget as HTMLElement
+  menuOpen.value = true
 }
+
+const renameRequest = ref<number | null>(null)
+provide(renameRequestKey, renameRequest)
+
+// un solo menú por fila: nombre, cuenta, familia y, al final, borrar
+const menuItems = computed<AuMenuEntry[]>(() => {
+  const traveler = menuTarget.value
+  if (!traveler) return []
+  const user = menuUser.value
+  const entries: AuMenuEntry[] = [
+    { label: t('common.actions.rename'), icon: fontIcon('pi pi-pencil'), onSelect: () => (renameRequest.value = traveler.id) },
+    { type: 'separator' },
+  ]
+  if (!traveler.has_user) {
+    entries.push({ label: t('travelers.account.createAction'), icon: fontIcon('pi pi-user-plus'), onSelect: createAccount })
+  } else if (user) {
+    entries.push(
+      { label: t('travelers.account.resetPassword'), icon: fontIcon('pi pi-key'), onSelect: resetPassword },
+      {
+        label: user.is_admin ? t('travelers.account.revokeAdmin') : t('travelers.account.makeAdmin'),
+        icon: fontIcon('pi pi-shield'),
+        disabled: menuIsSelf.value,
+        onSelect: toggleAdmin,
+      },
+      {
+        label: t('travelers.account.deleteAction'),
+        icon: fontIcon('pi pi-user-minus'),
+        tone: 'danger',
+        disabled: menuIsSelf.value,
+        onSelect: removeAccount,
+      },
+    )
+  }
+  entries.push(
+    { type: 'separator' },
+    { type: 'label', label: t('travelers.families.moveTitle') },
+    ...families.items.map((family) => ({
+      label: family.name,
+      checked: traveler.family_id === family.id,
+      onSelect: () => moveFamily(family.id),
+    })),
+    { label: t('travelers.families.none'), checked: traveler.family_id === null, onSelect: () => moveFamily(null) },
+  )
+  if (!traveler.has_user) {
+    entries.push(
+      { type: 'separator' },
+      { label: t('common.actions.delete'), icon: fontIcon('pi pi-trash'), tone: 'danger', onSelect: () => remove(traveler) },
+    )
+  }
+  return entries
+})
 
 const showAccountForm = ref(false)
 const showReset = ref(false)
 
 function createAccount() {
-  menuPopover.value?.hide()
   showAccountForm.value = true
 }
 
 function resetPassword() {
-  menuPopover.value?.hide()
   showReset.value = true
 }
 
 async function toggleAdmin() {
   const user = menuUser.value
   if (!user) return
-  menuPopover.value?.hide()
   try {
     await users.update(user.id, { is_admin: !user.is_admin })
   } catch (err) {
@@ -156,7 +207,6 @@ async function toggleAdmin() {
 function removeAccount() {
   const user = menuUser.value
   if (!user) return
-  menuPopover.value?.hide()
   confirmAction({
     message: t('travelers.account.confirmDelete.message', { name: user.username }),
     header: t('travelers.account.confirmDelete.header'),
@@ -173,7 +223,6 @@ function removeAccount() {
 
 async function moveFamily(familyId: number | null) {
   const traveler = menuTarget.value
-  menuPopover.value?.hide()
   if (!traveler || traveler.family_id === familyId) return
   try {
     await travelers.update(traveler.id, { family_id: familyId })
@@ -257,74 +306,12 @@ async function moveFamily(familyId: number | null) {
     <ColorSwatchPopover ref="colorPopover" @select="pickColor" />
 
     <!-- menú admin compartido: cuenta del viajero + familia -->
-    <Popover ref="menuPopover">
-      <div v-if="menuTarget" class="tt-stagger flex flex-col min-w-52">
-        <button
-          v-if="!menuTarget.has_user"
-          type="button"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-left rounded-lg text-ink-secondary hover:bg-surface-hover hover:text-ink transition-colors"
-          @click="createAccount"
-        >
-          <i class="pi pi-user-plus text-sm" /> {{ t('travelers.account.createAction') }}
-        </button>
-        <template v-else-if="menuUser">
-          <button
-            type="button"
-            class="flex items-center gap-2 px-3 py-2 text-sm text-left rounded-lg text-ink-secondary hover:bg-surface-hover hover:text-ink transition-colors"
-            @click="resetPassword"
-          >
-            <i class="pi pi-key text-sm" /> {{ t('travelers.account.resetPassword') }}
-          </button>
-          <!-- deshabilitado = claramente mute: tinta apagada, sin hover y cursor de no-permitido -->
-          <button
-            type="button"
-            class="flex items-center gap-2 px-3 py-2 text-sm text-left rounded-lg transition-colors text-ink-secondary enabled:hover:bg-surface-hover enabled:hover:text-ink disabled:text-ink-disabled disabled:cursor-not-allowed"
-            :disabled="menuIsSelf"
-            @click="toggleAdmin"
-          >
-            <i class="pi pi-shield text-sm" />
-            {{ menuUser.is_admin ? t('travelers.account.revokeAdmin') : t('travelers.account.makeAdmin') }}
-          </button>
-          <button
-            type="button"
-            class="flex items-center gap-2 px-3 py-2 text-sm text-left rounded-lg transition-colors text-red-600 enabled:hover:bg-surface-hover disabled:text-ink-disabled disabled:cursor-not-allowed"
-            :disabled="menuIsSelf"
-            @click="removeAccount"
-          >
-            <i class="pi pi-user-minus text-sm" /> {{ t('travelers.account.deleteAction') }}
-          </button>
-        </template>
-        <div class="border-t border-line-subtle mt-1 pt-1">
-          <div class="px-3 py-1 text-2xs uppercase tracking-wide text-ink-faint">
-            {{ t('travelers.families.moveTitle') }}
-          </div>
-          <button
-            v-for="family in families.items"
-            :key="family.id"
-            type="button"
-            class="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-left rounded-lg text-ink-secondary hover:bg-surface-hover hover:text-ink transition-colors"
-            @click="moveFamily(family.id)"
-          >
-            <i
-              class="pi pi-check text-xs"
-              :class="menuTarget.family_id === family.id ? '' : 'invisible'"
-            />
-            {{ family.name }}
-          </button>
-          <button
-            type="button"
-            class="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-left rounded-lg text-ink-secondary hover:bg-surface-hover hover:text-ink transition-colors"
-            @click="moveFamily(null)"
-          >
-            <i
-              class="pi pi-check text-xs"
-              :class="menuTarget.family_id === null ? '' : 'invisible'"
-            />
-            {{ t('travelers.families.none') }}
-          </button>
-        </div>
-      </div>
-    </Popover>
+    <AuMenu
+      v-model:open="menuOpen"
+      :items="menuItems"
+      :title="menuTarget?.name ?? ''"
+      :anchor="menuAnchor"
+    />
 
     <TravelerFormDialog v-model:visible="showTravelerForm" />
     <AccountCreateDialog v-model:visible="showAccountForm" :traveler="menuTarget" />

@@ -2,6 +2,7 @@
 // su propio módulo (trips.ts, expenses.ts…): aquí solo lo transversal.
 export default {
   actions: {
+    rename: 'Renombrar',
     removeItem: 'Quitar a {name}',
     save: 'Guardar',
     cancel: 'Cancelar',

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RowActions from '../ui/RowActions.vue'
 import { AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -118,25 +119,7 @@ function usernameOf(traveler: Traveler): string | null {
           {{ family?.name ?? t('travelers.families.none') }}
         </h2>
         <span class="text-2xs text-ink-faint">{{ travelers.length }}</span>
-        <div v-if="family && session.isAdmin" class="flex gap-1">
-          <AuIconButton
-            :label="$t('common.actions.edit')"
-            variant="ghost"
-            size="sm"
-            @click="startEdit"
-          >
-            <template #icon><i class="pi pi-pencil" /></template>
-          </AuIconButton>
-          <AuIconButton
-            :label="$t('common.actions.delete')"
-            variant="ghost"
-            tone="danger"
-            size="sm"
-            @click="removeFamily"
-          >
-            <template #icon><i class="pi pi-trash" /></template>
-          </AuIconButton>
-        </div>
+        <RowActions v-if="family && session.isAdmin" always @edit="startEdit" @remove="removeFamily" />
       </template>
     </div>
     <!-- entrada/salida/recolocación suave al crear, borrar o mover viajeros -->

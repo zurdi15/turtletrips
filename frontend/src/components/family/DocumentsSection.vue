@@ -2,6 +2,7 @@
 import { AuIconButton } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import RowActions from '../ui/RowActions.vue'
 import TravelerAvatar from '../ui/TravelerAvatar.vue'
 import UploadButton from '../ui/UploadButton.vue'
 import FileRenameDialog from '../files/FileRenameDialog.vue'
@@ -69,8 +70,9 @@ function remove(doc: Document) {
     </div>
     <p class="text-xs text-ink-faint px-3 mb-3">{{ t('family.documents.hint') }}</p>
 
-    <ul class="flex flex-col gap-3">
-      <li v-for="member in members" :key="member.id" class="rounded-lg bg-surface-soft p-3">
+    <!-- una fila por miembro; sus documentos debajo, solo si tiene -->
+    <ul class="divide-y divide-line-subtle px-3">
+      <li v-for="member in members" :key="member.id" class="py-2.5 first:pt-0 last:pb-0">
         <div class="flex items-center gap-2">
           <TravelerAvatar
             :name="member.name"
@@ -81,10 +83,12 @@ function remove(doc: Document) {
             size="xs"
           />
           <span class="flex-1 text-sm font-medium text-ink truncate">{{ member.name }}</span>
+          <span v-if="!byTraveler.get(member.id)?.length" class="text-xs text-ink-faint">
+            {{ t('family.documents.empty') }}
+          </span>
           <UploadButton
             :label="t('family.documents.add')"
             icon="pi pi-paperclip"
-            severity="secondary"
             outlined
             size="small"
             accept="application/pdf,image/*"
@@ -99,7 +103,7 @@ function remove(doc: Document) {
           <li
             v-for="doc in byTraveler.get(member.id)"
             :key="doc.id"
-            class="flex items-center gap-2 rounded-lg bg-surface border border-line-subtle px-2.5 py-1.5"
+            class="flex items-center gap-2 rounded-lg bg-surface-soft px-2.5 py-1"
           >
             <i :class="fileIcon(doc.content_type)" class="shrink-0" />
             <a
@@ -113,38 +117,21 @@ function remove(doc: Document) {
             <span class="hidden sm:inline text-2xs text-ink-faint shrink-0">
               {{ formatSize(doc.size_bytes) }} · {{ formatDate(doc.created_at) }}
             </span>
-            <span class="flex shrink-0 -mr-1.5">
+            <span class="flex items-center shrink-0 -mr-1.5">
               <AuIconButton
-                :label="t('bookings.files.rename.action')"
+                as="a"
+                :href="store.downloadUrl(doc.id)"
+                download
+                :label="$t('common.actions.download')"
                 variant="ghost"
                 size="sm"
-                @click="openRename(doc)"
               >
-                <template #icon><i class="pi pi-pencil" /></template>
+                <template #icon><i class="pi pi-download" /></template>
               </AuIconButton>
-              <AuIconButton
-                  as="a"
-                  :href="store.downloadUrl(doc.id)"
-                  download
-                  :label="$t('common.actions.download')"
-                  variant="ghost"
-                  size="sm"
-                >
-                  <template #icon><i class="pi pi-download" /></template>
-                </AuIconButton>
-              <AuIconButton
-                :label="$t('common.actions.delete')"
-                variant="ghost"
-                tone="danger"
-                size="sm"
-                @click="remove(doc)"
-              >
-                <template #icon><i class="pi pi-trash" /></template>
-              </AuIconButton>
+              <RowActions always @edit="openRename(doc)" @remove="remove(doc)" />
             </span>
           </li>
         </ul>
-        <p v-else class="mt-2 text-xs text-ink-faint">{{ t('family.documents.empty') }}</p>
       </li>
     </ul>
 

@@ -3,7 +3,7 @@ export default {
     title: 'Documentos',
     hint: 'DNI, pasaporte, carnet de conducir… Los ve y los gestiona toda tu familia; nunca salen en el enlace compartido de un viaje.',
     add: 'Añadir',
-    empty: 'Sin documentos',
+    empty: 'Ninguno aún',
     uploadError: 'No se pudo subir el documento',
     confirmDelete: {
       header: 'Eliminar documento',

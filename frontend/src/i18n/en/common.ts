@@ -1,6 +1,7 @@
 // Shared cross-domain vocabulary; feature texts live in their own module.
 export default {
   actions: {
+    rename: 'Rename',
     removeItem: 'Remove {name}',
     save: 'Save',
     cancel: 'Cancel',

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { AuIconButton, AuInput, AuTooltip } from 'audhumla'
-import { ref } from 'vue'
+import { inject, ref, watch } from 'vue'
 import Pill from '../ui/Pill.vue'
+import RowActions from '../ui/RowActions.vue'
 import type { Traveler } from '../../api/types'
 import { FALLBACK_CATEGORY_COLOR } from '../../stores/categories'
+import { renameRequestKey } from './renameRequest'
 
 const props = defineProps<{
   traveler: Traveler
@@ -33,6 +35,16 @@ const editName = ref('')
 function startEdit() {
   editing.value = true
   editName.value = props.traveler.name
+}
+
+// con menú de administración, renombrar llega desde ese menú
+const renameRequest = inject(renameRequestKey, null)
+if (renameRequest) {
+  watch(renameRequest, (id) => {
+    if (id !== props.traveler.id) return
+    startEdit()
+    renameRequest.value = null
+  })
 }
 
 function confirmEdit() {
@@ -110,36 +122,31 @@ function confirmEdit() {
       </AuTooltip>
       <!-- extras del contexto (p. ej. el toggle de permiso de maletas en Familia) -->
       <slot />
-      <div class="flex gap-1">
-        <AuIconButton
-          :label="$t('common.actions.edit')"
-          variant="ghost"
-          size="sm"
-          v-if="canEdit"
-          @click="startEdit"
-        >
-          <template #icon><i class="pi pi-pencil" /></template>
-        </AuIconButton>
-        <AuIconButton
-          :label="$t('common.actions.delete')"
-          variant="ghost"
-          tone="danger"
-          size="sm"
-          v-if="canRemove"
-          @click="$emit('remove')"
-        >
-          <template #icon><i class="pi pi-trash" /></template>
-        </AuIconButton>
-        <AuIconButton
-          :label="$t('common.actions.more')"
-          variant="ghost"
-          size="sm"
-          v-if="showAdminMenu"
-          @click="$emit('open-menu', $event)"
-        >
-          <template #icon><i class="pi pi-ellipsis-v" /></template>
-        </AuIconButton>
-      </div>
+      <!-- con menú de administración, editar y borrar viven dentro de él -->
+      <AuIconButton
+        v-if="showAdminMenu"
+        :label="$t('common.actions.more')"
+        variant="ghost"
+        size="sm"
+        @click="$emit('open-menu', $event)"
+      >
+        <template #icon><i class="pi pi-ellipsis-v" /></template>
+      </AuIconButton>
+      <RowActions
+        v-else-if="canEdit && canRemove"
+        always
+        @edit="startEdit"
+        @remove="$emit('remove')"
+      />
+      <AuIconButton
+        v-else-if="canEdit"
+        :label="$t('common.actions.edit')"
+        variant="ghost"
+        size="sm"
+        @click="startEdit"
+      >
+        <template #icon><i class="pi pi-pencil" /></template>
+      </AuIconButton>
     </template>
   </li>
 </template>

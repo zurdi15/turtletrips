@@ -139,7 +139,11 @@ async function setBagAllowed(traveler: Traveler, allowed: boolean) {
           </AuTooltip>
         </TravelerItem>
       </TransitionGroup>
-      <p v-if="members.length > 1" class="text-xs text-ink-faint px-3 pt-3">
+      <!-- la pista explica el interruptor: sin interruptores en la lista, sobra -->
+      <p
+        v-if="members.some((m) => m.has_user && m.id !== session.travelerId)"
+        class="text-xs text-ink-faint px-3 pt-3"
+      >
         <i class="pi pi-briefcase text-3xs" /> {{ t('family.bagPermissionHint') }}
       </p>
     </section>

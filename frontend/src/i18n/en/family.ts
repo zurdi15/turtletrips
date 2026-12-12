@@ -3,7 +3,7 @@ export default {
     title: 'Documents',
     hint: 'ID cards, passports, driving licences… Your whole family sees and manages them; they never travel in a trip\'s shared link.',
     add: 'Add',
-    empty: 'No documents yet',
+    empty: 'None yet',
     uploadError: 'The document could not be uploaded',
     confirmDelete: {
       header: 'Delete document',
