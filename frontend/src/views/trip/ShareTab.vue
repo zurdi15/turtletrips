@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import { AuButton } from 'audhumla'
 import { useI18n } from 'vue-i18n'
 import ShareLinkPanel from '../../components/trip/ShareLinkPanel.vue'
@@ -29,14 +30,14 @@ const printTo = `/trips/${props.trip.id}/print`
           <h3 class="text-sm font-semibold text-ink-secondary mb-1">{{ t('print.openTitle') }}</h3>
           <p class="text-sm text-ink-muted">{{ t('print.openHint') }}</p>
         </div>
-        <router-link :to="printTo">
-          <AuButton
+        <AuButton
+  :as="RouterLink"
+  :to="printTo"
             variant="secondary"
           >
             <template #icon><i class="pi pi-print" /></template>
             {{ t('print.open') }}
           </AuButton>
-        </router-link>
       </div>
     </section>
   </div>

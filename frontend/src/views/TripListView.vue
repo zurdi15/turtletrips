@@ -109,17 +109,17 @@ function tripImage(trip: Trip): string | null {
 
       <!-- barra de acciones: nuevo viaje, agrupación y toggle de filtros -->
       <div class="flex flex-col gap-3">
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-2">
+          <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
+          <ClusterBtn v-model="grouping" :options="groupingOptions" icon-only :aria-label="t('trips.grouping.label')" />
           <AuButton
             variant="primary"
-            class="w-full sm:w-auto"
+            class="ml-auto"
             @click="showForm = true"
           >
             <template #icon><i class="pi pi-plus" /></template>
             {{ t('trips.actions.newTrip') }}
           </AuButton>
-          <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
-          <ClusterBtn v-model="grouping" :options="groupingOptions" class="flex-1" />
         </div>
 
         <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->

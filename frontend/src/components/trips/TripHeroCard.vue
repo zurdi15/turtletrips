@@ -16,11 +16,11 @@ defineProps<{ trip: Trip; image: string | null }>()
       <CoverImage
         v-if="image"
         :src="image"
-        img-class="block w-full h-auto min-h-40 max-h-104 object-cover group-hover:scale-105 transition-transform duration-700"
+        img-class="block w-full h-52 sm:h-auto sm:min-h-40 sm:max-h-104 object-cover group-hover:scale-105 transition-transform duration-700"
         :focus-x="trip.cover_url ? trip.cover_focus_x : null"
         :focus-y="trip.cover_url ? trip.cover_focus_y : null"
       />
-      <div v-else class="h-56 bg-linear-to-br from-emerald-600 to-emerald-950" />
+      <div v-else class="h-52 bg-linear-to-br from-emerald-600 to-emerald-950" />
       <div
         class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"
       />

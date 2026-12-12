@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 
+import '@fontsource-variable/inter'
 import 'primeicons/primeicons.css'
 import '@mdi/font/css/materialdesignicons.min.css'
 import 'leaflet/dist/leaflet.css'

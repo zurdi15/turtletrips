@@ -14,6 +14,7 @@ export default {
     noMatch: 'Ningún viaje coincide con los filtros',
   },
   grouping: {
+    label: 'Agrupar viajes',
     byYear: 'Por año',
     byStatus: 'Por estado',
   },

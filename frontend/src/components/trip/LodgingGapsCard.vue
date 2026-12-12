@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import { AuButton } from 'audhumla'
 import { computed } from 'vue'
 import Pill from '../ui/Pill.vue'
@@ -63,8 +64,10 @@ function gapLabel(gap: LodgingGap): string {
           }}
         </p>
       </div>
-      <router-link :to="{ name: 'trip-bookings', params: { id: trip.id } }" class="shrink-0">
-        <AuButton
+      <AuButton
+  :as="RouterLink"
+  :to="{ name: 'trip-bookings', params: { id: trip.id } }"
+  class="shrink-0"
  collapse-label
           variant="ghost"
           size="sm"
@@ -72,7 +75,6 @@ function gapLabel(gap: LodgingGap): string {
           {{ $t('trips.lodging.viewBookings') }}
           <template #icon-end><i class="pi pi-arrow-right" /></template>
         </AuButton>
-      </router-link>
     </div>
   </div>
 </template>

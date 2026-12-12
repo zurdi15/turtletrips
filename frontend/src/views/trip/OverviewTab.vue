@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import { AuButton, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import PlaceMap from '../../components/PlaceMap.vue'
@@ -86,41 +87,47 @@ const initialLoading = computed(
   </div>
   <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="lg:col-span-2 flex flex-col gap-6">
-      <div class="tt-stagger grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div class="bg-surface rounded-card border border-line p-4 text-center">
-          <p class="text-2xl font-bold text-ink-heading">{{ tripDays ?? '—' }}</p>
-          <p class="text-xs text-ink-faint mt-1">{{ $t('trips.stats.tripDays') }}</p>
+      <!-- las cuatro cifras en una sola tarjeta: en móvil caben en una fila -->
+      <dl class="grid grid-cols-4 divide-x divide-line rounded-card border border-line bg-surface py-3">
+        <div class="flex flex-col-reverse items-center gap-0.5 px-1 text-center">
+          <dt class="text-2xs leading-tight text-ink-faint">{{ $t('trips.stats.tripDays') }}</dt>
+          <dd class="text-xl sm:text-2xl font-bold text-ink-heading tabular-nums">{{ tripDays ?? '—' }}</dd>
         </div>
-        <div class="bg-surface rounded-card border border-line p-4 text-center">
-          <p class="text-2xl font-bold" :class="daysToStart != null ? 'text-info' : 'text-ink-heading'">
+        <div class="flex flex-col-reverse items-center gap-0.5 px-1 text-center">
+          <dt class="text-2xs leading-tight text-ink-faint">{{ $t('trips.stats.daysToStart') }}</dt>
+          <dd
+            class="text-xl sm:text-2xl font-bold tabular-nums"
+            :class="daysToStart != null ? 'text-info' : 'text-ink-heading'"
+          >
             {{ daysToStart ?? '—' }}
-          </p>
-          <p class="text-xs text-ink-faint mt-1">{{ $t('trips.stats.daysToStart') }}</p>
+          </dd>
         </div>
-        <div class="bg-surface rounded-card border border-line p-4 text-center">
-          <p class="text-2xl font-bold text-ink-heading">{{ visitedCount }}/{{ places.items.length }}</p>
-          <p class="text-xs text-ink-faint mt-1">{{ $t('trips.stats.placesVisited') }}</p>
+        <div class="flex flex-col-reverse items-center gap-0.5 px-1 text-center">
+          <dt class="text-2xs leading-tight text-ink-faint">{{ $t('trips.stats.placesVisited') }}</dt>
+          <dd class="text-xl sm:text-2xl font-bold text-ink-heading tabular-nums">
+            {{ visitedCount }}/{{ places.items.length }}
+          </dd>
         </div>
-        <div class="bg-surface rounded-card border border-line p-4 text-center">
-          <p class="text-2xl font-bold text-ink-heading">{{ bookings.items.length }}</p>
-          <p class="text-xs text-ink-faint mt-1">{{ $t('trips.stats.bookings') }}</p>
+        <div class="flex flex-col-reverse items-center gap-0.5 px-1 text-center">
+          <dt class="text-2xs leading-tight text-ink-faint">{{ $t('trips.stats.bookings') }}</dt>
+          <dd class="text-xl sm:text-2xl font-bold text-ink-heading tabular-nums">{{ bookings.items.length }}</dd>
         </div>
-      </div>
+      </dl>
 
       <LodgingGapsCard :trip="trip" :bookings="bookings.items" />
 
       <div class="bg-surface rounded-card border border-line p-4">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-sm font-semibold text-ink-secondary">{{ $t('trips.overview.budget') }}</h3>
-          <router-link :to="{ name: 'trip-expenses', params: { id: trip.id } }">
-            <AuButton
+          <AuButton
+  :as="RouterLink"
+  :to="{ name: 'trip-expenses', params: { id: trip.id } }"
               variant="ghost"
               size="sm"
             >
               {{ $t('trips.overview.viewExpenses') }}
               <template #icon-end><i class="pi pi-arrow-right" /></template>
             </AuButton>
-          </router-link>
         </div>
         <div class="flex items-baseline gap-2">
           <span class="text-2xl font-bold text-ink-heading">
@@ -147,15 +154,15 @@ const initialLoading = computed(
           <h3 class="text-sm font-semibold text-ink-secondary">
             {{ $t('trips.overview.nextBookings') }}
           </h3>
-          <router-link :to="{ name: 'trip-bookings', params: { id: trip.id } }">
-            <AuButton
+          <AuButton
+  :as="RouterLink"
+  :to="{ name: 'trip-bookings', params: { id: trip.id } }"
               variant="ghost"
               size="sm"
             >
               {{ $t('trips.overview.viewBookings') }}
               <template #icon-end><i class="pi pi-arrow-right" /></template>
             </AuButton>
-          </router-link>
         </div>
         <div v-if="nextBookings.length" class="tt-stagger flex flex-col gap-2">
           <div

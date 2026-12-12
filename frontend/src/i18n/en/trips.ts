@@ -14,6 +14,7 @@ export default {
     noMatch: 'No trips match the filters',
   },
   grouping: {
+    label: 'Group trips',
     byYear: 'By year',
     byStatus: 'By status',
   },

@@ -4,26 +4,12 @@
 @import 'audhumla/motion.css';
 @import 'audhumla/themes/turtletrips.css';
 
-/* Audhumla vacía la escala de texto y la fuente de Tailwind; tailwindcss/theme.css
-   devuelve lo que se vació y este bloque fija el resto a los valores de siempre,
-   para que los componentes de Audhumla se vean como Turtle Trips y no al revés. */
+/* Turtle Trips usa la escala de texto de Audhumla (la misma de sus componentes,
+   para que un botón y un campo no midan distinto que el texto de al lado);
+   solo añade la fuente (Inter, servida por fontsource) y el escalón 4xl de las cifras grandes. */
 @theme static {
-  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --default-font-family: var(--font-sans);
-  --text-xs: .75rem;
-  --text-xs--line-height: calc(1 / .75);
-  --text-sm: .875rem;
-  --text-sm--line-height: calc(1.25 / .875);
-  --text-base: 1rem;
-  --text-base--line-height: 1.5;
-  --text-lg: 1.125rem;
-  --text-lg--line-height: calc(1.75 / 1.125);
-  --text-xl: 1.25rem;
-  --text-xl--line-height: calc(1.75 / 1.25);
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: calc(2 / 1.5);
-  --text-3xl: 1.875rem;
-  --text-3xl--line-height: 1.2;
   --text-4xl: 2.25rem;
   --text-4xl--line-height: calc(2.5 / 2.25);
 }
@@ -79,8 +65,6 @@
   --color-media-ph-start: var(--tt-media-ph-start);
   --color-media-ph-end: var(--tt-media-ph-end);
 
-  --text-2xs: 0.6875rem;
-  --text-3xs: 0.625rem;
   --text-4xs: 0.5rem;
 
   --radius-card: var(--tt-radius-card);
@@ -295,7 +279,9 @@ html.tt-dark {
 
 body {
   margin: 0;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
   background: var(--tt-page-bg);
   color: var(--tt-ink);
 }
