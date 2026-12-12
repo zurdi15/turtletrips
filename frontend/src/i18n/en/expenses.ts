@@ -86,7 +86,7 @@ export default {
     from: 'From',
     to: 'To',
     allCategories: 'All categories',
-    excludePlaceholder: 'Exclude categories…',
+    excludePlaceholder: 'Exclude…',
     allPlaces: 'All places',
   },
   bulk: {

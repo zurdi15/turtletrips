@@ -2,11 +2,17 @@
 import { AuIconButton, AuTooltip } from 'audhumla'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
+// Solo aparece al subir: mientras se lee hacia abajo taparía justo lo que se
+// está leyendo (una leyenda, un importe), y quien sube es quien lo necesita.
 const visible = ref(false)
+let lastTop = 0
 
 function update() {
   const top = document.documentElement.scrollTop || document.body.scrollTop
-  visible.value = top > 240
+  if (top <= 240) visible.value = false
+  else if (top < lastTop - 4) visible.value = true
+  else if (top > lastTop + 4) visible.value = false
+  lastTop = top
 }
 
 function goToTop() {

@@ -43,7 +43,6 @@ const allCountriesOption = computed(() => ({
     />
     <AuButton
       variant="ghost"
-      size="sm"
       v-if="activeCount"
       @click="$emit('clear')"
     >

@@ -386,7 +386,6 @@ const { saving, save } = useFormDialog({
           icon="pi pi-paperclip"
           severity="secondary"
           outlined
-          size="small"
           accept="application/pdf,image/*"
           @file="(f) => (pendingReceipt = f)"
         />

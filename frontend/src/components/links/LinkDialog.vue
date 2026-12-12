@@ -208,7 +208,6 @@ async function removeImage() {
              es el servidor quien visita la página -->
         <AuButton
           variant="secondary"
-          size="sm"
           v-if="link"
           :loading="imageBusy"
           @click="fetchFromWeb"
@@ -221,7 +220,6 @@ async function removeImage() {
           icon="pi pi-image"
           severity="secondary"
           outlined
-          size="small"
           accept="image/*"
           :loading="imageBusy"
           @file="upload"
@@ -229,7 +227,6 @@ async function removeImage() {
         <AuButton
           variant="ghost"
           tone="danger"
-          size="sm"
           v-if="imageUrl || pendingImage"
           :disabled="imageBusy"
           @click="removeImage"

@@ -66,7 +66,6 @@ defineEmits<{ clear: [] }>()
     />
     <AuButton
       variant="ghost"
-      size="sm"
       v-if="activeFilterCount"
       @click="$emit('clear')"
     >

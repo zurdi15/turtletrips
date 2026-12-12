@@ -226,7 +226,6 @@ const { saving, save } = useFormDialog({
           icon="pi pi-image"
           severity="secondary"
           outlined
-          size="small"
           accept="image/*"
           :loading="uploadingPhoto"
           @file="onPhotoChosen"
@@ -234,7 +233,6 @@ const { saving, save } = useFormDialog({
         <AuButton
           variant="ghost"
           tone="danger"
-          size="sm"
           v-if="photoUrl"
           @click="removePhoto"
         >

@@ -864,3 +864,21 @@ body {
   --au-accent-subtle: var(--tt-brand-tint);
   --au-focus: var(--tt-brand);
 }
+
+/* Controles de zoom de Leaflet: en oscuro, con las superficies de la app en
+   vez del blanco por defecto */
+html.tt-dark .leaflet-bar a,
+html.tt-dark .leaflet-bar a:hover {
+  background-color: var(--tt-surface);
+  color: var(--tt-ink);
+  border-color: var(--tt-line);
+}
+html.tt-dark .leaflet-bar a:hover {
+  background-color: var(--tt-surface-muted);
+}
+html.tt-dark .leaflet-bar a.leaflet-disabled {
+  color: var(--tt-ink-faint);
+}
+html.tt-dark .leaflet-container {
+  background: var(--tt-surface-muted);
+}

@@ -31,7 +31,8 @@ defineProps<{ trip: Trip; image: string | null }>()
           </template>
           <i v-else class="mdi mdi-bag-suitcase-outline text-ink-faint" />
         </div>
-        <div class="absolute top-2 right-2">
+        <!-- fondo opaco bajo la etiqueta: sus tonos son translúcidos y sobre una foto no se leían -->
+        <div class="absolute top-2 right-2 rounded-pill bg-surface">
           <StatusTag :status="trip.status" />
         </div>
       </div>

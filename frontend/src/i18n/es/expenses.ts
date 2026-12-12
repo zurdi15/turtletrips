@@ -86,7 +86,7 @@ export default {
     from: 'Desde',
     to: 'Hasta',
     allCategories: 'Todas las categorías',
-    excludePlaceholder: 'Excluir categorías…',
+    excludePlaceholder: 'Excluir…',
     allPlaces: 'Todos los sitios',
   },
   bulk: {
