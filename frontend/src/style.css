@@ -744,13 +744,55 @@ body {
 .fc .fc-toolbar-title {
   color: var(--tt-cal-ink-strong);
 }
+/* Los botones de la barra del calendario, como un AuButton secundario: misma
+   altura que el resto de controles (36px, 40px en táctil) y la vista activa
+   hundida, como la opción marcada de un selector segmentado */
 .fc .fc-button {
-  background: var(--tt-primary);
-  border-color: var(--tt-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  font-weight: 500;
+  box-shadow: none;
+  text-transform: capitalize;
 }
-.fc .fc-button:hover {
-  background: var(--color-emerald-600);
-  border-color: var(--color-emerald-600);
+@media (pointer: coarse) {
+  .fc .fc-button {
+    height: 2.5rem;
+  }
+}
+.fc .fc-button:hover,
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  background: var(--color-surface-sunken);
+  border-color: var(--color-line-strong);
+  color: var(--color-ink);
+}
+.fc .fc-button:focus-visible,
+.fc .fc-button-primary:not(:disabled).fc-button-active:focus,
+.fc .fc-button-primary:focus {
+  box-shadow: none;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.fc .fc-button-primary:disabled {
+  background: var(--color-surface);
+  border-color: var(--color-line-strong);
+  color: var(--color-ink-muted);
+}
+.fc .fc-toolbar.fc-header-toolbar {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.fc .fc-toolbar-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
 }
 
 /* Los extremos se pintan en el MISMO elemento que el relleno del área (y

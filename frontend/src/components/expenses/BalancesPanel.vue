@@ -205,16 +205,17 @@ async function undo(settlementId: number) {
             <!-- acción ligera: la sección son chips y cifras, un botón sólido
                  pesaba más que el propio saldo -->
             <AuTooltip :content="$t('expenses.balances.settleTooltip')" side="left">
+              <!-- en móvil solo el icono: así la deuda cabe en una línea -->
               <AuButton
                 variant="ghost"
                 size="sm"
-                class="max-sm:w-full"
+                collapse-label
                 :loading="settling"
                 @click="openPayment(t)"
               >
-              <template #icon><i class="pi pi-check" /></template>
-              {{ $t('expenses.balances.settle') }}
-            </AuButton>
+                <template #icon><i class="pi pi-check" /></template>
+                {{ $t('expenses.balances.settle') }}
+              </AuButton>
             </AuTooltip>
           </li>
         </TransitionGroup>
@@ -241,9 +242,9 @@ async function undo(settlementId: number) {
                 size="sm"
                 :loading="settling"
                 @click="undo(s.id)"
-              >
-              <template #icon><i class="pi pi-times" /></template>
-            </AuIconButton>
+                >
+                <template #icon><i class="pi pi-times" /></template>
+              </AuIconButton>
             </AuTooltip>
           </li>
         </TransitionGroup>
