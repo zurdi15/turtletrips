@@ -267,7 +267,6 @@ const { saving, save } = useFormDialog({
           v-if="trip.secondary_currency"
           v-model="currencyPick"
           :options="currencyPickOptions"
-          size="small"
         />
         <AuSelect
           :items="CURRENCIES.map((option) => ({ value: option, label: option }))"
