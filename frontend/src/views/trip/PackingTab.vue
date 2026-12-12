@@ -1,10 +1,8 @@
 <script setup lang="ts">
+import { AuButton, AuIconButton, AuInput, AuSelect, AuTooltip } from 'audhumla'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import Select from 'primevue/select'
 import EmptyState from '../../components/EmptyState.vue'
 import TabSkeleton from '../../components/TabSkeleton.vue'
 import FormDialog from '../../components/ui/FormDialog.vue'
@@ -317,27 +315,27 @@ async function saveTemplate() {
           {{ $t('packing.bagOf', { bag: activeBagLabel }) }}
         </span>
         <!-- el dueño de esta maleta te ha revocado la gestión: solo consulta -->
-        <span
-          v-if="!canEditActive"
-          class="tt-pop-in inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-surface-muted text-ink-muted"
-          v-tooltip.bottom="$t('packing.bagReadOnlyHint')"
-        >
+        <AuTooltip v-if="!canEditActive" :content="$t('packing.bagReadOnlyHint')" side="bottom">
+          <span
+            class="tt-pop-in inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-surface-muted text-ink-muted"
+          >
           <i class="pi pi-lock text-3xs" /> {{ $t('packing.readOnly') }}
         </span>
+        </AuTooltip>
         <span
           v-if="activeTemplateName"
           class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-info-tint text-info-strong"
         >
           <i class="pi pi-briefcase text-3xs" /> {{ $t('packing.templateBadge', { name: activeTemplateName }) }}
-          <button
-            v-if="canEditActive"
-            type="button"
-            class="flex items-center opacity-70 hover:opacity-100 cursor-pointer"
-            v-tooltip.bottom="$t('packing.unlinkTemplate')"
-            @click="unlinkTemplate"
-          >
+          <AuTooltip v-if="canEditActive" :content="$t('packing.unlinkTemplate')" side="bottom">
+            <button
+              type="button"
+              class="flex items-center opacity-70 hover:opacity-100 cursor-pointer"
+              @click="unlinkTemplate"
+            >
             <i class="pi pi-times-circle text-xs" />
           </button>
+          </AuTooltip>
         </span>
         <!-- selección que apunta a una plantilla de otra familia (no legible) -->
         <span
@@ -345,42 +343,40 @@ async function saveTemplate() {
           class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-surface-muted text-ink-muted"
         >
           <i class="pi pi-briefcase text-3xs" /> {{ $t('packing.templateForeign') }}
-          <button
-            v-if="canEditActive"
-            type="button"
-            class="flex items-center opacity-70 hover:opacity-100 cursor-pointer"
-            v-tooltip.bottom="$t('packing.unlinkTemplate')"
-            @click="unlinkTemplate"
-          >
+          <AuTooltip v-if="canEditActive" :content="$t('packing.unlinkTemplate')" side="bottom">
+            <button
+              type="button"
+              class="flex items-center opacity-70 hover:opacity-100 cursor-pointer"
+              @click="unlinkTemplate"
+            >
             <i class="pi pi-times-circle text-xs" />
           </button>
+          </AuTooltip>
         </span>
         <span class="flex-1" />
-        <Select
+        <AuSelect
+          :items="templateOptions"
           v-model="selectedTemplate"
-          :options="templateOptions"
-          optionLabel="label"
-          optionValue="value"
           :placeholder="$t('packing.chooseTemplate')"
           class="w-full sm:w-56"
-          size="small"
+          size="sm"
         >
           <!-- chip del dueño (dot o avatar) en cada opción y en el valor -->
-          <template #option="{ option }">
+          <template #item="{ item }">
             <span class="flex items-center gap-2 min-w-0 w-full">
               <span class="w-4 h-4 grid place-items-center shrink-0">
                 <TravelerAvatar
-                  v-if="option.owner"
-                  :name="option.owner.name"
-                  :color="option.owner.color"
-                  :avatar-url="option.owner.avatar_url"
-                  :focus-x="option.owner.avatar_focus_x"
-                  :focus-y="option.owner.avatar_focus_y"
+                  v-if="item.owner"
+                  :name="item.owner.name"
+                  :color="item.owner.color"
+                  :avatar-url="item.owner.avatar_url"
+                  :focus-x="item.owner.avatar_focus_x"
+                  :focus-y="item.owner.avatar_focus_y"
                   size="xs"
                 />
               </span>
-              <span class="flex-1 truncate">{{ option.name }}</span>
-              <span class="text-xs text-ink-faint shrink-0">{{ option.count }}</span>
+              <span class="flex-1 truncate">{{ item.name }}</span>
+              <span class="text-xs text-ink-faint shrink-0">{{ item.count }}</span>
             </span>
           </template>
           <template #value="{ placeholder }">
@@ -400,36 +396,38 @@ async function saveTemplate() {
             </span>
             <span v-else>{{ placeholder }}</span>
           </template>
-        </Select>
-        <Button
-          v-if="selectedTemplate != null && canEditActive"
-          :label="$t('packing.apply')"
-          icon="pi pi-download"
-          severity="secondary"
-          size="small"
-          v-tooltip.bottom="$t('packing.applyTooltip')"
-          @click="applyTemplate"
-        />
+        </AuSelect>
+        <AuTooltip v-if="selectedTemplate != null && canEditActive" :content="$t('packing.applyTooltip')" side="bottom">
+          <AuButton
+            variant="secondary"
+            size="sm"
+            @click="applyTemplate"
+          >
+          <template #icon><i class="pi pi-download" /></template>
+          {{ $t('packing.apply') }}
+        </AuButton>
+        </AuTooltip>
         <!-- sincronizar escribe la plantilla: solo si es tuya o de un virtual tuyo -->
-        <Button
-          v-if="selectedTemplate != null && activeItems.length && canSyncSelected && canEditActive"
-          icon="pi pi-sync"
-          severity="secondary"
-          outlined
-          size="small"
-          v-tooltip.bottom="$t('packing.syncTooltip')"
-          @click="syncTemplate"
-        />
-        <Button
-          v-if="activeItems.length && canTemplateActive"
-          :label="$t('packing.newTemplate')"
-          icon="pi pi-save"
-          severity="secondary"
-          outlined
-          size="small"
-          v-tooltip.bottom="$t('packing.newTemplateTooltip')"
-          @click="showSaveTemplate = true"
-        />
+        <AuTooltip v-if="selectedTemplate != null && activeItems.length && canSyncSelected && canEditActive" :content="$t('packing.syncTooltip')" side="bottom">
+          <AuIconButton
+            :label="$t('packing.syncTooltip')"
+            variant="secondary"
+            size="sm"
+            @click="syncTemplate"
+          >
+          <template #icon><i class="pi pi-sync" /></template>
+        </AuIconButton>
+        </AuTooltip>
+        <AuTooltip v-if="activeItems.length && canTemplateActive" :content="$t('packing.newTemplateTooltip')" side="bottom">
+          <AuButton
+            variant="secondary"
+            size="sm"
+            @click="showSaveTemplate = true"
+          >
+          <template #icon><i class="pi pi-save" /></template>
+          {{ $t('packing.newTemplate') }}
+        </AuButton>
+        </AuTooltip>
       </div>
       <div v-if="activeProgress.total" class="mt-3">
         <ProgressMeter :value="activeProgress.pct" />
@@ -452,16 +450,17 @@ async function saveTemplate() {
     <div v-if="canEditActive && activeItems.length" class="flex items-center gap-2 mb-3">
       <p v-if="reordering" class="flex-1 text-xs text-ink-faint">{{ $t('packing.reorderHint') }}</p>
       <span v-else class="flex-1" />
-      <Button
-        :icon="reordering ? 'pi pi-check' : 'pi pi-sort-alt'"
-        severity="secondary"
-        size="small"
-        :outlined="!reordering"
-        :aria-label="reordering ? $t('packing.reorderDone') : $t('packing.reorder')"
-        :aria-pressed="reordering"
-        v-tooltip.bottom="reordering ? $t('packing.reorderDone') : $t('packing.reorder')"
-        @click="reordering = !reordering"
-      />
+      <AuTooltip :content="reordering ? $t('packing.reorderDone') : $t('packing.reorder')" side="bottom">
+        <AuIconButton
+          :label="reordering ? $t('packing.reorderDone') : $t('packing.reorder')"
+          :variant="!reordering ? 'secondary' : 'secondary'"
+          size="sm"
+          :aria-pressed="reordering"
+          @click="reordering = !reordering"
+        >
+        <template #icon><i :class="reordering ? 'pi pi-check' : 'pi pi-sort-alt'" /></template>
+      </AuIconButton>
+      </AuTooltip>
     </div>
 
     <TabSkeleton v-if="store.loading && !store.items.length" variant="list" :rows="8" />
@@ -526,15 +525,26 @@ async function saveTemplate() {
         <template #count>{{ activeItems.length }}</template>
         <template #bag><strong>{{ activeBagLabel }}</strong></template>
       </i18n-t>
-      <InputText
+      <AuInput
         v-model="templateName"
         :placeholder="$t('packing.saveTemplateDialog.namePlaceholder')"
         class="w-full"
         @keyup.enter="saveTemplate"
       />
       <template #footer>
-        <Button :label="$t('common.actions.cancel')" severity="secondary" text @click="showSaveTemplate = false" />
-        <Button :label="$t('packing.saveTemplateDialog.save')" icon="pi pi-save" @click="saveTemplate" />
+        <AuButton
+          variant="ghost"
+          @click="showSaveTemplate = false"
+        >
+          {{ $t('common.actions.cancel') }}
+        </AuButton>
+        <AuButton
+          variant="primary"
+          @click="saveTemplate"
+        >
+          <template #icon><i class="pi pi-save" /></template>
+          {{ $t('packing.saveTemplateDialog.save') }}
+        </AuButton>
       </template>
     </FormDialog>
   </div>

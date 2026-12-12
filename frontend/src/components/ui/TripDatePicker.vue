@@ -1,28 +1,27 @@
 <script setup lang="ts">
-// Primitiva TONTA: el DatePicker de PrimeVue con los días del viaje pintados
-// de fondo, para ver de un vistazo dónde cae la fecha que eliges dentro del
-// viaje. Todo lo demás (showIcon, dateFormat, showButtonBar…) pasa de largo
-// vía $attrs, así que se usa igual que el DatePicker de siempre.
-import DatePicker from 'primevue/datepicker'
-import { tripSpanClass, type CalendarDay } from '../../utils/tripCalendar'
+import { AuDateField } from 'audhumla'
+import { computed } from 'vue'
 
-const props = defineProps<{
-  /** fechas del viaje en ISO; sin las dos, se comporta como un DatePicker normal */
+import { parseIsoDate, toIsoDate } from '../../composables/useMoney'
+import { intlLocale } from '../../i18n'
+
+// Fecha suelta con `Date` como modelo (la convención de la app) sobre
+// AuDateField, que trabaja con ISO. Las fechas del viaje no se pintan aquí: el
+// selector de rango es quien las enseña de fondo.
+defineProps<{
   tripStart?: string | null
   tripEnd?: string | null
+  clearable?: boolean
 }>()
 
 const model = defineModel<Date | null>({ default: null })
 
-function dayClass(meta: CalendarDay): string {
-  return tripSpanClass(meta, props.tripStart, props.tripEnd)
-}
+const iso = computed({
+  get: () => (model.value ? toIsoDate(model.value) : null),
+  set: (value: string | null) => (model.value = value ? parseIsoDate(value) : null),
+})
 </script>
 
 <template>
-  <DatePicker v-model="model" v-bind="$attrs">
-    <template #date="{ date }">
-      <span class="tt-day-inner" :class="dayClass(date)">{{ date.day }}</span>
-    </template>
-  </DatePicker>
+  <AuDateField v-model="iso" :clearable="clearable" :locale="intlLocale()" />
 </template>

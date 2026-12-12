@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuSpinner } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import ProgressSpinner from 'primevue/progressspinner'
 import TabSkeleton from '../components/TabSkeleton.vue'
 import TripHeader from '../components/trip/TripHeader.vue'
 import TripTabsNav from '../components/trip/TripTabsNav.vue'
@@ -71,7 +71,7 @@ const tabSkeleton = computed(
       <router-link to="/">{{ $t('trips.notFound.backToList') }}</router-link>
     </div>
     <div v-else-if="!store.current || store.current.id !== tripId" class="flex justify-center py-20">
-      <ProgressSpinner style="width: 40px" />
+      <AuSpinner size="2xl" />
     </div>
     <div v-else>
       <TripHeader :trip="store.current" :bannerImage="bannerImage" />

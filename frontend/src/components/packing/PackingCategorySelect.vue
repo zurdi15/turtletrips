@@ -1,9 +1,7 @@
 <script setup lang="ts">
+import { AuIconButton, AuInput, AuSelect, AuTooltip } from 'audhumla'
 import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import Select from 'primevue/select'
 import { FALLBACK_CATEGORY_COLOR, useCategoriesStore } from '../../stores/categories'
 import { useNotify } from '../../composables/useNotify'
 import { CATEGORY_PALETTE } from '../../theme'
@@ -19,11 +17,11 @@ const categories = useCategoriesStore()
 const notify = useNotify()
 const { t } = useI18n()
 
-// -1 = "nueva categoría": las categorías de verdad son nombres (strings)
-const NEW_CATEGORY = -1
+// centinela de "nueva categoría": las categorías de verdad son nombres que nunca lo contienen
+const NEW_CATEGORY = '\u0000new'
 
 const options = computed(() => [
-  { value: NEW_CATEGORY, label: t('packing.categorySelect.new'), color: null },
+  { value: NEW_CATEGORY, label: t('packing.categorySelect.new'), color: null as string | null },
   ...categories.packing.map((c) => ({
     value: c.name,
     label: c.name,
@@ -32,33 +30,22 @@ const options = computed(() => [
 ])
 const selected = computed(() => options.value.find((o) => o.value === model.value) ?? null)
 
-// "Nueva categoría" va la primera y con un filete debajo: es una acción, no una
-// categoría más (mismo patrón que "Nuevo bloque" en el diálogo de enlaces)
-const selectPt = {
-  option: ({ context }: { context: { option?: { value: string | number } } }) =>
-    context.option?.value === NEW_CATEGORY
-      ? {
-          class:
-            "relative mb-2 overflow-visible! text-primary! after:content-[''] after:absolute after:-inset-x-1 after:-bottom-1 after:border-b after:border-line",
-        }
-      : {},
-}
-
 const creating = ref(false)
 const saving = ref(false)
 const newName = ref('')
-const nameInput = ref<{ $el: HTMLInputElement } | null>(null)
+const nameInput = ref<{ focus: () => void } | null>(null)
 
-function pick(value: string | number) {
+function pick(value: string | undefined) {
+  if (value === undefined) return
   if (value !== NEW_CATEGORY) {
-    model.value = value as string
+    model.value = value
     return
   }
   newName.value = ''
   creating.value = true
   // autofocus no vale en un campo que aparece después, y el Select se queda el
   // foco al cerrarse
-  nextTick(() => setTimeout(() => nameInput.value?.$el.focus()))
+  nextTick(() => setTimeout(() => nameInput.value?.focus()))
 }
 
 async function create() {
@@ -88,10 +75,10 @@ async function create() {
 
 <template>
   <div v-if="creating" class="relative flex items-center min-w-0">
-    <InputText
+    <AuInput
       ref="nameInput"
       v-model="newName"
-      :size="size"
+      :size="size === 'small' ? 'sm' : 'md'"
       :placeholder="t('packing.categorySelect.namePlaceholder')"
       :aria-label="t('packing.categorySelect.namePlaceholder')"
       class="w-full min-w-0 pr-16!"
@@ -99,43 +86,39 @@ async function create() {
       @keydown.esc.prevent.stop="creating = false"
     />
     <span class="absolute right-0.5 flex">
-      <Button
-        icon="pi pi-check"
-        text
-        rounded
-        size="small"
-        :loading="saving"
-        :disabled="!newName.trim()"
-        :aria-label="t('packing.categorySelect.create')"
-        v-tooltip.top="t('packing.categorySelect.create')"
-        @click="create"
-      />
-      <Button
-        icon="pi pi-times"
-        text
-        rounded
-        size="small"
-        severity="secondary"
-        :aria-label="t('common.actions.cancel')"
+      <AuTooltip :content="t('packing.categorySelect.create')" side="top">
+        <AuIconButton
+          :label="t('packing.categorySelect.create')"
+          variant="ghost"
+          size="sm"
+          :loading="saving"
+          :disabled="!newName.trim()"
+          @click="create"
+        >
+        <template #icon><i class="pi pi-check" /></template>
+      </AuIconButton>
+      </AuTooltip>
+      <AuIconButton
+        :label="t('common.actions.cancel')"
+        variant="ghost"
+        size="sm"
         @click="creating = false"
-      />
+      >
+        <template #icon><i class="pi pi-times" /></template>
+      </AuIconButton>
     </span>
   </div>
-  <Select
+  <AuSelect
+    :items="options"
     v-else
     :modelValue="model"
-    :options="options"
-    optionLabel="label"
-    optionValue="value"
-    :size="size"
-    :pt="selectPt"
     @update:modelValue="pick"
   >
-    <template #option="{ option }">
+    <template #item="{ item }">
       <span class="flex items-center gap-2 min-w-0">
-        <i v-if="option.value === NEW_CATEGORY" class="pi pi-plus-circle" />
-        <span v-else class="w-2.5 h-2.5 rounded-full shrink-0" :style="{ background: option.color }" />
-        <span class="truncate">{{ option.label }}</span>
+        <i v-if="item.value === NEW_CATEGORY" class="pi pi-plus-circle text-accent" />
+        <span v-else class="w-2.5 h-2.5 rounded-full shrink-0" :style="{ background: item.color ?? undefined }" />
+        <span class="truncate">{{ item.label }}</span>
       </span>
     </template>
     <template #value="{ placeholder }">
@@ -147,5 +130,5 @@ async function create() {
       <span v-else-if="model" class="truncate">{{ model }}</span>
       <span v-else>{{ placeholder || '&nbsp;' }}</span>
     </template>
-  </Select>
+  </AuSelect>
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { AuButton, AuIconButton, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
-import Button from 'primevue/button'
 import ImageZoom from '../ui/ImageZoom.vue'
 import Pill from '../ui/Pill.vue'
 import type { WorldPlace } from '../../api/types'
@@ -49,15 +49,15 @@ const zoom = ref<InstanceType<typeof ImageZoom> | null>(null)
             </span>
           </div>
         </div>
-        <Button
-          icon="pi pi-times"
-          severity="secondary"
-          text
-          size="small"
+        <AuIconButton
+          :label="$t('common.actions.close')"
+          variant="ghost"
+          size="sm"
           class="-mr-1.5 -mt-1.5"
-          :aria-label="$t('common.actions.close')"
           @click="$emit('close')"
-        />
+        >
+          <template #icon><i class="pi pi-times" /></template>
+        </AuIconButton>
       </div>
 
       <button
@@ -82,24 +82,26 @@ const zoom = ref<InstanceType<typeof ImageZoom> | null>(null)
       </Pill>
 
       <div v-if="place" class="flex flex-wrap items-center gap-2 mt-3">
-        <Button
-          :label="$t('common.actions.edit')"
-          icon="pi pi-pencil"
-          size="small"
-          outlined
-          severity="secondary"
+        <AuButton
+          variant="secondary"
+          size="sm"
           @click="$emit('edit')"
-        />
-        <Button
-          :label="$t('world.confirmRemove.accept')"
-          icon="pi pi-trash"
-          size="small"
-          text
-          severity="danger"
-          :disabled="locked"
-          v-tooltip.top="locked ? $t('world.list.countryLocked') : undefined"
-          @click="$emit('remove')"
-        />
+        >
+          <template #icon><i class="pi pi-pencil" /></template>
+          {{ $t('common.actions.edit') }}
+        </AuButton>
+        <AuTooltip :content="locked ? $t('world.list.countryLocked') : undefined" side="top">
+          <AuButton
+            variant="ghost"
+            tone="danger"
+            size="sm"
+            :disabled="locked"
+            @click="$emit('remove')"
+          >
+          <template #icon><i class="pi pi-trash" /></template>
+          {{ $t('world.confirmRemove.accept') }}
+        </AuButton>
+        </AuTooltip>
       </div>
     </div>
 

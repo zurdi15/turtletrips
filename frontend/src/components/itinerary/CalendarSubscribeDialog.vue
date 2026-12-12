@@ -1,10 +1,8 @@
 <script setup lang="ts">
+import { AuAlert, AuButton, AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Dialog from 'primevue/dialog'
-import InputText from 'primevue/inputtext'
-import Button from 'primevue/button'
-import Message from 'primevue/message'
 import { api } from '../../api/client'
 import { useNotify } from '../../composables/useNotify'
 import type { Trip } from '../../api/types'
@@ -59,47 +57,55 @@ function copy() {
 
       <template v-if="url">
         <div class="flex gap-2">
-          <InputText
+          <AuInput
             :modelValue="url"
             readonly
             class="flex-1 font-mono text-xs!"
             @focus="($event.target as HTMLInputElement).select()"
           />
-          <Button
-            icon="pi pi-copy"
-            severity="secondary"
-            outlined
-            v-tooltip.top="t('itinerary.subscribe.copyTooltip')"
-            @click="copy"
-          />
+          <AuTooltip :content="t('itinerary.subscribe.copyTooltip')" side="top">
+            <AuIconButton
+              :label="t('itinerary.subscribe.copyTooltip')"
+              variant="secondary"
+              @click="copy"
+            >
+            <template #icon><i class="pi pi-copy" /></template>
+          </AuIconButton>
+          </AuTooltip>
         </div>
-        <Button
-          :label="t('itinerary.subscribe.regenerate')"
-          icon="pi pi-refresh"
-          text
-          size="small"
-          class="w-fit"
-          :loading="working"
-          v-tooltip.right="t('itinerary.subscribe.regenerateTooltip')"
-          @click="rotate"
-        />
+        <AuTooltip :content="t('itinerary.subscribe.regenerateTooltip')" side="right">
+          <AuButton
+            variant="ghost"
+            size="sm"
+            class="w-fit"
+            :loading="working"
+            @click="rotate"
+          >
+          <template #icon><i class="pi pi-refresh" /></template>
+          {{ t('itinerary.subscribe.regenerate') }}
+        </AuButton>
+        </AuTooltip>
       </template>
-      <Button
+      <AuButton
+        variant="primary"
         v-else
-        :label="t('itinerary.subscribe.generate')"
-        icon="pi pi-link"
         class="w-fit"
         :loading="working"
         @click="rotate"
-      />
+      >
+        <template #icon><i class="pi pi-link" /></template>
+        {{ t('itinerary.subscribe.generate') }}
+      </AuButton>
 
-      <Message severity="info" size="small">
+      <AuAlert
+        tone="info"
+      >
         <i18n-t keypath="itinerary.subscribe.note" scope="global">
           <template #route>
             <span class="font-mono">/api/v1/calendar/</span>
           </template>
         </i18n-t>
-      </Message>
+      </AuAlert>
     </div>
   </Dialog>
 </template>

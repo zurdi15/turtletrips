@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import { AuButton, AuInput } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
 import ClusterBtn from '../components/ui/ClusterBtn.vue'
 import PageHeader from '../components/ui/PageHeader.vue'
 import EditableListItem from '../components/ui/EditableListItem.vue'
@@ -196,18 +195,20 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
           />
         </ul>
         <div class="flex gap-2">
-          <InputText
+          <AuInput
             v-model="newNames[section.kind]"
             :placeholder="t('settings.categories.newPlaceholder')"
             class="flex-1 min-w-0"
             @keyup.enter="addCategory(section.kind)"
           />
-          <Button
-            :label="t('common.actions.add')"
-            icon="pi pi-plus"
+          <AuButton
+            variant="primary"
             class="shrink-0 max-sm:[&_.p-button-label]:hidden"
             @click="addCategory(section.kind)"
-          />
+          >
+            <template #icon><i class="pi pi-plus" /></template>
+            {{ t('common.actions.add') }}
+          </AuButton>
         </div>
       </section>
 
@@ -218,12 +219,12 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
         </p>
         <div class="flex flex-wrap gap-2">
           <a :href="backupExportUrl" download>
-            <Button
-              :label="t('settings.backup.download')"
-              icon="pi pi-download"
-              severity="secondary"
-              outlined
-            />
+            <AuButton
+              variant="secondary"
+            >
+              <template #icon><i class="pi pi-download" /></template>
+              {{ t('settings.backup.download') }}
+            </AuButton>
           </a>
           <UploadButton
             :label="t('settings.backup.restore')"

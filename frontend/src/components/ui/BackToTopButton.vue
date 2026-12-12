@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { AuIconButton, AuTooltip } from 'audhumla'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import Button from 'primevue/button'
 
 const visible = ref(false)
 
@@ -27,15 +27,16 @@ onBeforeUnmount(() => window.removeEventListener('scroll', update))
       v-if="visible"
       class="pointer-events-none fixed right-4 bottom-24 sm:bottom-6 z-map-overlay"
     >
-      <Button
-        class="pointer-events-auto shadow-lift"
-        icon="pi pi-arrow-up"
-        severity="secondary"
-        rounded
-        :aria-label="$t('common.actions.backToTop')"
-        v-tooltip.top="$t('common.actions.backToTop')"
-        @click="goToTop"
-      />
+      <AuTooltip :content="$t('common.actions.backToTop')" side="top">
+        <AuIconButton
+          :label="$t('common.actions.backToTop')"
+          variant="secondary"
+          class="pointer-events-auto shadow-lift"
+          @click="goToTop"
+        >
+        <template #icon><i class="pi pi-arrow-up" /></template>
+      </AuIconButton>
+      </AuTooltip>
     </div>
   </Transition>
 </template>

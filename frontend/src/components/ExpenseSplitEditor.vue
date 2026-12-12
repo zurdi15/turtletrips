@@ -1,9 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuCheckbox, AuNumberInput } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import Checkbox from 'primevue/checkbox'
-import InputNumber from 'primevue/inputnumber'
 import ClusterBtn from './ui/ClusterBtn.vue'
 import type { SplitMode, Traveler } from '../api/types'
 import { equalSplit, splitRemaining, sumValues } from '../composables/useSplit'
@@ -137,15 +135,16 @@ function fmt(v: number): string {
         <i class="pi pi-users text-xs mr-1" />{{ $t('expenses.split.title') }} {{ summary }}
       </span>
       <span class="flex-1" />
-      <Button
+      <AuButton
+        variant="ghost"
+        size="sm"
         v-if="!expanded"
-        :label="$t('expenses.split.customize')"
-        size="small"
-        text
         :disabled="!travelers.length"
         @click="customize"
-      />
-      <Button v-else :label="$t('expenses.split.reset')" size="small" text severity="secondary" @click="reset" />
+      >
+        {{ $t('expenses.split.customize') }}
+      </AuButton>
+      <AuButton variant="ghost" size="sm" v-else @click="reset">{{ $t('expenses.split.reset') }}</AuButton>
     </div>
     <p v-if="!travelers.length" class="text-xs text-ink-faint mt-1">
       {{ $t('expenses.split.addTravelers') }}
@@ -155,24 +154,19 @@ function fmt(v: number): string {
       <ClusterBtn v-model="mode" :options="modeOptions" size="small" />
       <div class="flex flex-col gap-1.5">
         <div v-for="t in travelers" :key="t.id" class="flex items-center gap-2.5">
-          <Checkbox
-            :modelValue="isChecked(t.id)"
-            binary
-            :inputId="`split-${t.id}`"
-            @update:modelValue="toggle(t.id)"
-          />
+          <AuCheckbox :modelValue="isChecked(t.id)" :id="`split-${t.id}`" @update:modelValue="toggle(t.id)" />
           <label :for="`split-${t.id}`" class="text-sm text-ink flex-1 cursor-pointer">
             {{ t.name }}
           </label>
-          <InputNumber
+          <AuNumberInput
             v-if="isCustomValues && isChecked(t.id)"
             :modelValue="valueOf(t.id)"
-            :minFractionDigits="0"
-            :maxFractionDigits="2"
+            :min-fraction-digits="0"
+            :max-fraction-digits="2"
             :locale="numberLocale"
             :min="0"
             :suffix="mode === 'percent' ? ' %' : undefined"
-            inputClass="w-24 text-right"
+            class="w-28 *:text-right"
             @update:modelValue="(v) => setValue(t.id, v)"
           />
         </div>
@@ -183,13 +177,14 @@ function fmt(v: number): string {
           <template v-if="pending !== 0"> {{ $t('expenses.split.missing', { amount: fmt(pending) }) }}</template>
         </span>
         <span class="flex-1" />
-        <Button
+        <AuButton
+          variant="ghost"
+          size="sm"
           v-if="pending !== 0"
-          :label="$t('expenses.split.fillRemaining')"
-          size="small"
-          text
           @click="fillRemaining"
-        />
+        >
+          {{ $t('expenses.split.fillRemaining') }}
+        </AuButton>
       </div>
     </div>
   </div>

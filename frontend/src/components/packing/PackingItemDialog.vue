@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuInput, AuSelect } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
-import Select from 'primevue/select'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
 import QuantityStepper from '../ui/QuantityStepper.vue'
@@ -66,7 +65,7 @@ const { saving, save } = useFormDialog({
   >
     <div class="grid grid-cols-[1fr_auto] gap-3">
       <FormField :label="t('packing.itemDialog.name')" required>
-        <InputText v-model="name" />
+        <AuInput v-model="name" />
       </FormField>
       <FormField :label="t('packing.quantity')">
         <QuantityStepper v-model="quantity" :label="t('packing.quantity')" class="w-auto!" />
@@ -77,16 +76,11 @@ const { saving, save } = useFormDialog({
         <PackingCategorySelect v-model="category" />
       </FormField>
       <FormField :label="t('packing.itemDialog.bag')">
-        <Select
-          v-model="traveler"
-          :options="bagSelectOptions"
-          optionLabel="label"
-          optionValue="value"
-        />
+        <AuSelect :items="bagSelectOptions" v-model="traveler" />
       </FormField>
     </div>
     <FormField :label="t('packing.purchaseLink')">
-      <InputText v-model="url" placeholder="https://…" />
+      <AuInput v-model="url" placeholder="https://…" />
     </FormField>
   </FormDialog>
 </template>

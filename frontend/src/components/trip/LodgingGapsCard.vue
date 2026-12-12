@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed } from 'vue'
-import Button from 'primevue/button'
 import Pill from '../ui/Pill.vue'
 import type { Booking, Trip } from '../../api/types'
 import { fmtDayShort } from '../../utils/itinerary'
@@ -64,15 +64,14 @@ function gapLabel(gap: LodgingGap): string {
         </p>
       </div>
       <router-link :to="{ name: 'trip-bookings', params: { id: trip.id } }" class="shrink-0">
-        <Button
-          :label="$t('trips.lodging.viewBookings')"
-          text
-          size="small"
-          severity="warn"
-          icon="pi pi-arrow-right"
-          iconPos="right"
+        <AuButton
+          variant="ghost"
+          size="sm"
           class="max-sm:[&_.p-button-label]:hidden"
-        />
+        >
+          {{ $t('trips.lodging.viewBookings') }}
+          <template #icon-end><i class="pi pi-arrow-right" /></template>
+        </AuButton>
       </router-link>
     </div>
   </div>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import { AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
 import Pill from '../ui/Pill.vue'
 import type { Traveler } from '../../api/types'
 import { FALLBACK_CATEGORY_COLOR } from '../../stores/categories'
@@ -46,18 +45,18 @@ function confirmEdit() {
 
 <template>
   <li class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-hover group">
-    <button
-      class="w-6 h-6 rounded-full shrink-0 ring-1 ring-line transition-transform overflow-hidden"
-      :class="canEdit ? 'hover:scale-110' : 'cursor-default'"
-      :style="
+    <AuTooltip :content="canEdit ? $t('common.actions.changeColor') : undefined" side="top">
+      <button
+        class="w-6 h-6 rounded-full shrink-0 ring-1 ring-line transition-transform overflow-hidden"
+        :class="canEdit ? 'hover:scale-110' : 'cursor-default'"
+        :style="
         traveler.avatar_url
           ? undefined
           : { background: traveler.color ?? FALLBACK_CATEGORY_COLOR }
       "
-      v-tooltip.top="canEdit ? $t('common.actions.changeColor') : undefined"
-      :disabled="!canEdit"
-      @click="$emit('pick-color', $event)"
-    >
+        :disabled="!canEdit"
+        @click="$emit('pick-color', $event)"
+      >
       <img
         v-if="traveler.avatar_url"
         :src="traveler.avatar_url"
@@ -65,17 +64,32 @@ function confirmEdit() {
         class="w-full h-full object-cover"
       />
     </button>
+    </AuTooltip>
     <template v-if="editing">
-      <InputText
+      <AuInput
         v-model="editName"
         class="flex-1"
-        size="small"
+        size="sm"
         autofocus
         @keyup.enter="confirmEdit"
         @keyup.escape="editing = false"
       />
-      <Button icon="pi pi-check" text size="small" @click="confirmEdit" />
-      <Button icon="pi pi-times" text size="small" severity="secondary" @click="editing = false" />
+      <AuIconButton
+        :label="$t('common.actions.save')"
+        variant="ghost"
+        size="sm"
+        @click="confirmEdit"
+      >
+        <template #icon><i class="pi pi-check" /></template>
+      </AuIconButton>
+      <AuIconButton
+        :label="$t('common.actions.cancel')"
+        variant="ghost"
+        size="sm"
+        @click="editing = false"
+      >
+        <template #icon><i class="pi pi-times" /></template>
+      </AuIconButton>
     </template>
     <template v-else>
       <span class="flex-1 min-w-0 flex items-baseline gap-2">
@@ -85,42 +99,46 @@ function confirmEdit() {
         </span>
       </span>
       <Pill v-if="isSelf" color="info" pop-in>{{ $t('travelers.badges.you') }}</Pill>
-      <Pill
-        v-else-if="traveler.has_user"
-        color="brand"
-        icon="pi pi-user"
-        pop-in
-        v-tooltip.top="$t('travelers.badges.accountTooltip')"
-      >
+      <AuTooltip v-else-if="traveler.has_user" :content="$t('travelers.badges.accountTooltip')" side="top">
+        <Pill
+          color="brand"
+          icon="pi pi-user"
+          pop-in
+        >
         {{ $t('travelers.badges.account') }}
       </Pill>
+      </AuTooltip>
       <!-- extras del contexto (p. ej. el toggle de permiso de maletas en Familia) -->
       <slot />
       <div class="flex gap-1">
-        <Button
+        <AuIconButton
+          :label="$t('common.actions.edit')"
+          variant="ghost"
+          size="sm"
           v-if="canEdit"
-          icon="pi pi-pencil"
-          text
-          size="small"
-          severity="secondary"
           @click="startEdit"
-        />
-        <Button
+        >
+          <template #icon><i class="pi pi-pencil" /></template>
+        </AuIconButton>
+        <AuIconButton
+          :label="$t('common.actions.delete')"
+          variant="ghost"
+          tone="danger"
+          size="sm"
           v-if="canRemove"
-          icon="pi pi-trash"
-          text
-          size="small"
-          severity="danger"
           @click="$emit('remove')"
-        />
-        <Button
+        >
+          <template #icon><i class="pi pi-trash" /></template>
+        </AuIconButton>
+        <AuIconButton
+          :label="$t('common.actions.more')"
+          variant="ghost"
+          size="sm"
           v-if="showAdminMenu"
-          icon="pi pi-ellipsis-v"
-          text
-          size="small"
-          severity="secondary"
           @click="$emit('open-menu', $event)"
-        />
+        >
+          <template #icon><i class="pi pi-ellipsis-v" /></template>
+        </AuIconButton>
       </div>
     </template>
   </li>

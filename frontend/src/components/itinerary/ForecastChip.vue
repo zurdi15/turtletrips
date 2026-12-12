@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTooltip } from 'audhumla'
 import type { DayForecast } from '../../api/types'
 import { RAIN_ALERT_PCT, weatherIcon } from '../../utils/weather'
 
@@ -13,12 +14,12 @@ defineProps<{ forecast: DayForecast }>()
     <span class="tabular-nums">
       {{ Math.round(forecast.t_max) }}° / {{ Math.round(forecast.t_min) }}°
     </span>
-    <span
-      v-if="(forecast.precip_prob ?? 0) >= RAIN_ALERT_PCT"
-      class="text-info"
-      v-tooltip.top="$t('itinerary.agenda.rainProb', { pct: forecast.precip_prob })"
-    >
+    <AuTooltip v-if="(forecast.precip_prob ?? 0) >= RAIN_ALERT_PCT" :content="$t('itinerary.agenda.rainProb', { pct: forecast.precip_prob })" side="top">
+      <span
+        class="text-info"
+      >
       <i class="mdi mdi-water text-2xs" />{{ forecast.precip_prob }}%
     </span>
+    </AuTooltip>
   </span>
 </template>

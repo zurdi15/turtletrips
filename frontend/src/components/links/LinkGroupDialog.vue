@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuInput } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
 import type { LinkGroup } from '../../api/types'
@@ -41,7 +41,7 @@ const { saving, save } = useFormDialog<LinkGroup>({
     @save="save"
   >
     <FormField :label="$t('links.groupDialog.name')" required>
-      <InputText
+      <AuInput
         v-model="name"
         autofocus
         :placeholder="$t('links.groupDialog.namePlaceholder')"

@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import { AuInput, AuTextarea } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TripDatePicker from '../ui/TripDatePicker.vue'
-import InputText from 'primevue/inputtext'
-import Textarea from 'primevue/textarea'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
 import type { ChecklistItem } from '../../api/types'
@@ -55,7 +54,7 @@ const { saving, save } = useFormDialog<ChecklistItem>({
     @save="save"
   >
     <FormField :label="$t('checklist.dialog.title')" required>
-      <InputText v-model="title" autofocus @keyup.enter="save" />
+      <AuInput v-model="title" autofocus @keyup.enter="save" />
     </FormField>
     <FormField :label="$t('checklist.dialog.due')">
       <TripDatePicker
@@ -68,10 +67,10 @@ const { saving, save } = useFormDialog<ChecklistItem>({
       />
     </FormField>
     <FormField :label="$t('checklist.dialog.url')">
-      <InputText v-model="url" type="url" placeholder="https://…" />
+      <AuInput v-model="url" type="url" placeholder="https://…" />
     </FormField>
     <FormField :label="$t('checklist.dialog.notes')">
-      <Textarea v-model="notes" rows="2" autoResize />
+      <AuTextarea v-model="notes" rows="2" />
     </FormField>
   </FormDialog>
 </template>

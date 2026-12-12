@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { ref } from 'vue'
-import Button from 'primevue/button'
 
 withDefaults(
   defineProps<{
@@ -30,14 +30,15 @@ function onChange(event: Event) {
 <template>
   <span>
     <input ref="input" type="file" :accept="accept" class="hidden" @change="onChange" />
-    <Button
-      :label="label"
-      :icon="icon"
-      :severity="severity"
-      :outlined="outlined"
-      :size="size"
+    <AuButton
+      :variant="outlined ? 'secondary' : 'primary'"
+      :tone="severity === 'danger' ? 'danger' : 'default'"
+      :size="size === 'small' ? 'sm' : size === 'large' ? 'lg' : 'md'"
       :loading="loading"
       @click="input?.click()"
-    />
+    >
+      <template #icon><i :class="icon" /></template>
+      {{ label }}
+    </AuButton>
   </span>
 </template>

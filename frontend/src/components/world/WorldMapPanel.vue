@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { AuIconButton, AuTooltip } from 'audhumla'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import Button from 'primevue/button'
 import { LMap, LTileLayer, LCircleMarker, LMarker, LPopup } from '@vue-leaflet/vue-leaflet'
 import { divIcon, type Icon, type Map as LeafletMap } from 'leaflet'
 import WorldChoroplethLayer from './WorldChoroplethLayer.vue'
@@ -435,16 +435,16 @@ defineExpose({ flyTo, fitAll })
         </LCircleMarker>
       </template>
     </LMap>
-    <Button
-      class="absolute top-2 right-2 z-map-overlay"
-      :icon="showDetailMarkers ? 'pi pi-eye-slash' : 'pi pi-eye'"
-      severity="secondary"
-      outlined
-      rounded
-      :aria-label="$t(showDetailMarkers ? 'world.map.hideDetails' : 'world.map.showDetails')"
-      v-tooltip.bottom="$t(showDetailMarkers ? 'world.map.hideDetails' : 'world.map.showDetails')"
-      @click="showDetailMarkers = !showDetailMarkers"
-    />
+    <AuTooltip :content="$t(showDetailMarkers ? 'world.map.hideDetails' : 'world.map.showDetails')" side="bottom">
+      <AuIconButton
+        :label="$t(showDetailMarkers ? 'world.map.hideDetails' : 'world.map.showDetails')"
+        variant="secondary"
+        class="absolute top-2 right-2 z-map-overlay"
+        @click="showDetailMarkers = !showDetailMarkers"
+      >
+      <template #icon><i :class="showDetailMarkers ? 'pi pi-eye-slash' : 'pi pi-eye'" /></template>
+    </AuIconButton>
+    </AuTooltip>
     <!-- países con regiones a la vista: arriba a la derecha porque el control
          de zoom ocupa la izquierda y la ficha sale por abajo -->
     <div

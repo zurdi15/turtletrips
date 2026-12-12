@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Dialog from 'primevue/dialog'
-import Button from 'primevue/button'
 
 const props = withDefaults(
   defineProps<{
@@ -33,8 +33,8 @@ defineEmits<{ save: [] }>()
       <!-- el fallback vive DENTRO de un #footer siempre declarado: el patrón
            v-if="$slots.footer" sobre el template es frágil en PrimeVue -->
       <slot name="footer">
-        <Button :label="$t('common.actions.cancel')" severity="secondary" text @click="visible = false" />
-        <Button :label="saveText" :loading="saving" @click="$emit('save')" />
+        <AuButton variant="ghost" @click="visible = false">{{ $t('common.actions.cancel') }}</AuButton>
+        <AuButton variant="primary" :loading="saving" @click="$emit('save')">{{ saveText }}</AuButton>
       </slot>
     </template>
   </Dialog>

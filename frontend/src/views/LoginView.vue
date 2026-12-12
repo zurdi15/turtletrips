@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { AuSpinner } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import ProgressSpinner from 'primevue/progressspinner'
 import AuthCard from '../components/auth/AuthCard.vue'
 import LoginForm from '../components/auth/LoginForm.vue'
 import BootstrapForm from '../components/auth/BootstrapForm.vue'
@@ -49,7 +49,7 @@ function onSuccess() {
     <!-- el cambio spinner → formulario entra con un fade suave -->
     <Transition name="tt-fade" mode="out-in">
       <div v-if="mode === null" key="spinner" class="flex justify-center py-6">
-        <ProgressSpinner class="w-10 h-10" stroke-width="4" />
+        <AuSpinner class="w-10 h-10" />
       </div>
       <BootstrapForm v-else-if="mode === 'bootstrap'" key="bootstrap" @success="onSuccess" />
       <LoginForm v-else key="login" @success="onSuccess" />

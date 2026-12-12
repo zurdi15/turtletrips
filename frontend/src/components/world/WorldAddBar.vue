@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Button from 'primevue/button'
+import { AuButton } from 'audhumla'
 import CountrySelect from '../ui/CountrySelect.vue'
 
 // Alta al diario: buscador de ciudades/sitios y selector de países. Visible en
@@ -18,12 +18,13 @@ const codes = defineModel<string[]>('codes', { required: true })
 
 <template>
   <div class="flex flex-wrap items-center gap-2 mb-3">
-    <Button
-      icon="pi pi-plus"
-      :label="$t('world.search.addCity')"
-      severity="primary"
+    <AuButton
+      variant="primary"
       @click="emit('add-city')"
-    />
+    >
+      <template #icon><i class="pi pi-plus" /></template>
+      {{ $t('world.search.addCity') }}
+    </AuButton>
     <CountrySelect
       v-model="codes"
       multiple
@@ -32,13 +33,15 @@ const codes = defineModel<string[]>('codes', { required: true })
       :disabled="adding"
       class="w-full sm:w-80"
     />
-    <Button
+    <AuButton
+      variant="primary"
       v-if="codes.length"
       class="tt-pop-in max-sm:w-full"
-      icon="pi pi-plus"
-      :label="$t('world.search.addCountries', { n: codes.length }, codes.length)"
       :loading="adding"
       @click="emit('add')"
-    />
+    >
+      <template #icon><i class="pi pi-plus" /></template>
+      {{ $t('world.search.addCountries', { n: codes.length }, codes.length) }}
+    </AuButton>
   </div>
 </template>

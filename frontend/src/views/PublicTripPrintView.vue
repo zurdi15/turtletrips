@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
 import TabSkeleton from '../components/TabSkeleton.vue'
 import EmptyState from '../components/EmptyState.vue'
 import PrintToolbar from '../components/print/PrintToolbar.vue'
@@ -74,7 +74,13 @@ const ready = computed(() => !loading.value && !!trip.value)
         :title="t('share.public.errorTitle')"
         :subtitle="t('share.public.errorSubtitle')"
       >
-        <Button :label="t('share.public.retry')" icon="pi pi-refresh" outlined @click="retry" />
+        <AuButton
+          variant="secondary"
+          @click="retry"
+        >
+          <template #icon><i class="pi pi-refresh" /></template>
+          {{ t('share.public.retry') }}
+        </AuButton>
       </EmptyState>
 
       <EmptyState

@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import { AuButton, AuSelect } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import Button from 'primevue/button'
-import Select from 'primevue/select'
 import ClusterBtn from '../../components/ui/ClusterBtn.vue'
 import ActionMenu, { type ActionMenuItem } from '../../components/ui/ActionMenu.vue'
 import ExpenseFormDialog from '../../components/expenses/ExpenseFormDialog.vue'
@@ -79,7 +78,7 @@ const actionItems = computed<ActionMenuItem[]>(() => [
 const isDesktop = useMediaQuery('(min-width: 640px)')
 
 const tableGroup = ref<ExpenseGroupBy>('none')
-const tableGroupOptions = computed(() => [
+const tableGroupOptions = computed<{ value: ExpenseGroupBy; label: string }[]>(() => [
   { value: 'none', label: t('expenses.group.none') },
   { value: 'day', label: t('expenses.group.byDay') },
   { value: 'category', label: t('expenses.group.byCategory') },
@@ -281,23 +280,23 @@ const {
          selector de vista debajo a todo el ancho en móvil (a la derecha en
          escritorio) y, bajo él, filtros y agrupar con su panel -->
     <div class="flex flex-wrap items-center gap-2 mb-3">
-      <Button
-        :label="$t('expenses.actions.newExpense')"
-        icon="pi pi-plus"
+      <AuButton
+        variant="primary"
         class="flex-1 sm:flex-none"
         @click="openNew"
-      />
+      >
+        <template #icon><i class="pi pi-plus" /></template>
+        {{ $t('expenses.actions.newExpense') }}
+      </AuButton>
       <ActionMenu :items="actionItems" :label="$t('common.actions.more')" />
       <span class="hidden sm:block flex-1" />
       <ClusterBtn v-model="viewMode" :options="viewOptions" class="basis-full sm:basis-auto" />
       <div v-if="viewMode !== 'balances'" class="basis-full flex items-center gap-2">
         <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
-        <Select
+        <AuSelect
+          :items="tableGroupOptions"
           v-if="viewMode === 'table'"
           v-model="tableGroup"
-          :options="tableGroupOptions"
-          optionLabel="label"
-          optionValue="value"
           class="flex-1 sm:flex-none sm:w-52"
         />
       </div>

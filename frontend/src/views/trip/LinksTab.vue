@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { AuButton, AuIconButton, AuTooltip } from 'audhumla'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
-import Button from 'primevue/button'
 import EmptyState from '../../components/EmptyState.vue'
 import TabSkeleton from '../../components/TabSkeleton.vue'
 import LinkDialog from '../../components/links/LinkDialog.vue'
@@ -130,23 +130,25 @@ function removeGroup(group: LinkGroup) {
     <!-- los bloques se crean desde el propio enlace ("Nuevo bloque" en su
          selector); Ordenar queda de icono a la derecha, en la misma fila -->
     <div class="flex items-center gap-2 mb-4">
-      <Button
-        :label="$t('links.newLink')"
-        icon="pi pi-plus"
+      <AuButton
+        variant="primary"
         class="flex-1 sm:flex-none"
         @click="openNewIn(null)"
-      />
-      <Button
-        v-if="!isEmpty"
-        :icon="reordering ? 'pi pi-check' : 'pi pi-sort-alt'"
-        :outlined="!reordering"
-        severity="secondary"
-        :aria-label="reordering ? $t('links.reorderDone') : $t('links.reorder')"
-        :aria-pressed="reordering"
-        v-tooltip.bottom="reordering ? $t('links.reorderDone') : $t('links.reorder')"
-        class="ml-auto shrink-0"
-        @click="reordering = !reordering"
-      />
+      >
+        <template #icon><i class="pi pi-plus" /></template>
+        {{ $t('links.newLink') }}
+      </AuButton>
+      <AuTooltip v-if="!isEmpty" :content="reordering ? $t('links.reorderDone') : $t('links.reorder')" side="bottom">
+        <AuIconButton
+          :label="reordering ? $t('links.reorderDone') : $t('links.reorder')"
+          :variant="!reordering ? 'secondary' : 'secondary'"
+          :aria-pressed="reordering"
+          class="ml-auto shrink-0"
+          @click="reordering = !reordering"
+        >
+        <template #icon><i :class="reordering ? 'pi pi-check' : 'pi pi-sort-alt'" /></template>
+      </AuIconButton>
+      </AuTooltip>
     </div>
     <p v-if="reordering" class="text-xs text-ink-faint -mt-2 mb-4">
       {{ $t('links.reorderHint') }}

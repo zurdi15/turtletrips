@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import { AuChip, AuIconButton, AuTooltip } from 'audhumla'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import Tag from 'primevue/tag'
 import RowActions from '../ui/RowActions.vue'
 import EntityLink from '../trip/EntityLink.vue'
 import type { Booking, Expense, Place } from '../../api/types'
@@ -46,19 +45,16 @@ defineEmits<{ select: []; edit: []; remove: []; 'toggle-visited': [] }>()
         <!-- min-h igual al icono (h-9): el nombre queda centrado a su altura -->
         <div class="flex items-center gap-2 flex-wrap min-h-9">
           <span class="font-medium">{{ place.name }}</span>
-          <i
-            v-if="place.priority > 0"
-            class="pi pi-star-fill text-amber-400 text-xs"
-            v-tooltip.top="t('places.mustSee')"
-          />
-          <Tag
-            :value="t(PLACE_CATEGORY_KEYS[place.category])"
+          <AuTooltip v-if="place.priority > 0" :content="t('places.mustSee')" side="top">
+            <i class="pi pi-star-fill text-amber-400 text-xs" />
+          </AuTooltip>
+          <AuChip
             :style="{
               background: `${PLACE_CATEGORY_COLORS[place.category]}20`,
               color: PLACE_CATEGORY_COLORS[place.category],
             }"
             class="text-xs"
-          />
+          >{{ t(PLACE_CATEGORY_KEYS[place.category]) }}</AuChip>
           <!-- enlaces compactos a reserva y gasto: van agrupados para que
                en móvil salten de línea juntos, nunca separados -->
           <span v-if="bookings.length || expenses.length" class="flex items-center gap-2.5">
@@ -101,16 +97,19 @@ defineEmits<{ select: []; edit: []; remove: []; 'toggle-visited': [] }>()
       <span class="shrink-0" @click.stop>
         <RowActions always @edit="$emit('edit')" @remove="$emit('remove')">
           <template #before>
-            <Button
-              :icon="place.visited ? 'pi pi-check-circle' : 'pi pi-circle'"
-              :severity="place.visited ? 'success' : 'secondary'"
-              text
-              size="small"
-              v-tooltip.top="
+            <AuTooltip :content="
                 place.visited ? t('places.card.markPending') : t('places.card.markVisited')
-              "
-              @click="$emit('toggle-visited')"
-            />
+              " side="top">
+              <AuIconButton
+                :label="place.visited ? t('places.card.markPending') : t('places.card.markVisited')"
+                variant="ghost"
+                size="sm"
+                :class="place.visited ? 'text-success' : ''"
+                @click="$emit('toggle-visited')"
+              >
+              <template #icon><i :class="place.visited ? 'pi pi-check-circle' : 'pi pi-circle'" /></template>
+            </AuIconButton>
+            </AuTooltip>
           </template>
         </RowActions>
       </span>

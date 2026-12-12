@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import Textarea from 'primevue/textarea'
 import ImageFramer from '../ui/ImageFramer.vue'
 import ImageZoom from '../ui/ImageZoom.vue'
 import UploadButton from '../ui/UploadButton.vue'
@@ -165,11 +164,10 @@ function confirmDeletePhoto() {
     <div v-if="expanded" class="px-4 pb-4 pt-1 flex flex-col gap-4">
       <!-- diario: autoguardado al salir del textarea -->
       <div>
-        <Textarea
+        <AuTextarea
           v-model="draft"
           class="w-full"
           rows="3"
-          autoResize
           :placeholder="t('itinerary.journal.placeholder')"
           @focus="focused = true"
           @blur="onBlur"
@@ -204,14 +202,14 @@ function confirmDeletePhoto() {
           />
           <div class="flex items-center gap-2">
             <!-- el marco enseña el recorte: para ver la foto entera, el zoom -->
-            <Button
-              :label="t('itinerary.journal.viewPhoto')"
-              icon="pi pi-search-plus"
-              severity="secondary"
-              text
-              size="small"
+            <AuButton
+              variant="ghost"
+              size="sm"
               @click="zoom?.openFrom(framerBox)"
-            />
+            >
+              <template #icon><i class="pi pi-search-plus" /></template>
+              {{ t('itinerary.journal.viewPhoto') }}
+            </AuButton>
             <UploadButton
               :label="t('itinerary.journal.replacePhoto')"
               icon="pi pi-image"
@@ -222,14 +220,15 @@ function confirmDeletePhoto() {
               :loading="uploading"
               @file="onPhoto"
             />
-            <Button
-              :label="t('itinerary.journal.deletePhoto')"
-              icon="pi pi-trash"
-              text
-              size="small"
-              severity="danger"
+            <AuButton
+              variant="ghost"
+              tone="danger"
+              size="sm"
               @click="confirmDeletePhoto"
-            />
+            >
+              <template #icon><i class="pi pi-trash" /></template>
+              {{ t('itinerary.journal.deletePhoto') }}
+            </AuButton>
           </div>
         </div>
         <UploadButton

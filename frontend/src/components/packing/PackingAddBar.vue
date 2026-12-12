@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
 import QuantityStepper from '../ui/QuantityStepper.vue'
 import PackingCategorySelect from './PackingCategorySelect.vue'
 
@@ -51,28 +50,32 @@ async function add() {
 
 <template>
   <div class="flex flex-wrap items-center gap-2">
-    <InputText v-model="name" :placeholder="placeholder" class="w-full sm:w-56" @keyup.enter="add" />
+    <AuInput v-model="name" :placeholder="placeholder" class="w-full sm:w-56" @keyup.enter="add" />
     <QuantityStepper v-model="quantity" :label="t('packing.quantity')" class="shrink-0" />
     <PackingCategorySelect v-model="category" class="flex-1 min-w-0 sm:flex-none sm:w-44" />
-    <Button
-      icon="pi pi-link"
-      severity="secondary"
-      :outlined="!showUrlField"
-      v-tooltip.top="t('packing.addBar.linkTooltip')"
-      @click="showUrlField = !showUrlField"
-    />
-    <InputText
+    <AuTooltip :content="t('packing.addBar.linkTooltip')" side="top">
+      <AuIconButton
+        :label="t('packing.addBar.linkTooltip')"
+        :variant="!showUrlField ? 'secondary' : 'secondary'"
+        @click="showUrlField = !showUrlField"
+      >
+      <template #icon><i class="pi pi-link" /></template>
+    </AuIconButton>
+    </AuTooltip>
+    <AuInput
       v-if="showUrlField"
       v-model="url"
       :placeholder="t('packing.addBar.urlPlaceholder')"
       class="w-full sm:w-56"
       @keyup.enter="add"
     />
-    <Button
-      :label="t('common.actions.add')"
-      icon="pi pi-plus"
+    <AuButton
+      variant="primary"
       class="shrink-0 max-sm:[&_.p-button-label]:hidden"
       @click="add"
-    />
+    >
+      <template #icon><i class="pi pi-plus" /></template>
+      {{ t('common.actions.add') }}
+    </AuButton>
   </div>
 </template>

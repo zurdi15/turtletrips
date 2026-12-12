@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { AuButton, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
-import Button from 'primevue/button'
 import PlaceMap from '../../components/PlaceMap.vue'
 import LodgingGapsCard from '../../components/trip/LodgingGapsCard.vue'
 import TripNotesCard from '../../components/trip/TripNotesCard.vue'
@@ -113,14 +113,13 @@ const initialLoading = computed(
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-sm font-semibold text-ink-secondary">{{ $t('trips.overview.budget') }}</h3>
           <router-link :to="{ name: 'trip-expenses', params: { id: trip.id } }">
-            <Button
-              :label="$t('trips.overview.viewExpenses')"
-              text
-              size="small"
-              severity="warn"
-              icon="pi pi-arrow-right"
-              iconPos="right"
-            />
+            <AuButton
+              variant="ghost"
+              size="sm"
+            >
+              {{ $t('trips.overview.viewExpenses') }}
+              <template #icon-end><i class="pi pi-arrow-right" /></template>
+            </AuButton>
           </router-link>
         </div>
         <div class="flex items-baseline gap-2">
@@ -149,14 +148,13 @@ const initialLoading = computed(
             {{ $t('trips.overview.nextBookings') }}
           </h3>
           <router-link :to="{ name: 'trip-bookings', params: { id: trip.id } }">
-            <Button
-              :label="$t('trips.overview.viewBookings')"
-              text
-              size="small"
-              severity="info"
-              icon="pi pi-arrow-right"
-              iconPos="right"
-            />
+            <AuButton
+              variant="ghost"
+              size="sm"
+            >
+              {{ $t('trips.overview.viewBookings') }}
+              <template #icon-end><i class="pi pi-arrow-right" /></template>
+            </AuButton>
           </router-link>
         </div>
         <div v-if="nextBookings.length" class="tt-stagger flex flex-col gap-2">
@@ -189,16 +187,15 @@ const initialLoading = computed(
                       {{ seg.flight_number }}
                     </span>
                   </p>
-                  <p
-                    v-if="layoverInfo(entry.journey, i)"
-                    class="text-xs truncate"
-                    :class="layoverInfo(entry.journey, i)!.short ? 'text-warn-strong' : 'text-ink-faint'"
-                    v-tooltip.top="
+                  <AuTooltip v-if="layoverInfo(entry.journey, i)" :content="
                       layoverInfo(entry.journey, i)!.short
                         ? $t('itinerary.agenda.shortLayover')
                         : undefined
-                    "
-                  >
+                    " side="top">
+                    <p
+                      class="text-xs truncate"
+                      :class="layoverInfo(entry.journey, i)!.short ? 'text-warn-strong' : 'text-ink-faint'"
+                    >
                     <i
                       :class="
                         layoverInfo(entry.journey, i)!.short
@@ -209,6 +206,7 @@ const initialLoading = computed(
                     />
                     {{ $t('bookings.card.layover') }} · {{ layoverInfo(entry.journey, i)!.text }}
                   </p>
+                  </AuTooltip>
                 </template>
               </div>
             </div>

@@ -1,11 +1,8 @@
 <script setup lang="ts">
+import { AuButton, AuInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AutoComplete from 'primevue/autocomplete'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import Select from 'primevue/select'
-import Textarea from 'primevue/textarea'
 import CountrySelect from '../ui/CountrySelect.vue'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
@@ -57,14 +54,14 @@ const formMonth = ref<number | null>(null)
 const searchValue = ref<string | null>(null)
 const { results: geoResults, loading: geoLoading, search: geoSearch } = useGeocodeSearch()
 
-const kindOptions = computed(() => [
+const kindOptions = computed<{ value: WorldPlaceKind; label: string }[]>(() => [
   { value: 'city', label: t('world.kind.city') },
   { value: 'place', label: t('world.kind.place') },
   { value: 'country', label: t('world.kind.country') },
   // las regiones se marcan desde el mapa (necesitan su código ISO 3166-2):
   // aquí solo aparecen al editar una, para no dejar el selector en blanco
   ...(props.place?.kind === 'region'
-    ? [{ value: 'region', label: t('world.kind.region') }]
+    ? [{ value: 'region' as const, label: t('world.kind.region') }]
     : []),
 ])
 
@@ -192,11 +189,11 @@ const { saving, save } = useFormDialog({
       />
     </FormField>
     <FormField :label="t('world.form.name')" required>
-      <InputText v-model="formName" autofocus />
+      <AuInput v-model="formName" autofocus />
     </FormField>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <FormField :label="t('world.form.kind')">
-        <Select v-model="formKind" :options="kindOptions" optionLabel="label" optionValue="value" />
+        <AuSelect :items="kindOptions" v-model="formKind" />
       </FormField>
       <FormField v-if="formKind !== 'country'" :label="t('world.form.country')">
         <CountrySelect v-model="formCountry" :emptyOption="noCountryOption" />
@@ -205,31 +202,14 @@ const { saving, save } = useFormDialog({
     <!-- cuándo se visitó (retroactivo): da sentido a las estadísticas anuales -->
     <div class="grid grid-cols-2 gap-3">
       <FormField :label="t('world.form.visitedYear')">
-        <Select
-          v-model="formYear"
-          :options="yearOptions"
-          optionLabel="label"
-          optionValue="value"
-          filter
-        />
+        <AuSelect :items="yearOptions" v-model="formYear" searchable />
       </FormField>
       <FormField :label="t('world.form.visitedMonth')">
-        <Select
-          v-model="formMonth"
-          :options="monthOptions"
-          optionLabel="label"
-          optionValue="value"
-          :disabled="formYear == null"
-        />
+        <AuSelect :items="monthOptions" v-model="formMonth" :disabled="formYear == null" />
       </FormField>
     </div>
     <FormField :label="t('world.form.note')">
-      <Textarea
-        v-model="formNote"
-        rows="3"
-        autoResize
-        :placeholder="t('world.form.notePlaceholder')"
-      />
+      <AuTextarea v-model="formNote" rows="3" :placeholder="t('world.form.notePlaceholder')" />
     </FormField>
     <!-- postal del país: una foto que lo resuma (solo al editar) -->
     <div v-if="place && place.kind === 'country'" class="flex flex-col gap-2">
@@ -253,14 +233,15 @@ const { saving, save } = useFormDialog({
           :loading="uploadingPhoto"
           @file="onPhotoChosen"
         />
-        <Button
+        <AuButton
+          variant="ghost"
+          tone="danger"
+          size="sm"
           v-if="photoUrl"
-          :label="t('world.form.removePhoto')"
-          severity="danger"
-          text
-          size="small"
           @click="removePhoto"
-        />
+        >
+          {{ t('world.form.removePhoto') }}
+        </AuButton>
       </div>
     </div>
     <p v-if="place?.auto" class="text-xs text-ink-faint">

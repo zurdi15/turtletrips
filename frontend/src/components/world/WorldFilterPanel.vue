@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import { AuButton, AuInput, AuMultiSelect } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import MultiSelect from 'primevue/multiselect'
 import CountrySelect from '../ui/CountrySelect.vue'
+import type { WorldPlaceKind } from '../../api/types'
 import type { WorldFilterState } from '../../utils/worldGrouping'
 import { CONTINENT_KEYS, CONTINENT_ORDER } from '../../continents'
 
@@ -24,14 +23,14 @@ defineEmits<{ clear: []; 'update:countriesOnly': [value: boolean] }>()
 
 const { t } = useI18n()
 
-const kindFilterOptions = computed(() => [
+const kindFilterOptions = computed<{ value: WorldPlaceKind; label: string }[]>(() => [
   { value: 'country', label: t('world.filters.countries') },
   { value: 'region', label: t('world.filters.regions') },
   { value: 'city', label: t('world.filters.cities') },
   { value: 'place', label: t('world.filters.places') },
 ])
 
-const sourceFilterOptions = computed(() => [
+const sourceFilterOptions = computed<{ value: 'auto' | 'manual'; label: string }[]>(() => [
   { value: 'auto', label: t('world.filters.fromTrips') },
   { value: 'manual', label: t('world.filters.manual') },
 ])
@@ -45,18 +44,16 @@ const filters = computed(() => props.filters)
 
 <template>
   <div class="flex flex-wrap items-center gap-2 bg-surface-muted border border-line rounded-card p-3">
-    <InputText
+    <AuInput
       v-model="filters.searchText"
       :placeholder="t('world.filters.searchPlaceholder')"
       class="w-full sm:w-auto sm:flex-1"
     />
-    <MultiSelect
+    <AuMultiSelect
       v-model="filters.kinds"
-      :options="kindFilterOptions"
-      optionLabel="label"
-      optionValue="value"
+      :items="kindFilterOptions"
       :placeholder="t('world.filters.all')"
-      :maxSelectedLabels="2"
+      :max-labels="2"
       class="flex-1 min-w-menu sm:flex-none sm:w-40"
     />
     <CountrySelect
@@ -68,49 +65,43 @@ const filters = computed(() => props.filters)
       :maxSelectedLabels="1"
       class="flex-1 min-w-menu sm:flex-none sm:w-52"
     />
-    <MultiSelect
+    <AuMultiSelect
       v-model="filters.continents"
-      :options="continentFilterOptions"
-      optionLabel="label"
-      optionValue="value"
+      :items="continentFilterOptions"
       :placeholder="t('world.filters.anyContinent')"
-      :maxSelectedLabels="1"
+      :max-labels="1"
       class="flex-1 min-w-menu sm:flex-none sm:w-48"
     />
-    <MultiSelect
+    <AuMultiSelect
       v-model="filters.sources"
-      :options="sourceFilterOptions"
-      optionLabel="label"
-      optionValue="value"
+      :items="sourceFilterOptions"
       :placeholder="t('world.filters.anySource')"
-      :maxSelectedLabels="1"
+      :max-labels="1"
       class="flex-1 min-w-menu sm:flex-none sm:w-48"
     />
-    <MultiSelect
+    <AuMultiSelect
       v-model="filters.years"
-      :options="yearOptions"
-      optionLabel="label"
-      optionValue="value"
+      :items="yearOptions"
       :placeholder="t('world.filters.anyYear')"
-      :maxSelectedLabels="2"
+      :max-labels="2"
       class="flex-1 min-w-menu sm:flex-none sm:w-40"
     />
-    <Button
-      :label="t('world.filters.countriesOnly')"
-      icon="pi pi-flag"
-      :severity="countriesOnly ? 'primary' : 'secondary'"
-      :outlined="!countriesOnly"
-      size="small"
+    <AuButton
+      :variant="!countriesOnly ? 'secondary' : 'primary'"
+      size="sm"
       @click="$emit('update:countriesOnly', !countriesOnly)"
-    />
-    <Button
+    >
+      <template #icon><i class="pi pi-flag" /></template>
+      {{ t('world.filters.countriesOnly') }}
+    </AuButton>
+    <AuButton
+      variant="ghost"
+      size="sm"
       v-if="activeFilterCount"
-      :label="t('common.actions.clear')"
-      icon="pi pi-times"
-      text
-      severity="secondary"
-      size="small"
       @click="$emit('clear')"
-    />
+    >
+      <template #icon><i class="pi pi-times" /></template>
+      {{ t('common.actions.clear') }}
+    </AuButton>
   </div>
 </template>

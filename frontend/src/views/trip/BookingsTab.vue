@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import Button from 'primevue/button'
 import BookingFormDialog from '../../components/bookings/BookingFormDialog.vue'
 import BookingCard from '../../components/bookings/BookingCard.vue'
 import EmptyState from '../../components/EmptyState.vue'
@@ -121,12 +121,14 @@ function copyCode(code: string) {
 <template>
   <div>
     <div class="flex items-center justify-between mb-4">
-      <Button
-        :label="$t('bookings.newBooking')"
-        icon="pi pi-plus"
+      <AuButton
+        variant="primary"
         class="w-full sm:w-auto"
         @click="openNew"
-      />
+      >
+        <template #icon><i class="pi pi-plus" /></template>
+        {{ $t('bookings.newBooking') }}
+      </AuButton>
     </div>
 
     <TabSkeleton v-if="store.loading && !store.items.length" variant="cards" :rows="3" />

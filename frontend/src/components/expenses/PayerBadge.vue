@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import MemberChip from '../MemberChip.vue'
 import Pill from '../ui/Pill.vue'
@@ -17,22 +18,16 @@ const member = computed(() =>
 </script>
 
 <template>
-  <Pill
-    v-if="!expense.paid"
-    color="warn"
-    icon="pi pi-clock"
-    v-tooltip.top="$t('expenses.table.pendingTooltip')"
-  >
+  <AuTooltip v-if="!expense.paid" :content="$t('expenses.table.pendingTooltip')" side="top">
+    <Pill color="warn" icon="pi pi-clock">
     {{ $t('expenses.table.pendingPill') }}
   </Pill>
-  <Pill
-    v-if="expense.paid_by_common"
-    color="warn"
-    icon="pi pi-wallet"
-    v-tooltip.top="$t('expenses.table.commonTooltip')"
-  >
+  </AuTooltip>
+  <AuTooltip v-if="expense.paid_by_common" :content="$t('expenses.table.commonTooltip')" side="top">
+    <Pill color="warn" icon="pi pi-wallet">
     {{ $t('expenses.table.commonPill') }}
   </Pill>
+  </AuTooltip>
   <MemberChip v-else-if="member" :member="member" />
   <slot v-else />
 </template>

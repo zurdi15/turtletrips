@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import { AuCheckbox, AuChip, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
-import Checkbox from 'primevue/checkbox'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
-import Tag from 'primevue/tag'
 import PayerBadge from './PayerBadge.vue'
 import RowActions from '../ui/RowActions.vue'
 import EntityLink from '../trip/EntityLink.vue'
@@ -83,13 +82,13 @@ const { rowClass } = useRowFlash({
     <Column selectionMode="multiple" headerStyle="width: 2.5rem" />
     <template v-if="groupBy !== 'none'" #groupheader="{ data }">
       <div class="flex items-center gap-3 py-0.5">
-        <Checkbox
-          :modelValue="isGroupSelected(rows, selected, data, groupBy)"
-          binary
-          v-tooltip.right="$t('expenses.table.selectGroup')"
-          @update:modelValue="selected = toggleGroupSelection(rows, selected, data, groupBy)"
-          @click.stop
-        />
+        <AuTooltip :content="$t('expenses.table.selectGroup')" side="right">
+          <AuCheckbox
+            :modelValue="isGroupSelected(rows, selected, data, groupBy)"
+            @update:modelValue="selected = toggleGroupSelection(rows, selected, data, groupBy)"
+            @click.stop
+          />
+        </AuTooltip>
         <span class="font-semibold text-ink">{{ groupLabel(data) }}</span>
         <span class="text-xs text-ink-faint">
           {{ $t('expenses.table.groupCount', { n: groupTotals.get(rowGroupKey(data, groupBy))?.count ?? 0 }) }}
@@ -104,13 +103,12 @@ const { rowClass } = useRowFlash({
     </Column>
     <Column :header="$t('expenses.fields.category')" field="category" style="width: 9rem">
       <template #body="{ data }">
-        <Tag
-          :value="data.category"
+        <AuChip
           :style="{
             background: `${catColor(data.category)}20`,
             color: catColor(data.category),
           }"
-        />
+        >{{ data.category }}</AuChip>
       </template>
     </Column>
     <Column :header="$t('expenses.fields.description')" field="description">

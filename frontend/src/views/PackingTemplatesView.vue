@@ -1,10 +1,8 @@
 <script setup lang="ts">
+import { AuIconButton, AuInput, AuSelect, AuTooltip } from 'audhumla'
 import { computed, onMounted, reactive, ref, watch, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import Select from 'primevue/select'
 import EmptyState from '../components/EmptyState.vue'
 import PageHeader from '../components/ui/PageHeader.vue'
 import TravelerAvatar from '../components/ui/TravelerAvatar.vue'
@@ -231,42 +229,52 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
         <div v-else class="bg-surface rounded-card border border-line p-5">
           <div class="flex items-center gap-2 mb-4">
             <template v-if="renaming">
-              <InputText
+              <AuInput
                 v-model="renameValue"
                 class="flex-1"
                 autofocus
                 @keyup.enter="confirmRename"
                 @keyup.escape="renaming = false"
               />
-              <Button icon="pi pi-check" text @click="confirmRename" />
-              <Button icon="pi pi-times" text severity="secondary" @click="renaming = false" />
+              <AuIconButton
+                :label="$t('common.actions.save')"
+                variant="ghost"
+                @click="confirmRename"
+              >
+                <template #icon><i class="pi pi-check" /></template>
+              </AuIconButton>
+              <AuIconButton
+                :label="$t('common.actions.cancel')"
+                variant="ghost"
+                @click="renaming = false"
+              >
+                <template #icon><i class="pi pi-times" /></template>
+              </AuIconButton>
             </template>
             <template v-else>
               <h2 class="text-lg font-semibold text-ink-heading">{{ store.detail.name }}</h2>
               <!-- dueño de la plantilla: el admin puede reasignarla a otro viajero -->
-              <Select
+              <AuSelect
+                :items="travelers.items.map((option) => ({ ...option, value: option.id, label: option.name }))"
                 v-if="session.isAdmin"
                 v-model="detailOwnerId"
-                :options="travelers.items"
-                optionLabel="name"
-                optionValue="id"
-                size="small"
+                size="sm"
                 class="w-44"
                 :aria-label="$t('packing.templates.owner')"
               >
-                <template #option="{ option }">
+                <template #item="{ item }">
                   <span class="flex items-center gap-2 min-w-0">
                     <span class="w-4 h-4 grid place-items-center shrink-0">
                       <TravelerAvatar
-                        :name="option.name"
-                        :color="option.color"
-                        :avatar-url="option.avatar_url"
-                        :focus-x="option.avatar_focus_x"
-                        :focus-y="option.avatar_focus_y"
+                        :name="item.name"
+                        :color="item.color"
+                        :avatar-url="item.avatar_url"
+                        :focus-x="item.avatar_focus_x"
+                        :focus-y="item.avatar_focus_y"
                         size="xs"
                       />
                     </span>
-                    <span class="truncate">{{ option.name }}</span>
+                    <span class="truncate">{{ item.name }}</span>
                   </span>
                 </template>
                 <template #value="{ placeholder }">
@@ -289,7 +297,7 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
                   </span>
                   <span v-else>{{ placeholder }}</span>
                 </template>
-              </Select>
+              </AuSelect>
               <span
                 v-else-if="detailOwner"
                 class="tt-pop-in inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-surface-muted text-ink-muted"
@@ -305,31 +313,36 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
                 {{ detailOwner.id === session.travelerId ? $t('packing.templates.ownerYou') : detailOwner.name }}
               </span>
               <!-- plantilla de otro usuario de tu familia: solo consulta -->
-              <span
-                v-if="!canEditDetail"
-                class="tt-pop-in inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-surface-muted text-ink-muted"
-                v-tooltip.bottom="$t('packing.templatesView.readOnlyHint')"
-              >
+              <AuTooltip v-if="!canEditDetail" :content="$t('packing.templatesView.readOnlyHint')" side="bottom">
+                <span
+                  class="tt-pop-in inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-surface-muted text-ink-muted"
+                >
                 <i class="pi pi-lock text-3xs" /> {{ $t('packing.readOnly') }}
               </span>
+              </AuTooltip>
               <span class="flex-1" />
               <template v-if="canEditDetail">
-                <Button
-                  icon="pi pi-pencil"
-                  text
-                  size="small"
-                  severity="secondary"
-                  v-tooltip.top="$t('packing.templatesView.rename')"
-                  @click="renaming = true; renameValue = store.detail.name"
-                />
-                <Button
-                  icon="pi pi-trash"
-                  text
-                  size="small"
-                  severity="danger"
-                  v-tooltip.top="$t('packing.confirmRemoveTemplate.header')"
-                  @click="removeTemplate"
-                />
+                <AuTooltip :content="$t('packing.templatesView.rename')" side="top">
+                  <AuIconButton
+                    :label="$t('packing.templatesView.rename')"
+                    variant="ghost"
+                    size="sm"
+                    @click="renaming = true; renameValue = store.detail.name"
+                  >
+                  <template #icon><i class="pi pi-pencil" /></template>
+                </AuIconButton>
+                </AuTooltip>
+                <AuTooltip :content="$t('packing.confirmRemoveTemplate.header')" side="top">
+                  <AuIconButton
+                    :label="$t('packing.confirmRemoveTemplate.header')"
+                    variant="ghost"
+                    tone="danger"
+                    size="sm"
+                    @click="removeTemplate"
+                  >
+                  <template #icon><i class="pi pi-trash" /></template>
+                </AuIconButton>
+                </AuTooltip>
               </template>
             </template>
           </div>
@@ -350,16 +363,17 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
               {{ $t('packing.reorderHint') }}
             </p>
             <span v-else class="flex-1" />
-            <Button
-              :icon="reordering ? 'pi pi-check' : 'pi pi-sort-alt'"
-              severity="secondary"
-              size="small"
-              :outlined="!reordering"
-              :aria-label="reordering ? $t('packing.reorderDone') : $t('packing.reorder')"
-              :aria-pressed="reordering"
-              v-tooltip.bottom="reordering ? $t('packing.reorderDone') : $t('packing.reorder')"
-              @click="reordering = !reordering"
-            />
+            <AuTooltip :content="reordering ? $t('packing.reorderDone') : $t('packing.reorder')" side="bottom">
+              <AuIconButton
+                :label="reordering ? $t('packing.reorderDone') : $t('packing.reorder')"
+                :variant="!reordering ? 'secondary' : 'secondary'"
+                size="sm"
+                :aria-pressed="reordering"
+                @click="reordering = !reordering"
+              >
+              <template #icon><i :class="reordering ? 'pi pi-check' : 'pi pi-sort-alt'" /></template>
+            </AuIconButton>
+            </AuTooltip>
           </div>
 
           <p v-if="!store.detail.items.length" class="text-sm text-ink-faint py-4 text-center">

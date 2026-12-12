@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuIconButton } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
 import UploadButton from './ui/UploadButton.vue'
 import { useAttachmentsStore } from '../stores/attachments'
 import { useConfirmDelete } from '../composables/useConfirmDelete'
@@ -71,16 +71,24 @@ function remove(id: number, name: string) {
           </a>
           <span class="text-xs text-ink-faint shrink-0">{{ formatSize(att.size_bytes) }}</span>
           <a :href="store.downloadUrl(att.id)" download class="shrink-0">
-            <Button icon="pi pi-download" text size="small" severity="secondary" />
+            <AuIconButton
+              :label="$t('common.actions.download')"
+              variant="ghost"
+              size="sm"
+            >
+              <template #icon><i class="pi pi-download" /></template>
+            </AuIconButton>
           </a>
-          <Button
-            icon="pi pi-times"
-            text
-            size="small"
-            severity="danger"
+          <AuIconButton
+            :label="$t('common.actions.cancel')"
+            variant="ghost"
+            tone="danger"
+            size="sm"
             class="shrink-0"
             @click="remove(att.id, att.original_name)"
-          />
+          >
+            <template #icon><i class="pi pi-times" /></template>
+          </AuIconButton>
         </div>
       </template>
       <UploadButton

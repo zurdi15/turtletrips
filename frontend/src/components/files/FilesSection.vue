@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import Button from 'primevue/button'
+import { AuChip, AuIconButton, AuTooltip } from 'audhumla'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
-import Tag from 'primevue/tag'
 import EntityLink from '../trip/EntityLink.vue'
 import type { Attachment } from '../../api/types'
 import { useAttachmentsStore } from '../../stores/attachments'
@@ -64,11 +63,9 @@ function rowClass(row: Attachment): string {
     >
       <template #body="{ data }">
         <template v-if="kind === 'trip'">
-          <Tag
+          <AuChip
             v-if="data.booking_id && bookingTitle.get(data.booking_id)"
-            :value="bookingTitle.get(data.booking_id)"
-            severity="secondary"
-          />
+          >{{ bookingTitle.get(data.booking_id) }}</AuChip>
           <span v-else class="text-xs text-ink-faint">{{ $t('bookings.files.tripLevel') }}</span>
         </template>
         <span v-else class="flex items-center gap-2 min-w-0">
@@ -92,25 +89,34 @@ function rowClass(row: Attachment): string {
     <Column style="width: 8rem">
       <template #body="{ data }">
         <div class="flex gap-1 justify-end">
-          <Button
-            icon="pi pi-pencil"
-            text
-            size="small"
-            severity="secondary"
-            :aria-label="$t('bookings.files.rename.action')"
-            v-tooltip.top="$t('bookings.files.rename.action')"
-            @click="$emit('rename', data)"
-          />
+          <AuTooltip :content="$t('bookings.files.rename.action')" side="top">
+            <AuIconButton
+              :label="$t('bookings.files.rename.action')"
+              variant="ghost"
+              size="sm"
+              @click="$emit('rename', data)"
+            >
+            <template #icon><i class="pi pi-pencil" /></template>
+          </AuIconButton>
+          </AuTooltip>
           <a :href="store.downloadUrl(data.id)" download>
-            <Button icon="pi pi-download" text size="small" severity="secondary" />
+            <AuIconButton
+              :label="$t('common.actions.download')"
+              variant="ghost"
+              size="sm"
+            >
+              <template #icon><i class="pi pi-download" /></template>
+            </AuIconButton>
           </a>
-          <Button
-            icon="pi pi-trash"
-            text
-            size="small"
-            severity="danger"
+          <AuIconButton
+            :label="$t('common.actions.delete')"
+            variant="ghost"
+            tone="danger"
+            size="sm"
             @click="$emit('remove', data.id, data.original_name)"
-          />
+          >
+            <template #icon><i class="pi pi-trash" /></template>
+          </AuIconButton>
         </div>
       </template>
     </Column>
@@ -135,24 +141,32 @@ function rowClass(row: Attachment): string {
           {{ att.original_name }}
         </a>
         <div class="flex gap-1 -mt-1.5 -mr-1.5 shrink-0">
-          <Button
-            icon="pi pi-pencil"
-            text
-            size="small"
-            severity="secondary"
-            :aria-label="$t('bookings.files.rename.action')"
+          <AuIconButton
+            :label="$t('bookings.files.rename.action')"
+            variant="ghost"
+            size="sm"
             @click="$emit('rename', att)"
-          />
+          >
+            <template #icon><i class="pi pi-pencil" /></template>
+          </AuIconButton>
           <a :href="store.downloadUrl(att.id)" download>
-            <Button icon="pi pi-download" text size="small" severity="secondary" />
+            <AuIconButton
+              :label="$t('common.actions.download')"
+              variant="ghost"
+              size="sm"
+            >
+              <template #icon><i class="pi pi-download" /></template>
+            </AuIconButton>
           </a>
-          <Button
-            icon="pi pi-trash"
-            text
-            size="small"
-            severity="danger"
+          <AuIconButton
+            :label="$t('common.actions.delete')"
+            variant="ghost"
+            tone="danger"
+            size="sm"
             @click="$emit('remove', att.id, att.original_name)"
-          />
+          >
+            <template #icon><i class="pi pi-trash" /></template>
+          </AuIconButton>
         </div>
       </div>
       <dl class="mt-2 flex flex-col gap-1 text-xs">
@@ -162,11 +176,9 @@ function rowClass(row: Attachment): string {
           </dt>
           <dd class="min-w-0 flex items-center gap-2">
             <template v-if="kind === 'trip'">
-              <Tag
+              <AuChip
                 v-if="att.booking_id && bookingTitle.get(att.booking_id)"
-                :value="bookingTitle.get(att.booking_id)"
-                severity="secondary"
-              />
+              >{{ bookingTitle.get(att.booking_id) }}</AuChip>
               <span v-else class="text-ink-faint">{{ $t('bookings.files.tripLevel') }}</span>
             </template>
             <template v-else>

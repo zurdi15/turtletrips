@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import { AuButton, AuChip, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
-import Button from 'primevue/button'
-import Tag from 'primevue/tag'
 import AttachmentList from '../AttachmentList.vue'
 import MemberChip from '../MemberChip.vue'
 import Pill from '../ui/Pill.vue'
@@ -55,22 +54,20 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
         <span v-if="booking.provider" class="text-sm text-ink-faint">
           {{ booking.provider }}
         </span>
-        <Tag
-          v-if="booking.confirmation_code"
-          :value="booking.confirmation_code"
-          severity="secondary"
-          class="cursor-pointer font-mono"
-          v-tooltip.top="$t('bookings.card.copyBookingCode')"
-          @click="$emit('copy-code', booking.confirmation_code!)"
-        />
-        <span v-if="booking.flight_number" class="max-sm:basis-full">
-          <Tag
-            :value="booking.flight_number"
-            severity="info"
+        <AuTooltip v-if="booking.confirmation_code" :content="$t('bookings.card.copyBookingCode')" side="top">
+          <AuChip
             class="cursor-pointer font-mono"
-            v-tooltip.top="$t('bookings.card.copyFlightCode')"
-            @click="$emit('copy-code', booking.flight_number!)"
-          />
+            @click="$emit('copy-code', booking.confirmation_code!)"
+          >{{ booking.confirmation_code }}</AuChip>
+        </AuTooltip>
+        <span v-if="booking.flight_number" class="max-sm:basis-full">
+          <AuTooltip :content="$t('bookings.card.copyFlightCode')" side="top">
+            <AuChip
+              tone="info"
+              class="cursor-pointer font-mono"
+              @click="$emit('copy-code', booking.flight_number!)"
+            >{{ booking.flight_number }}</AuChip>
+          </AuTooltip>
         </span>
       </div>
 
@@ -122,26 +119,26 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
                   <!-- en móvil el número de vuelo va SIEMPRE en su fila: si no,
                        caía en la de la ruta o bajaba según el largo de las fechas -->
                   <span v-if="seg.flight_number" class="max-sm:basis-full">
-                    <Tag
-                      :value="seg.flight_number"
-                      severity="info"
-                      class="cursor-pointer font-mono"
-                      v-tooltip.top="$t('bookings.card.copyFlightCode')"
-                      @click="$emit('copy-code', seg.flight_number!)"
-                    />
+                    <AuTooltip :content="$t('bookings.card.copyFlightCode')" side="top">
+                      <AuChip
+                        tone="info"
+                        class="cursor-pointer font-mono"
+                        @click="$emit('copy-code', seg.flight_number!)"
+                      >{{ seg.flight_number }}</AuChip>
+                    </AuTooltip>
                   </span>
                 </span>
-                <span
-                  v-if="layoverInfo(journey, i)"
-                  class="flex items-center gap-1.5 text-xs pl-4"
-                  :class="layoverInfo(journey, i)!.short ? 'text-warn-strong' : 'text-ink-faint'"
-                  v-tooltip.top="
+                <AuTooltip v-if="layoverInfo(journey, i)" :content="
                     layoverInfo(journey, i)!.short ? $t('itinerary.agenda.shortLayover') : undefined
-                  "
-                >
+                  " side="top">
+                  <span
+                    class="flex items-center gap-1.5 text-xs pl-4"
+                    :class="layoverInfo(journey, i)!.short ? 'text-warn-strong' : 'text-ink-faint'"
+                  >
                   <i :class="layoverInfo(journey, i)!.short ? 'mdi mdi-alert-outline' : 'mdi mdi-timer-sand'" />
                   {{ $t('bookings.card.layover') }}: {{ layoverInfo(journey, i)!.text }}
                 </span>
+                </AuTooltip>
               </template>
             </div>
           </template>
@@ -158,9 +155,11 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
           </template>
           <span v-if="addressLine" class="flex items-center gap-1 min-w-0">
             <i class="pi pi-map-marker text-xs shrink-0" />
-            <span class="truncate max-w-[24rem]" v-tooltip.top="booking.address">
+            <AuTooltip :content="booking.address ?? undefined" side="top">
+              <span class="truncate max-w-[24rem]">
               {{ addressLine }}
             </span>
+            </AuTooltip>
           </span>
         </div>
         <!-- sitio y gasto como iconos, siempre en su propia fila -->
@@ -187,27 +186,28 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
       >
         <!-- en móvil el pagador se calla: la fila de iconos ya enlaza al
              gasto, que es quien lleva el pagador -->
-        <Pill
-          v-if="booking.paid_by_common"
-          color="warn"
-          icon="pi pi-wallet"
-          class="mt-0.5 hidden sm:inline-flex"
-          v-tooltip.left="$t('bookings.card.paidFromCommon')"
-        >
+        <AuTooltip v-if="booking.paid_by_common" :content="$t('bookings.card.paidFromCommon')" side="left">
+          <Pill
+            color="warn"
+            icon="pi pi-wallet"
+            class="mt-0.5 hidden sm:inline-flex"
+          >
           {{ $t('bookings.card.commonFund') }}
         </Pill>
+        </AuTooltip>
         <MemberChip v-else-if="payer" :member="payer" class="mt-0.5 hidden sm:inline-flex" />
         <!-- normalmente el gasto nace solo con la reserva; este botón es
              la vía de regeneración (gasto borrado o tasa no disponible) -->
-        <Button
+        <AuButton
+          variant="ghost"
+          size="sm"
           v-if="booking.cost_amount != null && !expenseId"
-          :label="$t('bookings.card.createExpense')"
-          size="small"
-          text
-          icon="pi pi-wallet"
           :loading="creatingExpense"
           @click="$emit('create-expense')"
-        />
+        >
+          <template #icon><i class="pi pi-wallet" /></template>
+          {{ $t('bookings.card.createExpense') }}
+        </AuButton>
       </div>
     </div>
     <div class="mt-3 pt-3 border-t border-line-subtle">

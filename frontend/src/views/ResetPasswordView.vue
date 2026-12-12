@@ -1,10 +1,8 @@
 <script setup lang="ts">
+import { AuButton, AuInput, AuSpinner } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import ProgressSpinner from 'primevue/progressspinner'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
 import AuthCard from '../components/auth/AuthCard.vue'
 import ResetPasswordForm from '../components/auth/ResetPasswordForm.vue'
 import FormField from '../components/ui/FormField.vue'
@@ -74,7 +72,7 @@ function onSuccess() {
   <AuthCard :title="t('auth.reset.title')">
     <Transition name="tt-fade" mode="out-in">
       <div v-if="checking" key="checking" class="flex flex-col items-center gap-3 py-6">
-        <ProgressSpinner class="w-10 h-10" stroke-width="4" />
+        <AuSpinner class="w-10 h-10" />
         <p class="text-sm text-ink-muted">{{ t('auth.reset.checking') }}</p>
       </div>
 
@@ -90,11 +88,13 @@ function onSuccess() {
             <p class="text-sm text-ink-secondary">{{ t('auth.reset.invalid.body') }}</p>
           </div>
         </div>
-        <Button :label="t('auth.reset.invalid.paste')" outlined @click="startOver" />
-        <Button
-          :label="t('auth.reset.invalid.retry')"
+        <AuButton variant="secondary" @click="startOver">{{ t('auth.reset.invalid.paste') }}</AuButton>
+        <AuButton
+          variant="primary"
           @click="router.push({ name: 'forgot-password' })"
-        />
+        >
+          {{ t('auth.reset.invalid.retry') }}
+        </AuButton>
       </div>
 
       <ResetPasswordForm
@@ -108,21 +108,24 @@ function onSuccess() {
       <form v-else key="paste" class="tt-stagger flex flex-col gap-4" @submit.prevent="usePasted">
         <p class="text-sm text-ink-secondary">{{ t('auth.reset.paste.hint') }}</p>
         <FormField :label="t('auth.reset.paste.label')" required>
-          <InputText v-model="pasted" autofocus />
+          <AuInput v-model="pasted" autofocus />
         </FormField>
-        <Button
+        <AuButton
+          variant="primary"
           type="submit"
-          :label="t('auth.reset.paste.submit')"
           :disabled="!pasted.trim()"
-        />
+        >
+          {{ t('auth.reset.paste.submit') }}
+        </AuButton>
       </form>
     </Transition>
-    <Button
-      :label="t('auth.forgot.back')"
-      text
-      size="small"
-      icon="pi pi-arrow-left"
+    <AuButton
+      variant="ghost"
+      size="sm"
       @click="router.push({ name: 'login' })"
-    />
+    >
+      <template #icon><i class="pi pi-arrow-left" /></template>
+      {{ t('auth.forgot.back') }}
+    </AuButton>
   </AuthCard>
 </template>

@@ -1,10 +1,7 @@
 <script setup lang="ts">
+import { AuAlert, AuButton, AuCheckbox, AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
-import Button from 'primevue/button'
-import Checkbox from 'primevue/checkbox'
-import Message from 'primevue/message'
 import { api } from '../../api/client'
 import type { ShareScope, ShareState, Trip } from '../../api/types'
 import { useNotify } from '../../composables/useNotify'
@@ -95,67 +92,81 @@ function copy() {
         {{ t('share.link.sections') }}
       </span>
       <label v-for="scope in SCOPES" :key="scope" class="flex items-center gap-2 cursor-pointer">
-        <Checkbox v-model="scopes" :value="scope" :inputId="`scope-${scope}`" />
+        <AuCheckbox
+          :id="`scope-${scope}`"
+          :model-value="scopes.includes(scope)"
+          @update:model-value="scopes = $event ? [...scopes, scope] : scopes.filter((s) => s !== scope)"
+        />
         <span>{{ t(`share.scopes.${scope}`) }}</span>
       </label>
     </div>
 
     <template v-if="url">
       <div class="flex gap-2">
-        <InputText
+        <AuInput
           :modelValue="url"
           readonly
           class="flex-1 font-mono text-xs!"
           @focus="($event.target as HTMLInputElement).select()"
         />
-        <Button
-          icon="pi pi-copy"
-          severity="secondary"
-          outlined
-          v-tooltip.top="t('share.link.copyTooltip')"
-          @click="copy"
-        />
+        <AuTooltip :content="t('share.link.copyTooltip')" side="top">
+          <AuIconButton
+            :label="t('share.link.copyTooltip')"
+            variant="secondary"
+            @click="copy"
+          >
+          <template #icon><i class="pi pi-copy" /></template>
+        </AuIconButton>
+        </AuTooltip>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <Button
-          :label="t('share.link.save')"
-          icon="pi pi-check"
-          size="small"
+        <AuButton
+          variant="primary"
+          size="sm"
           :loading="working"
           @click="share"
-        />
-        <Button
-          :label="t('share.link.rotate')"
-          icon="pi pi-refresh"
-          text
-          size="small"
-          severity="secondary"
-          v-tooltip.top="t('share.link.rotateTooltip')"
-          @click="rotate"
-        />
-        <Button
-          :label="t('share.link.stop')"
-          icon="pi pi-times-circle"
-          text
-          size="small"
-          severity="danger"
+        >
+          <template #icon><i class="pi pi-check" /></template>
+          {{ t('share.link.save') }}
+        </AuButton>
+        <AuTooltip :content="t('share.link.rotateTooltip')" side="top">
+          <AuButton
+            variant="ghost"
+            size="sm"
+            @click="rotate"
+          >
+          <template #icon><i class="pi pi-refresh" /></template>
+          {{ t('share.link.rotate') }}
+        </AuButton>
+        </AuTooltip>
+        <AuButton
+          variant="ghost"
+          tone="danger"
+          size="sm"
           class="ml-auto"
           @click="stop"
-        />
+        >
+          <template #icon><i class="pi pi-times-circle" /></template>
+          {{ t('share.link.stop') }}
+        </AuButton>
       </div>
     </template>
-    <Button
+    <AuButton
+      variant="primary"
       v-else
-      :label="t('share.link.start')"
-      icon="pi pi-share-alt"
       class="w-fit"
       :loading="working"
       @click="share"
-    />
+    >
+      <template #icon><i class="pi pi-share-alt" /></template>
+      {{ t('share.link.start') }}
+    </AuButton>
 
-    <Message severity="warn" size="small">
+    <AuAlert
+      tone="warning"
+    >
       {{ t('share.link.privacy') }}
       <span class="block mt-1">{{ t('share.link.privacyNotes') }}</span>
-    </Message>
+    </AuAlert>
   </div>
 </template>

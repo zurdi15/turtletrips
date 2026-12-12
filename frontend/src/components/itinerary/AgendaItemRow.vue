@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTooltip } from 'audhumla'
 import RowActions from '../ui/RowActions.vue'
 import EntityLink from '../trip/EntityLink.vue'
 import ForecastChip from './ForecastChip.vue'
@@ -33,16 +34,15 @@ defineEmits<{ edit: []; remove: [] }>()
     <!-- cuánto hay desde la parada anterior (estimado, ver tooltip). El tramo
          que cubre un vuelo o un tren va en azul y SIN duración: la sabe el
          billete, no una estimación a velocidad urbana -->
-    <div
-      v-if="transfer"
-      class="flex items-center gap-1.5 pl-10 pr-4 pt-2 text-2xs"
-      :class="
+    <AuTooltip v-if="transfer" :content="
+        transfer.covered ? $t('itinerary.transfers.covered') : $t('itinerary.transfers.estimate')
+      " side="top">
+      <div
+        class="flex items-center gap-1.5 pl-10 pr-4 pt-2 text-2xs"
+        :class="
         transfer.covered ? 'text-info' : transfer.longHaul ? 'text-warn-strong' : 'text-ink-faint'
       "
-      v-tooltip.top="
-        transfer.covered ? $t('itinerary.transfers.covered') : $t('itinerary.transfers.estimate')
-      "
-    >
+      >
       <i class="mdi mdi-arrow-down-thin" />
       <i :class="transfer.covered ? 'mdi mdi-plane-train' : TRANSFER_MODE_ICONS[transferMode ?? 'walk']" />
       <span class="tabular-nums">
@@ -50,6 +50,7 @@ defineEmits<{ edit: []; remove: [] }>()
         <template v-if="!transfer.covered"> · {{ formatMinutes(transfer.minutes) }}</template>
       </span>
     </div>
+    </AuTooltip>
     <div class="flex items-center gap-3 px-4 py-2.5">
       <i
         v-if="!readonly"

@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuInput } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
-import Button from 'primevue/button'
 import FormField from '../ui/FormField.vue'
 import { useNotify } from '../../composables/useNotify'
 import { useSessionStore } from '../../stores/session'
@@ -39,13 +38,15 @@ async function submit() {
   <form class="tt-stagger flex flex-col gap-4" @submit.prevent="submit">
     <p class="text-sm text-ink-secondary">{{ t('auth.forgot.hint') }}</p>
     <FormField :label="t('auth.login.username')" required>
-      <InputText v-model="username" autocomplete="username" autofocus />
+      <AuInput v-model="username" autocomplete="username" autofocus />
     </FormField>
-    <Button
+    <AuButton
+      variant="primary"
       type="submit"
-      :label="t('auth.forgot.submit')"
       :loading="loading"
       :disabled="!username.trim()"
-    />
+    >
+      {{ t('auth.forgot.submit') }}
+    </AuButton>
   </form>
 </template>

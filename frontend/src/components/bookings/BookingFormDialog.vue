@@ -1,11 +1,8 @@
 <script setup lang="ts">
+import { AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
-import InputNumber from 'primevue/inputnumber'
-import Textarea from 'primevue/textarea'
-import DatePicker from 'primevue/datepicker'
-import Select from 'primevue/select'
+import TimeField from '../ui/TimeField.vue'
 import AutoComplete from 'primevue/autocomplete'
 import DateRangePicker from '../DateRangePicker.vue'
 import PayerSelect, { type PayerValue } from '../PayerSelect.vue'
@@ -239,7 +236,7 @@ const { saving, save } = useFormDialog({
     @save="save"
   >
     <FormField :label="$t('bookings.form.type')">
-      <Select v-model="type" :options="typeOptions" optionLabel="label" optionValue="value" />
+      <AuSelect :items="typeOptions" v-model="type" />
     </FormField>
 
     <!-- lo primero es el lugar, como en Sitios: la selección autorellena el título
@@ -273,10 +270,10 @@ const { saving, save } = useFormDialog({
 
     <div class="grid grid-cols-2 gap-3">
       <FormField :label="$t('bookings.form.title')" required>
-        <InputText v-model="title" :placeholder="$t('bookings.form.titlePlaceholder')" />
+        <AuInput v-model="title" :placeholder="$t('bookings.form.titlePlaceholder')" />
       </FormField>
       <FormField :label="$t('bookings.form.provider')">
-        <InputText v-model="provider" :placeholder="$t('bookings.form.providerPlaceholder')" />
+        <AuInput v-model="provider" :placeholder="$t('bookings.form.providerPlaceholder')" />
       </FormField>
     </div>
     <!-- en vuelos el localizador es de la reserva entera; el número de cada
@@ -284,7 +281,7 @@ const { saving, save } = useFormDialog({
     <FormField
       :label="isFlight ? $t('bookings.form.bookingCode') : $t('bookings.form.confirmationCode')"
     >
-      <InputText
+      <AuInput
         v-model="confirmationCode"
         :placeholder="isFlight ? $t('bookings.form.bookingCodePlaceholder') : undefined"
       />
@@ -308,26 +305,30 @@ const { saving, save } = useFormDialog({
       />
       <div class="grid grid-cols-2 gap-3">
         <FormField :label="dateLabels.startTime">
-          <DatePicker v-model="startTime" timeOnly hourFormat="24" placeholder="—" />
+          <TimeField v-model="startTime" placeholder="—" />
         </FormField>
         <FormField :label="dateLabels.endTime">
-          <DatePicker v-model="endTime" timeOnly hourFormat="24" placeholder="—" />
+          <TimeField v-model="endTime" placeholder="—" />
         </FormField>
       </div>
     </template>
     <div class="grid grid-cols-2 gap-3">
       <FormField :label="$t('bookings.form.cost')">
-        <InputNumber
+        <AuNumberInput
           v-model="costAmount"
-          :minFractionDigits="0"
-          :maxFractionDigits="2"
+          :min-fraction-digits="0"
+          :max-fraction-digits="2"
           :locale="numberLocale"
           :min="0"
           :placeholder="$t('bookings.form.costPlaceholder')"
         />
       </FormField>
       <FormField :label="$t('bookings.form.currency')">
-        <Select v-model="costCurrency" :options="CURRENCIES" filter />
+        <AuSelect
+          :items="CURRENCIES.map((option) => ({ value: option, label: option }))"
+          v-model="costCurrency"
+          searchable
+        />
       </FormField>
       <div class="col-span-2">
         <FormField :label="$t('bookings.form.paidBy')">
@@ -341,7 +342,7 @@ const { saving, save } = useFormDialog({
       </div>
     </div>
     <FormField :label="$t('bookings.form.notes')">
-      <Textarea v-model="notes" rows="2" autoResize />
+      <AuTextarea v-model="notes" rows="2" />
     </FormField>
   </FormDialog>
 </template>

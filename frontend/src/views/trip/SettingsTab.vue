@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import Button from 'primevue/button'
 import TripForm from '../../components/trips/TripForm.vue'
 import type { Trip } from '../../api/types'
 import { useTripsStore } from '../../stores/trips'
@@ -58,7 +58,14 @@ function removeTrip() {
       </h3>
       <TripForm ref="formRef" :key="trip.id" :trip="trip" />
       <div class="flex justify-end mt-5">
-        <Button :label="t('trips.settings.saveChanges')" icon="pi pi-check" :loading="saving" @click="save" />
+        <AuButton
+          variant="primary"
+          :loading="saving"
+          @click="save"
+        >
+          <template #icon><i class="pi pi-check" /></template>
+          {{ t('trips.settings.saveChanges') }}
+        </AuButton>
       </div>
     </section>
 
@@ -68,13 +75,14 @@ function removeTrip() {
       <p class="text-sm text-ink-muted mb-4">
         {{ t('trips.settings.dangerHint') }}
       </p>
-      <Button
-        :label="t('trips.settings.deleteTrip')"
-        icon="pi pi-trash"
-        severity="danger"
-        outlined
+      <AuButton
+        variant="secondary"
+        tone="danger"
         @click="removeTrip"
-      />
+      >
+        <template #icon><i class="pi pi-trash" /></template>
+        {{ t('trips.settings.deleteTrip') }}
+      </AuButton>
     </section>
   </div>
 </template>

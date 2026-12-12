@@ -1,11 +1,9 @@
 <script setup lang="ts">
+import { AuAlert, AuButton, AuIconButton, AuNumberInput, AuTooltip } from 'audhumla'
 import { computed, onMounted, ref, watch, TransitionGroup } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
-import InputNumber from 'primevue/inputnumber'
-import Message from 'primevue/message'
 import MemberChip from '../MemberChip.vue'
 import type { SettlementTransfer, Trip } from '../../api/types'
 import { useExpensesStore } from '../../stores/expenses'
@@ -94,7 +92,10 @@ async function undo(settlementId: number) {
 
 <template>
   <div v-if="data" class="flex flex-col gap-4">
-    <Message v-if="data.unassigned_count > 0" severity="warn" size="small">
+    <AuAlert
+      tone="warning"
+      v-if="data.unassigned_count > 0"
+    >
       {{
         $t(
           'expenses.balances.unassignedWarning',
@@ -102,7 +103,7 @@ async function undo(settlementId: number) {
           data.unassigned_count,
         )
       }}
-    </Message>
+    </AuAlert>
     <p v-if="data.common_count > 0" class="text-xs text-ink-faint flex items-center gap-1.5">
       <i class="pi pi-wallet" />
       {{
@@ -206,16 +207,18 @@ async function undo(settlementId: number) {
             <span class="ml-auto font-semibold tabular-nums">{{ money(t.amount_base) }}</span>
             <!-- acción ligera: la sección son chips y cifras, un botón sólido
                  pesaba más que el propio saldo -->
-            <Button
-              :label="$t('expenses.balances.settle')"
-              icon="pi pi-check"
-              size="small"
-              text
-              class="max-sm:w-full"
-              :loading="settling"
-              v-tooltip.left="$t('expenses.balances.settleTooltip')"
-              @click="openPayment(t)"
-            />
+            <AuTooltip :content="$t('expenses.balances.settleTooltip')" side="left">
+              <AuButton
+                variant="ghost"
+                size="sm"
+                class="max-sm:w-full"
+                :loading="settling"
+                @click="openPayment(t)"
+              >
+              <template #icon><i class="pi pi-check" /></template>
+              {{ $t('expenses.balances.settle') }}
+            </AuButton>
+            </AuTooltip>
           </li>
         </TransitionGroup>
       </div>
@@ -234,15 +237,17 @@ async function undo(settlementId: number) {
             <MemberChip :member="chipOf(s.to_id, s.to_name)" />
             <span class="text-xs text-ink-faint">{{ formatDate(s.created_at) }}</span>
             <span class="ml-auto font-medium tabular-nums">{{ money(s.amount_base) }}</span>
-            <Button
-              icon="pi pi-times"
-              size="small"
-              text
-              severity="secondary"
-              :loading="settling"
-              v-tooltip.left="$t('expenses.balances.undoTooltip')"
-              @click="undo(s.id)"
-            />
+            <AuTooltip :content="$t('expenses.balances.undoTooltip')" side="left">
+              <AuIconButton
+                :label="$t('expenses.balances.undoTooltip')"
+                variant="ghost"
+                size="sm"
+                :loading="settling"
+                @click="undo(s.id)"
+              >
+              <template #icon><i class="pi pi-times" /></template>
+            </AuIconButton>
+            </AuTooltip>
           </li>
         </TransitionGroup>
       </div>
@@ -268,7 +273,7 @@ async function undo(settlementId: number) {
         <label for="settlement-amount" class="text-sm font-medium text-ink">
           {{ $t('expenses.balances.paymentDialog.amount') }}
         </label>
-        <InputNumber
+        <AuNumberInput
           id="settlement-amount"
           v-model="paymentAmount"
           :locale="numberLocale"

@@ -6,9 +6,9 @@ export type PayerFilterValue = PayerValue | 'all' | 'none'
 </script>
 
 <script setup lang="ts" generic="T extends PayerFilterValue">
+import { AuSelect } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Select from 'primevue/select'
 import PayerTag from './PayerTag.vue'
 import type { Traveler } from '../api/types'
 
@@ -73,20 +73,18 @@ function displayed(value: PayerFilterValue | undefined): PayerOption | null {
 </script>
 
 <template>
-  <Select
+  <AuSelect
+    :items="options as never"
     v-model="model"
-    :options="options"
-    optionLabel="label"
-    optionValue="value"
     :placeholder="placeholder"
     :disabled="disabled"
   >
-    <template #option="{ option }">
-      <PayerTag v-bind="option" />
+    <template #item="{ item }">
+      <PayerTag v-bind="item" />
     </template>
     <template #value="{ value, placeholder: emptyLabel }">
       <PayerTag v-if="displayed(value)" v-bind="displayed(value)!" />
-      <template v-else>{{ emptyLabel }}</template>
+      <span v-else class="text-ink-muted">{{ emptyLabel }}</span>
     </template>
-  </Select>
+  </AuSelect>
 </template>

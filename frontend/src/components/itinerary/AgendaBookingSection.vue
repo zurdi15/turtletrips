@@ -22,6 +22,7 @@ export interface AgendaRow {
 </script>
 
 <script setup lang="ts">
+import { AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import EntityLink from '../trip/EntityLink.vue'
@@ -162,11 +163,9 @@ const TONE_CLASSES: Record<string, { band: string; header: string; row: string }
               : 'font-medium text-sm text-inherit',
           ]"
         >
-          <i
-            v-if="row.transport.shortLayover"
-            class="mdi mdi-alert-outline text-2xs"
-            v-tooltip.top="$t('itinerary.agenda.shortLayover')"
-          />
+          <AuTooltip v-if="row.transport.shortLayover" :content="$t('itinerary.agenda.shortLayover')" side="top">
+            <i class="mdi mdi-alert-outline text-2xs" />
+          </AuTooltip>
           {{ row.transport.route }}
         </component>
         <span

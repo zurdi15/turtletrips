@@ -13,6 +13,7 @@ export default {
     retry: 'Retry',
     apply: 'Apply',
     filters: 'Filters',
+    download: 'Download',
     more: 'More actions',
     changeColor: 'Change color',
     backToTop: 'Back to top',

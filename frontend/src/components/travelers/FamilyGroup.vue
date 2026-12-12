@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
 import TravelerItem from './TravelerItem.vue'
 import type { Family, Traveler } from '../../api/types'
 import { useConfirmDelete } from '../../composables/useConfirmDelete'
@@ -80,25 +79,39 @@ function usernameOf(traveler: Traveler): string | null {
   <section class="bg-surface rounded-card border border-line p-4">
     <div class="flex items-center gap-2 mb-2 px-3 group">
       <!-- asa del drag & drop de familias (el <draggable> vive en la vista) -->
-      <i
-        v-if="family && session.isAdmin"
-        class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing"
-        v-tooltip.top="t('travelers.families.dragHint')"
-      />
+      <AuTooltip v-if="family && session.isAdmin" :content="t('travelers.families.dragHint')" side="top">
+        <i
+          class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing"
+        />
+      </AuTooltip>
       <i
         class="text-sm pi pi-users"
       />
       <template v-if="editing">
-        <InputText
+        <AuInput
           v-model="editName"
           class="flex-1"
-          size="small"
+          size="sm"
           autofocus
           @keyup.enter="confirmEdit"
           @keyup.escape="editing = false"
         />
-        <Button icon="pi pi-check" text size="small" @click="confirmEdit" />
-        <Button icon="pi pi-times" text size="small" severity="secondary" @click="editing = false" />
+        <AuIconButton
+          :label="$t('common.actions.save')"
+          variant="ghost"
+          size="sm"
+          @click="confirmEdit"
+        >
+          <template #icon><i class="pi pi-check" /></template>
+        </AuIconButton>
+        <AuIconButton
+          :label="$t('common.actions.cancel')"
+          variant="ghost"
+          size="sm"
+          @click="editing = false"
+        >
+          <template #icon><i class="pi pi-times" /></template>
+        </AuIconButton>
       </template>
       <template v-else>
         <h2 class="flex-1 font-semibold text-ink truncate">
@@ -106,8 +119,23 @@ function usernameOf(traveler: Traveler): string | null {
         </h2>
         <span class="text-2xs text-ink-faint">{{ travelers.length }}</span>
         <div v-if="family && session.isAdmin" class="flex gap-1">
-          <Button icon="pi pi-pencil" text size="small" severity="secondary" @click="startEdit" />
-          <Button icon="pi pi-trash" text size="small" severity="danger" @click="removeFamily" />
+          <AuIconButton
+            :label="$t('common.actions.edit')"
+            variant="ghost"
+            size="sm"
+            @click="startEdit"
+          >
+            <template #icon><i class="pi pi-pencil" /></template>
+          </AuIconButton>
+          <AuIconButton
+            :label="$t('common.actions.delete')"
+            variant="ghost"
+            tone="danger"
+            size="sm"
+            @click="removeFamily"
+          >
+            <template #icon><i class="pi pi-trash" /></template>
+          </AuIconButton>
         </div>
       </template>
     </div>

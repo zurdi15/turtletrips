@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import { AuButton, AuIconButton, AuSelect, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
-import Button from 'primevue/button'
-import Select from 'primevue/select'
 import PayerSelect from '../PayerSelect.vue'
 import type { Traveler } from '../../api/types'
 
@@ -27,7 +26,7 @@ const emit = defineEmits<{
 const bulkCategory = ref<string | null>(null)
 const bulkPayer = ref<number | 'none' | 'common' | null>(null)
 
-function onCategory(name: string | null) {
+function onCategory(name: string | null | undefined) {
   if (name) emit('set-category', name)
   bulkCategory.value = null
 }
@@ -42,11 +41,9 @@ function onPayer(value: number | 'none' | 'common' | null) {
   <div class="flex flex-wrap items-center gap-2 bg-info-tint border border-info-edge rounded-card p-3 mb-3">
     <span class="text-sm font-semibold text-info-strong">{{ $t('expenses.bulk.selected', { n: count }) }}</span>
     <span class="flex-1 sm:hidden" />
-    <Select
+    <AuSelect
+      :items="categoryOptions"
       v-model="bulkCategory"
-      :options="categoryOptions"
-      optionLabel="label"
-      optionValue="value"
       :placeholder="$t('expenses.bulk.changeCategory')"
       :disabled="working"
       class="w-full sm:w-52"
@@ -63,21 +60,24 @@ function onPayer(value: number | 'none' | 'common' | null) {
       @update:modelValue="onPayer"
     />
     <span class="hidden sm:block flex-1" />
-    <Button
-      icon="pi pi-trash"
-      :label="$t('common.actions.delete')"
-      severity="danger"
-      outlined
+    <AuButton
+      variant="secondary"
+      tone="danger"
       :loading="working"
       class="max-sm:[&_.p-button-label]:hidden"
       @click="$emit('delete')"
-    />
-    <Button
-      icon="pi pi-times"
-      severity="secondary"
-      text
-      v-tooltip.bottom="$t('expenses.bulk.clearSelection')"
-      @click="$emit('clear')"
-    />
+    >
+      <template #icon><i class="pi pi-trash" /></template>
+      {{ $t('common.actions.delete') }}
+    </AuButton>
+    <AuTooltip :content="$t('expenses.bulk.clearSelection')" side="bottom">
+      <AuIconButton
+        :label="$t('expenses.bulk.clearSelection')"
+        variant="ghost"
+        @click="$emit('clear')"
+      >
+      <template #icon><i class="pi pi-times" /></template>
+    </AuIconButton>
+    </AuTooltip>
   </div>
 </template>

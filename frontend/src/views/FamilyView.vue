@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuSwitch, AuTooltip } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ToggleSwitch from 'primevue/toggleswitch'
 import PageHeader from '../components/ui/PageHeader.vue'
 import ColorSwatchPopover from '../components/ui/ColorSwatchPopover.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -130,13 +130,13 @@ async function setBagAllowed(traveler: Traveler, allowed: boolean) {
           @pick-color="(event) => openColorPicker(event, member)"
         >
           <!-- si este miembro puede gestionar TUS maletas (default: sí) -->
-          <ToggleSwitch
-            v-if="member.has_user && member.id !== session.travelerId"
-            :modelValue="bagAllowed(member)"
-            class="shrink-0 scale-75"
-            v-tooltip.top="t('family.bagPermissionTooltip', { name: member.name })"
-            @update:modelValue="(value: boolean) => setBagAllowed(member, value)"
-          />
+          <AuTooltip v-if="member.has_user && member.id !== session.travelerId" :content="t('family.bagPermissionTooltip', { name: member.name })" side="top">
+            <AuSwitch
+              :modelValue="bagAllowed(member)"
+              class="shrink-0 scale-75"
+              @update:modelValue="(value: boolean) => setBagAllowed(member, value)"
+            />
+          </AuTooltip>
         </TravelerItem>
       </TransitionGroup>
       <p v-if="members.length > 1" class="text-xs text-ink-faint px-3 pt-3">

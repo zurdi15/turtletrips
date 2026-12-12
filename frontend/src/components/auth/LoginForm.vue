@@ -1,11 +1,8 @@
 <script setup lang="ts">
+import { AuAlert, AuButton, AuInput, AuPasswordInput } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import InputText from 'primevue/inputtext'
-import Password from 'primevue/password'
-import Button from 'primevue/button'
-import Message from 'primevue/message'
 import FormField from '../ui/FormField.vue'
 import { useNotify } from '../../composables/useNotify'
 import { useSessionStore } from '../../stores/session'
@@ -53,39 +50,35 @@ async function submit() {
 
 <template>
   <div class="flex flex-col gap-4">
-    <Message v-if="ssoError" severity="error" :closable="false">{{ ssoError }}</Message>
+    <AuAlert tone="danger" v-if="ssoError">{{ ssoError }}</AuAlert>
     <!-- los campos entran en cascada al montarse -->
     <form v-if="session.passwordLogin" class="tt-stagger flex flex-col gap-4" @submit.prevent="submit">
       <FormField :label="t('auth.login.username')" required>
-        <InputText v-model="username" autocomplete="username" autofocus />
+        <AuInput v-model="username" autocomplete="username" autofocus />
       </FormField>
       <FormField :label="t('auth.login.password')" required>
-        <Password
-          v-model="password"
-          :feedback="false"
-          toggle-mask
-          autocomplete="current-password"
-          input-class="w-full"
-          class="w-full"
-        />
+        <AuPasswordInput v-model="password" autocomplete="current-password" class="w-full" />
       </FormField>
-      <Button
+      <AuButton
+        variant="primary"
         type="submit"
-        :label="t('auth.login.submit')"
         :loading="loading"
         :disabled="!username.trim() || !password"
-      />
+      >
+        {{ t('auth.login.submit') }}
+      </AuButton>
     </form>
-    <Button
+    <AuButton
+      :variant="session.passwordLogin ? 'secondary' : 'primary'"
       v-if="session.sso"
       data-testid="sso-btn"
-      label="SSO"
-      icon="pi pi-sign-in"
-      :aria-label="t('auth.sso.button')"
-      :outlined="session.passwordLogin"
       :loading="redirecting"
       @click="startSso"
-    />
+      :aria-label="t('auth.sso.button')"
+    >
+      <template #icon><i class="pi pi-sign-in" /></template>
+      SSO
+    </AuButton>
     <RouterLink
       v-if="session.passwordLogin"
       :to="{ name: 'forgot-password' }"

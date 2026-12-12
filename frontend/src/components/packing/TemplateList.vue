@@ -1,8 +1,6 @@
 <script setup lang="ts">
+import { AuIconButton, AuInput, AuSelect } from 'audhumla'
 import { computed, ref, watchEffect } from 'vue'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import Select from 'primevue/select'
 import TravelerAvatar from '../ui/TravelerAvatar.vue'
 import type { PackingTemplate } from '../../api/types'
 
@@ -94,35 +92,33 @@ function create() {
       </p>
     </div>
     <div class="flex flex-col gap-2">
-      <InputText
+      <AuInput
         v-model="newName"
         :placeholder="$t('packing.templates.newPlaceholder')"
-        size="small"
+        size="sm"
         @keyup.enter="create"
       />
       <div class="flex gap-2">
         <!-- dueño de la plantilla nueva (solo aparece si hay más dueños posibles) -->
-        <Select
+        <AuSelect
+          :items="ownerOptions"
           v-if="ownerOptions.length > 1"
           v-model="newOwner"
-          :options="ownerOptions"
-          optionLabel="label"
-          optionValue="value"
           :aria-label="$t('packing.templates.owner')"
           class="flex-1"
-          size="small"
+          size="sm"
         >
-          <template #option="{ option }">
+          <template #item="{ item }">
             <span class="flex items-center gap-2 min-w-0">
               <span class="w-4 h-4 grid place-items-center overflow-hidden shrink-0">
                 <TravelerAvatar
-                  :name="option.name"
-                  :color="option.color"
-                  :avatar-url="option.avatarUrl"
+                  :name="item.name"
+                  :color="item.color"
+                  :avatar-url="item.avatarUrl"
                   size="xs"
                 />
               </span>
-              <span class="truncate">{{ option.label }}</span>
+              <span class="truncate">{{ item.label }}</span>
             </span>
           </template>
           <template #value="{ placeholder }">
@@ -139,9 +135,16 @@ function create() {
             </span>
             <span v-else>{{ placeholder }}</span>
           </template>
-        </Select>
+        </AuSelect>
         <span v-else class="flex-1" />
-        <Button icon="pi pi-plus" size="small" @click="create" />
+        <AuIconButton
+          :label="$t('common.actions.add')"
+          variant="primary"
+          size="sm"
+          @click="create"
+        >
+          <template #icon><i class="pi pi-plus" /></template>
+        </AuIconButton>
       </div>
     </div>
   </div>

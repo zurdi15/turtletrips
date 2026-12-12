@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import { AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
 import QuantityStepper from '../ui/QuantityStepper.vue'
 import RowActions from '../ui/RowActions.vue'
 import PackingCategorySelect from './PackingCategorySelect.vue'
@@ -53,32 +52,46 @@ function save() {
     class="flex flex-wrap items-center gap-2 px-3 py-1.5 border-b border-line-faint last:border-b-0 hover:bg-surface-hover group/item text-sm"
   >
     <template v-if="editing">
-      <InputText v-model="editName" size="small" class="flex-1 min-w-32" @keyup.enter="save" />
+      <AuInput v-model="editName" size="sm" class="flex-1 min-w-32" @keyup.enter="save" />
       <QuantityStepper v-model="editQuantity" :label="$t('packing.quantity')" size="small" />
       <PackingCategorySelect v-model="editCategory" size="small" class="w-36" />
-      <InputText v-model="editUrl" size="small" placeholder="https://…" class="w-32" />
-      <Button icon="pi pi-check" text size="small" @click="save" />
-      <Button icon="pi pi-times" text size="small" severity="secondary" @click="editing = false" />
+      <AuInput v-model="editUrl" size="sm" placeholder="https://…" class="w-32" />
+      <AuIconButton
+        :label="$t('common.actions.save')"
+        variant="ghost"
+        size="sm"
+        @click="save"
+      >
+        <template #icon><i class="pi pi-check" /></template>
+      </AuIconButton>
+      <AuIconButton
+        :label="$t('common.actions.cancel')"
+        variant="ghost"
+        size="sm"
+        @click="editing = false"
+      >
+        <template #icon><i class="pi pi-times" /></template>
+      </AuIconButton>
     </template>
     <template v-else>
-      <i
-        v-if="reorderable"
-        class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0"
-        v-tooltip.top="$t('packing.dragHint')"
-      />
+      <AuTooltip v-if="reorderable" :content="$t('packing.dragHint')" side="top">
+        <i
+          class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0"
+        />
+      </AuTooltip>
       <span class="flex-1 text-ink">
         {{ item.name }}
         <PackingQuantity :quantity="item.quantity" />
-        <a
-          v-if="item.url"
-          :href="item.url"
-          target="_blank"
-          rel="noopener"
-          class="ml-1 text-info hover:underline text-xs"
-          v-tooltip.top="$t('packing.purchaseLink')"
-        >
+        <AuTooltip v-if="item.url" :content="$t('packing.purchaseLink')" side="top">
+          <a
+            :href="item.url"
+            target="_blank"
+            rel="noopener"
+            class="ml-1 text-info hover:underline text-xs"
+          >
           <i class="pi pi-shopping-cart" />
         </a>
+        </AuTooltip>
       </span>
       <RowActions v-if="!readonly" @edit="startEdit" @remove="$emit('remove')" />
     </template>

@@ -1,7 +1,6 @@
 <script setup lang="ts" generic="T extends string[] | string | null">
+import { AuMultiSelect, AuSelect } from 'audhumla'
 import { computed } from 'vue'
-import Select from 'primevue/select'
-import MultiSelect from 'primevue/multiselect'
 import { countryOptions } from '../../countries'
 
 // Selector de países ÚNICO de la app: mismo listado (bandera + nombre en el
@@ -23,7 +22,6 @@ const props = withDefaults(
     display?: 'chip' | 'comma'
     placeholder?: string
     maxSelectedLabels?: number
-    loading?: boolean
     disabled?: boolean
   }>(),
   {
@@ -34,7 +32,6 @@ const props = withDefaults(
     display: 'chip',
     placeholder: undefined,
     maxSelectedLabels: 6,
-    loading: false,
     disabled: false,
   },
 )
@@ -49,34 +46,35 @@ const options = computed(() => {
     .map((o) => ({ value: o.code as string | null, label: o.label }))
   return props.emptyOption ? [props.emptyOption, ...list] : list
 })
+
+const multiModel = computed({
+  get: () => (model.value ?? []) as string[],
+  set: (value: string[]) => (model.value = value as T),
+})
+const singleModel = computed({
+  get: () => model.value as string | null,
+  set: (value: string | null | undefined) => (model.value = (value ?? null) as T),
+})
+const multiItems = computed(() => options.value.filter((o): o is { value: string; label: string } => o.value !== null))
 </script>
 
 <template>
-  <MultiSelect
+  <AuMultiSelect
     v-if="multiple"
-    v-model="model"
-    :options="options"
-    optionLabel="label"
-    optionValue="value"
-    filter
-    :showToggleAll="false"
-    :display="display"
+    v-model="multiModel"
+    :items="multiItems"
+    searchable
+    :display="display === 'chip' ? 'chips' : 'comma'"
     :placeholder="placeholder"
-    :maxSelectedLabels="maxSelectedLabels"
-    :loading="loading"
+    :max-labels="maxSelectedLabels"
     :disabled="disabled"
-    :virtualScrollerOptions="{ itemSize: 38 }"
   />
-  <Select
+  <AuSelect
+    :items="options"
     v-else
-    v-model="model"
-    :options="options"
-    optionLabel="label"
-    optionValue="value"
-    filter
+    v-model="singleModel"
+    searchable
     :placeholder="placeholder"
-    :loading="loading"
     :disabled="disabled"
-    :virtualScrollerOptions="{ itemSize: 38 }"
   />
 </template>

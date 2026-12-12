@@ -1,10 +1,8 @@
 <script setup lang="ts">
+import { AuIconButton, AuNumberInput, AuSelect, AuTooltip } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
 import Dialog from 'primevue/dialog'
-import InputNumber from 'primevue/inputnumber'
-import Select from 'primevue/select'
 import { api } from '../../api/client'
 import type { RateRead } from '../../api/types'
 import { CURRENCIES } from '../../constants'
@@ -88,10 +86,10 @@ function swap() {
       <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3 items-end">
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium">{{ t('expenses.converter.amount') }}</label>
-          <InputNumber
+          <AuNumberInput
             v-model="amount"
-            :minFractionDigits="0"
-            :maxFractionDigits="2"
+            :min-fraction-digits="0"
+            :max-fraction-digits="2"
             :locale="numberLocale"
             :min="0"
             autofocus
@@ -99,20 +97,26 @@ function swap() {
         </div>
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium">{{ t('expenses.converter.from') }}</label>
-          <Select v-model="from" :options="CURRENCIES" filter class="w-28" />
+          <AuSelect
+            :items="CURRENCIES.map((option) => ({ value: option, label: option }))"
+            v-model="from"
+            searchable
+            class="w-28"
+          />
         </div>
       </div>
 
       <div class="flex items-center gap-3">
         <span class="flex-1 border-t border-line-subtle" />
-        <Button
-          icon="pi pi-arrow-right-arrow-left"
-          severity="secondary"
-          outlined
-          rounded
-          v-tooltip.top="t('expenses.converter.swap')"
-          @click="swap"
-        />
+        <AuTooltip :content="t('expenses.converter.swap')" side="top">
+          <AuIconButton
+            :label="t('expenses.converter.swap')"
+            variant="secondary"
+            @click="swap"
+          >
+          <template #icon><i class="pi pi-arrow-right-arrow-left" /></template>
+        </AuIconButton>
+        </AuTooltip>
         <span class="flex-1 border-t border-line-subtle" />
       </div>
 
@@ -127,7 +131,12 @@ function swap() {
             <span v-else class="text-ink-faint text-sm">—</span>
           </div>
         </div>
-        <Select v-model="to" :options="CURRENCIES" filter class="w-28" />
+        <AuSelect
+          :items="CURRENCIES.map((option) => ({ value: option, label: option }))"
+          v-model="to"
+          searchable
+          class="w-28"
+        />
       </div>
 
       <p v-if="rate" class="text-xs text-ink-faint">

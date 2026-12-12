@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTooltip } from 'audhumla'
 // Primitiva TONTA: la imagen dentro de su marco real, arrastrable para elegir
 // qué parte se ve. No guarda nada — emite el encuadre y ya decide el
 // consumidor cuándo persistirlo.
@@ -172,22 +173,22 @@ function onKeydown(event: KeyboardEvent) {
       </div>
       <!-- entrar/salir del modo encuadre. En el avatar redondo va de chapa sin
            texto en la esquina (fuera del recorte del círculo) -->
-      <button
-        v-if="movable"
-        type="button"
-        class="absolute flex items-center justify-center gap-1.5 rounded-full text-xs font-medium text-white shadow-lift cursor-pointer"
-        :class="[
+      <AuTooltip v-if="movable" :content="circle ? (framing ? $t('common.image.frameDone') : $t('common.image.frame')) : undefined" side="top">
+        <button
+          type="button"
+          class="absolute flex items-center justify-center gap-1.5 rounded-full text-xs font-medium text-white shadow-lift cursor-pointer"
+          :class="[
           circle ? 'bottom-0 right-0 w-8 h-8' : 'bottom-2 right-2 h-8 px-3',
           framing ? 'bg-primary' : 'bg-black/55 hover:bg-black/70',
         ]"
-        :aria-pressed="framing"
-        :aria-label="framing ? $t('common.image.frameDone') : $t('common.image.frame')"
-        v-tooltip.top="circle ? (framing ? $t('common.image.frameDone') : $t('common.image.frame')) : undefined"
-        @click="toggleFraming"
-      >
+          :aria-pressed="framing"
+          :aria-label="framing ? $t('common.image.frameDone') : $t('common.image.frame')"
+          @click="toggleFraming"
+        >
         <i :class="framing ? 'pi pi-check' : 'mdi mdi-crop'" />
         <span v-if="!circle">{{ framing ? $t('common.image.frameDone') : $t('common.image.frame') }}</span>
       </button>
+      </AuTooltip>
     </div>
     <span v-if="hint && active" class="text-xs text-ink-faint">{{ hint }}</span>
   </div>

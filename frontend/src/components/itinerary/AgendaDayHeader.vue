@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { AuIconButton, AuTooltip } from 'audhumla'
 import { computed, ref } from 'vue'
-import Button from 'primevue/button'
 import Popover from 'primevue/popover'
 import Pill from '../ui/Pill.vue'
 import ForecastChip from './ForecastChip.vue'
@@ -47,12 +47,9 @@ const issuesPopover = ref<InstanceType<typeof Popover> | null>(null)
       class="flex flex-wrap items-center gap-x-2 gap-y-1.5 max-sm:order-last max-sm:basis-full"
     >
       <!-- previsión del alojamiento de la noche (días dentro del horizonte) -->
-      <ForecastChip
-        v-if="forecast"
-        :forecast="forecast"
-        class="text-ink-muted"
-        v-tooltip.top="$t('itinerary.agenda.forecastTooltip')"
-      />
+      <AuTooltip v-if="forecast" :content="$t('itinerary.agenda.forecastTooltip')" side="top">
+        <ForecastChip :forecast="forecast" class="text-ink-muted" />
+      </AuTooltip>
       <button
         v-if="issues.length"
         type="button"
@@ -66,35 +63,32 @@ const issuesPopover = ref<InstanceType<typeof Popover> | null>(null)
           <i class="pi pi-chevron-down text-3xs opacity-60" />
         </Pill>
       </button>
-      <Pill
-        v-if="lodgingGap"
-        color="warn"
-        icon="mdi mdi-bed-empty"
-        v-tooltip.top="$t('trips.lodging.nightGapTooltip')"
-      >
+      <AuTooltip v-if="lodgingGap" :content="$t('trips.lodging.nightGapTooltip')" side="top">
+        <Pill color="warn" icon="mdi mdi-bed-empty">
         {{ $t('trips.lodging.nightGap') }}
       </Pill>
+      </AuTooltip>
       <!-- kilómetros y tiempo de los traslados del día (estimación) -->
-      <Pill
-        v-if="transfers"
-        icon="mdi mdi-map-marker-distance"
-        class="bg-surface!"
-        v-tooltip.top="$t('itinerary.transfers.estimate')"
-      >
+      <AuTooltip v-if="transfers" :content="$t('itinerary.transfers.estimate')" side="top">
+        <Pill
+          icon="mdi mdi-map-marker-distance"
+          class="bg-surface!"
+        >
         <span class="tabular-nums">{{ transfers }}</span>
       </Pill>
+      </AuTooltip>
     </div>
-    <Button
-      v-if="!readonly"
-      icon="pi pi-plus"
-      text
-      size="small"
-      severity="secondary"
-      class="shrink-0"
-      :aria-label="$t('itinerary.agenda.addToDay')"
-      v-tooltip.left="$t('itinerary.agenda.addToDay')"
-      @click="$emit('add')"
-    />
+    <AuTooltip v-if="!readonly" :content="$t('itinerary.agenda.addToDay')" side="left">
+      <AuIconButton
+        :label="$t('itinerary.agenda.addToDay')"
+        variant="ghost"
+        size="sm"
+        class="shrink-0"
+        @click="$emit('add')"
+      >
+      <template #icon><i class="pi pi-plus" /></template>
+    </AuIconButton>
+    </AuTooltip>
     <Popover ref="issuesPopover">
       <ul class="flex flex-col gap-2 max-w-xs text-sm text-ink-secondary">
         <li v-for="issue in issues" :key="issue" class="flex items-start gap-2">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTooltip } from 'audhumla'
 import CoverImage from '../ui/CoverImage.vue'
 import RowActions from '../ui/RowActions.vue'
 import type { TripLink } from '../../api/types'
@@ -15,18 +16,18 @@ defineEmits<{ edit: []; remove: [] }>()
 <template>
   <!-- fila single-root: vive dentro del <draggable> del bloque -->
   <div class="flex items-start gap-3 px-3 py-2.5 group/item hover:bg-surface-hover">
-    <i
-      v-if="reorderable"
-      class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0"
-      v-tooltip.top="$t('links.dragHint')"
-    />
-    <a
-      :href="link.url"
-      target="_blank"
-      rel="noopener"
-      class="flex-1 min-w-0 no-underline"
-      v-tooltip.top="$t('links.openLink')"
-    >
+    <AuTooltip v-if="reorderable" :content="$t('links.dragHint')" side="top">
+      <i
+        class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0"
+      />
+    </AuTooltip>
+    <AuTooltip :content="$t('links.openLink')" side="top">
+      <a
+        :href="link.url"
+        target="_blank"
+        rel="noopener"
+        class="flex-1 min-w-0 no-underline"
+      >
       <div class="min-w-0">
         <!-- en móvil nombre y dominio van SIEMPRE en filas propias (con el
              wrap, un nombre corto dejaba el dominio pegado y uno largo no) -->
@@ -58,6 +59,7 @@ defineEmits<{ edit: []; remove: [] }>()
         class="mt-2 w-full sm:w-80 h-40 rounded-lg bg-surface-muted"
       />
     </a>
+    </AuTooltip>
     <RowActions always class="justify-end shrink-0" @edit="$emit('edit')" @remove="$emit('remove')" />
   </div>
 </template>

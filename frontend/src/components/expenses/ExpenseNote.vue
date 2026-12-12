@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTooltip } from 'audhumla'
 // Nota de un gasto en la tabla: una línea recortada y, SOLO si de verdad no
 // cabe, un chevron a la derecha que la despliega entera. El recorte se mide en
 // el DOM (`scrollWidth` contra `clientWidth`): con el ancho de la columna
@@ -63,15 +64,15 @@ function toggle() {
     </span>
     <!-- h-4 = la altura de la primera línea (text-xs): así el chevron queda
          centrado con ella y no con el bloque entero cuando la nota se abre -->
-    <span
-      v-if="truncated || open"
-      class="shrink-0 h-4 flex items-center"
-      v-tooltip.top="open ? $t('expenses.table.hideNote') : $t('expenses.table.showNote')"
-    >
+    <AuTooltip v-if="truncated || open" :content="open ? $t('expenses.table.hideNote') : $t('expenses.table.showNote')" side="top">
+      <span
+        class="shrink-0 h-4 flex items-center"
+      >
       <i
         class="pi pi-chevron-down text-4xs transition-transform duration-200"
         :class="{ 'rotate-180': open }"
       />
     </span>
+    </AuTooltip>
   </component>
 </template>

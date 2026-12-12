@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuInput } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
 import { useFormDialog } from '../../composables/useFormDialog'
@@ -43,7 +43,7 @@ const { saving, save } = useFormDialog<{ original_name: string }>({
     @save="save"
   >
     <FormField :label="t('bookings.files.rename.name')" required>
-      <InputText v-model="name" autofocus @keyup.enter="save" />
+      <AuInput v-model="name" autofocus @keyup.enter="save" />
       <template v-if="extension" #hint>
         <p class="text-xs text-ink-faint">
           {{ t('bookings.files.rename.keepsExtension', { ext: extension }) }}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ToggleSwitch from 'primevue/toggleswitch'
+import { AuSwitch } from 'audhumla'
 
 // Switch con etiqueta al lado (tonto: solo modelo + label). El switch NO
 // encoge: su contenido es absoluto, así que como flex item su mínimo es cero y
@@ -11,7 +11,7 @@ const model = defineModel<boolean>({ required: true })
 
 <template>
   <label class="flex items-center gap-3 text-sm cursor-pointer">
-    <ToggleSwitch v-model="model" :disabled="disabled" class="shrink-0" />
+    <AuSwitch v-model="model" :disabled="disabled" class="shrink-0" />
     <span class="min-w-0 flex-1">
       {{ label }}
       <slot name="hint" />

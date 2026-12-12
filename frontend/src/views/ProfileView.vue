@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuInput, AuTooltip } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
 import PageHeader from '../components/ui/PageHeader.vue'
 import Pill from '../components/ui/Pill.vue'
 import ColorSwatchPopover from '../components/ui/ColorSwatchPopover.vue'
@@ -155,15 +154,16 @@ async function removeAvatar() {
                 :loading="uploadingAvatar"
                 @file="onAvatar"
               />
-              <Button
+              <AuButton
+                variant="ghost"
+                tone="danger"
+                size="sm"
                 v-if="traveler.avatar_url"
-                :label="t('profile.identity.removeAvatar')"
-                icon="pi pi-times"
-                size="small"
-                severity="danger"
-                text
                 @click="removeAvatar"
-              />
+              >
+                <template #icon><i class="pi pi-times" /></template>
+                {{ t('profile.identity.removeAvatar') }}
+              </AuButton>
             </div>
             <span v-if="traveler.avatar_url && framingAvatar" class="text-xs text-ink-faint text-center">
               {{ t('common.image.frameHint') }}
@@ -173,22 +173,25 @@ async function removeAvatar() {
             <div class="flex flex-col gap-1">
               <label class="text-sm font-medium">{{ t('profile.identity.name') }}</label>
               <div class="flex gap-2">
-                <InputText v-model="name" class="flex-1 min-w-0" @keyup.enter="saveName" />
-                <Button
-                  :label="t('common.actions.save')"
+                <AuInput v-model="name" class="flex-1 min-w-0" @keyup.enter="saveName" />
+                <AuButton
+                  variant="primary"
                   :loading="savingName"
                   :disabled="!name.trim() || name.trim() === traveler.name"
                   @click="saveName"
-                />
+                >
+                  {{ t('common.actions.save') }}
+                </AuButton>
               </div>
             </div>
             <div class="flex items-center gap-3">
-              <button
-                class="w-6 h-6 rounded-full shrink-0 ring-1 ring-line hover:scale-110 transition-transform"
-                :style="{ background: traveler.color ?? FALLBACK_COLOR }"
-                v-tooltip.top="t('common.actions.changeColor')"
-                @click="colorPopover?.toggle($event)"
-              />
+              <AuTooltip :content="t('common.actions.changeColor')" side="top">
+                <button
+                  class="w-6 h-6 rounded-full shrink-0 ring-1 ring-line hover:scale-110 transition-transform"
+                  :style="{ background: traveler.color ?? FALLBACK_COLOR }"
+                  @click="colorPopover?.toggle($event)"
+                />
+              </AuTooltip>
               <span class="text-sm text-ink-secondary">{{ t('common.actions.changeColor') }}</span>
             </div>
           </div>

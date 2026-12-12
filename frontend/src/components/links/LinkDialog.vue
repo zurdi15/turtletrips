@@ -1,10 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import Select from 'primevue/select'
-import Textarea from 'primevue/textarea'
 import CoverImage from '../ui/CoverImage.vue'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
@@ -50,26 +47,17 @@ const pendingPreview = computed(() =>
 // bloque más de la lista (con ! porque la opción de PrimeVue fija su color y
 // su overflow: hidden, que recortaría el filete)
 const groupOptions = computed(() => [
-  { value: NEW_GROUP, label: t('links.newGroup'), icon: 'pi pi-folder-plus' },
-  { value: NO_GROUP, label: t('links.noGroup'), icon: null },
-  ...groups.items.map((g) => ({ value: g.id, label: g.name, icon: null })),
+  { value: NEW_GROUP, label: t('links.newGroup'), iconClass: 'pi pi-folder-plus' as string | null },
+  { value: NO_GROUP, label: t('links.noGroup'), iconClass: null },
+  ...groups.items.map((g) => ({ value: g.id, label: g.name, iconClass: null })),
 ])
-const groupSelectPt = {
-  option: ({ context }: { context: { option?: { value: number } } }) =>
-    context.option?.value === NEW_GROUP
-      ? {
-          class:
-            "relative mb-2 overflow-visible! text-primary! after:content-[''] after:absolute after:-inset-x-1 after:-bottom-1 after:border-b after:border-line",
-        }
-      : {},
-}
 
 // elegir "Nuevo bloque" lleva el foco al nombre (autofocus no vale en un
 // campo que aparece después; y el Select, al cerrarse, se queda el foco)
-const newGroupInput = ref<{ $el: HTMLInputElement } | null>(null)
+const newGroupInput = ref<{ focus: () => void } | null>(null)
 watch(groupId, (value) => {
   if (value !== NEW_GROUP) return
-  nextTick(() => setTimeout(() => newGroupInput.value?.$el.focus()))
+  nextTick(() => setTimeout(() => newGroupInput.value?.focus()))
 })
 
 const { saving, save } = useFormDialog<TripLink>({
@@ -175,27 +163,24 @@ async function removeImage() {
     @save="save"
   >
     <FormField :label="$t('links.dialog.title')" required>
-      <InputText v-model="title" autofocus @keyup.enter="save" />
+      <AuInput v-model="title" autofocus @keyup.enter="save" />
     </FormField>
     <FormField :label="$t('links.dialog.url')" required>
-      <InputText v-model="url" type="url" placeholder="https://…" @keyup.enter="save" />
+      <AuInput v-model="url" type="url" placeholder="https://…" @keyup.enter="save" />
     </FormField>
     <FormField :label="$t('links.dialog.group')">
-      <Select
+      <AuSelect
+        :items="groupOptions"
         v-model="groupId"
-        :options="groupOptions"
-        optionLabel="label"
-        optionValue="value"
-        :pt="groupSelectPt"
       >
-        <template #option="{ option }">
+        <template #item="{ item }">
           <span class="flex items-center gap-2">
-            <i v-if="option.icon" :class="option.icon" />
-            {{ option.label }}
+            <i v-if="item.iconClass" :class="item.iconClass" />
+            {{ item.label }}
           </span>
         </template>
-      </Select>
-      <InputText
+      </AuSelect>
+      <AuInput
         v-if="groupId === NEW_GROUP"
         ref="newGroupInput"
         v-model="newGroupName"
@@ -206,7 +191,7 @@ async function removeImage() {
       />
     </FormField>
     <FormField :label="$t('links.dialog.notes')">
-      <Textarea v-model="notes" rows="2" autoResize />
+      <AuTextarea v-model="notes" rows="2" />
     </FormField>
 
     <div class="pt-3 border-t border-line-subtle flex flex-col gap-2">
@@ -222,16 +207,16 @@ async function removeImage() {
       <div class="flex flex-wrap gap-2">
         <!-- "buscar en la web" solo tiene sentido con el enlace ya guardado:
              es el servidor quien visita la página -->
-        <Button
+        <AuButton
+          variant="secondary"
+          size="sm"
           v-if="link"
-          :label="$t('links.dialog.fetchImage')"
-          icon="pi pi-globe"
-          severity="secondary"
-          outlined
-          size="small"
           :loading="imageBusy"
           @click="fetchFromWeb"
-        />
+        >
+          <template #icon><i class="pi pi-globe" /></template>
+          {{ $t('links.dialog.fetchImage') }}
+        </AuButton>
         <UploadButton
           :label="$t('links.dialog.uploadImage')"
           icon="pi pi-image"
@@ -242,16 +227,17 @@ async function removeImage() {
           :loading="imageBusy"
           @file="upload"
         />
-        <Button
+        <AuButton
+          variant="ghost"
+          tone="danger"
+          size="sm"
           v-if="imageUrl || pendingImage"
-          :label="$t('links.dialog.removeImage')"
-          icon="pi pi-times"
-          severity="danger"
-          text
-          size="small"
           :disabled="imageBusy"
           @click="removeImage"
-        />
+        >
+          <template #icon><i class="pi pi-times" /></template>
+          {{ $t('links.dialog.removeImage') }}
+        </AuButton>
       </div>
     </div>
   </FormDialog>

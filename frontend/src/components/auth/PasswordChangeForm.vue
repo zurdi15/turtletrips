@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuPasswordInput } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Password from 'primevue/password'
-import Button from 'primevue/button'
 import FormField from '../ui/FormField.vue'
 import { useNotify } from '../../composables/useNotify'
 import { useSessionStore } from '../../stores/session'
@@ -45,34 +44,13 @@ async function submit() {
 <template>
   <form class="flex flex-col gap-4 max-w-sm" @submit.prevent="submit">
     <FormField :label="t('auth.password.current')" required>
-      <Password
-        v-model="current"
-        :feedback="false"
-        toggle-mask
-        autocomplete="current-password"
-        input-class="w-full"
-        class="w-full"
-      />
+      <AuPasswordInput v-model="current" autocomplete="current-password" class="w-full" />
     </FormField>
     <FormField :label="t('auth.password.new')" required>
-      <Password
-        v-model="password"
-        :feedback="false"
-        toggle-mask
-        autocomplete="new-password"
-        input-class="w-full"
-        class="w-full"
-      />
+      <AuPasswordInput v-model="password" autocomplete="new-password" class="w-full" />
     </FormField>
     <FormField :label="t('auth.password.confirm')" required>
-      <Password
-        v-model="confirm"
-        :feedback="false"
-        toggle-mask
-        autocomplete="new-password"
-        input-class="w-full"
-        class="w-full"
-      />
+      <AuPasswordInput v-model="confirm" autocomplete="new-password" class="w-full" />
       <template #hint>
         <small v-if="passwordError" class="text-red-600">
           {{ t(`auth.password.${passwordError}`) }}
@@ -80,7 +58,14 @@ async function submit() {
       </template>
     </FormField>
     <div>
-      <Button type="submit" :label="t('auth.password.change')" :loading="saving" :disabled="!valid" />
+      <AuButton
+        variant="primary"
+        type="submit"
+        :loading="saving"
+        :disabled="!valid"
+      >
+        {{ t('auth.password.change') }}
+      </AuButton>
     </div>
   </form>
 </template>

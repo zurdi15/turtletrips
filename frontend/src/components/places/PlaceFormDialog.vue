@@ -1,12 +1,8 @@
 <script setup lang="ts">
+import { AuCheckbox, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
-import InputNumber from 'primevue/inputnumber'
-import Textarea from 'primevue/textarea'
-import Select from 'primevue/select'
 import AutoComplete from 'primevue/autocomplete'
-import Checkbox from 'primevue/checkbox'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
 import LocationPicker from './LocationPicker.vue'
@@ -119,24 +115,19 @@ function onGeocodeSelect(event: { value: GeocodeResult }) {
 
     <div class="grid grid-cols-2 gap-3">
       <FormField :label="t('places.form.name')" required>
-        <InputText v-model="name" :placeholder="t('places.form.namePlaceholder')" />
+        <AuInput v-model="name" :placeholder="t('places.form.namePlaceholder')" />
       </FormField>
       <FormField :label="t('places.form.category')">
-        <Select
-          v-model="category"
-          :options="categoryOptions"
-          optionLabel="label"
-          optionValue="value"
-        />
+        <AuSelect :items="categoryOptions" v-model="category" />
       </FormField>
     </div>
 
     <div class="grid grid-cols-2 gap-3">
       <FormField :label="t('places.form.lat')">
-        <InputNumber v-model="lat" :minFractionDigits="0" :maxFractionDigits="6" locale="en-US" />
+        <AuNumberInput v-model="lat" :min-fraction-digits="0" :max-fraction-digits="6" locale="en-US" />
       </FormField>
       <FormField :label="t('places.form.lon')">
-        <InputNumber v-model="lon" :minFractionDigits="0" :maxFractionDigits="6" locale="en-US" />
+        <AuNumberInput v-model="lon" :min-fraction-digits="0" :max-fraction-digits="6" locale="en-US" />
       </FormField>
     </div>
 
@@ -150,18 +141,18 @@ function onGeocodeSelect(event: { value: GeocodeResult }) {
     </FormField>
 
     <FormField :label="t('places.form.link')">
-      <InputText v-model="url" placeholder="https://…" />
+      <AuInput v-model="url" placeholder="https://…" />
     </FormField>
     <FormField :label="t('places.form.notes')">
-      <Textarea v-model="notes" rows="2" autoResize />
+      <AuTextarea v-model="notes" rows="2" />
     </FormField>
     <div class="flex items-center gap-6">
       <label class="flex items-center gap-2 text-sm">
-        <Checkbox v-model="mustSee" binary /> {{ t('places.mustSee') }}
+        <AuCheckbox v-model="mustSee" /> {{ t('places.mustSee') }}
         <i class="pi pi-star-fill text-amber-400 text-xs" />
       </label>
       <label class="flex items-center gap-2 text-sm">
-        <Checkbox v-model="visited" binary /> {{ t('places.form.visited') }}
+        <AuCheckbox v-model="visited" /> {{ t('places.form.visited') }}
       </label>
     </div>
   </FormDialog>

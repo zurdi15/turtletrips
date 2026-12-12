@@ -1,9 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuIconButton, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import Select from 'primevue/select'
-import Textarea from 'primevue/textarea'
 import { flagEmoji } from '../../countries'
 import { intlLocale } from '../../i18n'
 import { visitMonths, visitYears } from '../../utils/worldDates'
@@ -78,15 +76,15 @@ function confirm() {
             {{ t(`world.kind.${kind}`) }} · {{ t('world.mark.hint') }}
           </div>
         </div>
-        <Button
-          icon="pi pi-times"
-          severity="secondary"
-          text
-          size="small"
+        <AuIconButton
+          :label="t('common.actions.cancel')"
+          variant="ghost"
+          size="sm"
           class="-mr-1.5 -mt-1.5"
-          :aria-label="t('common.actions.cancel')"
           @click="$emit('cancel')"
-        />
+        >
+          <template #icon><i class="pi pi-times" /></template>
+        </AuIconButton>
       </div>
 
       <div class="grid grid-cols-2 gap-2 mt-3">
@@ -94,53 +92,40 @@ function confirm() {
           <span class="text-2xs font-medium text-ink-muted uppercase tracking-wide">
             {{ t('world.form.visitedYear') }}
           </span>
-          <Select
-            v-model="year"
-            :options="yearOptions"
-            optionLabel="label"
-            optionValue="value"
-            size="small"
-            filter
-          />
+          <AuSelect :items="yearOptions" v-model="year" size="sm" searchable />
         </label>
         <label class="flex flex-col gap-1">
           <span class="text-2xs font-medium text-ink-muted uppercase tracking-wide">
             {{ t('world.form.visitedMonth') }}
           </span>
-          <Select
-            v-model="month"
-            :options="monthOptions"
-            optionLabel="label"
-            optionValue="value"
-            size="small"
-            :disabled="year == null"
-          />
+          <AuSelect :items="monthOptions" v-model="month" size="sm" :disabled="year == null" />
         </label>
       </div>
 
-      <Textarea
+      <AuTextarea
         v-model="note"
         rows="2"
-        autoResize
         class="w-full mt-2 text-sm!"
         :placeholder="t('world.form.notePlaceholder')"
       />
 
       <div class="flex items-center justify-end gap-2 mt-3">
-        <Button
-          :label="t('common.actions.cancel')"
-          size="small"
-          text
-          severity="secondary"
+        <AuButton
+          variant="ghost"
+          size="sm"
           @click="$emit('cancel')"
-        />
-        <Button
-          :label="t('common.actions.add')"
-          icon="pi pi-check"
-          size="small"
+        >
+          {{ t('common.actions.cancel') }}
+        </AuButton>
+        <AuButton
+          variant="primary"
+          size="sm"
           :loading="saving"
           @click="confirm"
-        />
+        >
+          <template #icon><i class="pi pi-check" /></template>
+          {{ t('common.actions.add') }}
+        </AuButton>
       </div>
     </div>
   </div>

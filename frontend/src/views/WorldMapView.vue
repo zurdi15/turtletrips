@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuIconButton, AuTooltip } from 'audhumla'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
 import ClusterBtn from '../components/ui/ClusterBtn.vue'
 import PageHeader from '../components/ui/PageHeader.vue'
 import CollapsePanel from '../components/ui/CollapsePanel.vue'
@@ -302,15 +302,16 @@ function bulkDelete() {
           class="order-2 sm:order-1"
         />
         <!-- orden cronológico: de lo más reciente a lo más antiguo o al revés -->
-        <Button
-          v-if="sortableView"
-          class="order-3"
-          :icon="sortDesc ? 'pi pi-sort-amount-down' : 'pi pi-sort-amount-up'"
-          severity="secondary"
-          outlined
-          v-tooltip.bottom="sortDesc ? t('world.sort.newestFirst') : t('world.sort.oldestFirst')"
-          @click="sortDesc = !sortDesc"
-        />
+        <AuTooltip v-if="sortableView" :content="sortDesc ? t('world.sort.newestFirst') : t('world.sort.oldestFirst')" side="bottom">
+          <AuIconButton
+            :label="sortDesc ? t('world.sort.newestFirst') : t('world.sort.oldestFirst')"
+            variant="secondary"
+            class="order-3"
+            @click="sortDesc = !sortDesc"
+          >
+          <template #icon><i :class="sortDesc ? 'pi pi-sort-amount-down' : 'pi pi-sort-amount-up'" /></template>
+        </AuIconButton>
+        </AuTooltip>
       </div>
 
       <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->
@@ -364,22 +365,25 @@ function bulkDelete() {
           {{ t('world.bulk.selected', { n: selectedIds.length }) }}
         </span>
         <span class="flex-1" />
-        <Button
-          icon="pi pi-trash"
-          :label="t('common.actions.delete')"
-          severity="danger"
-          outlined
+        <AuButton
+          variant="secondary"
+          tone="danger"
           :loading="bulkWorking"
           class="max-sm:[&_.p-button-label]:hidden"
           @click="bulkDelete"
-        />
-        <Button
-          icon="pi pi-times"
-          severity="secondary"
-          text
-          v-tooltip.bottom="t('world.bulk.clearSelection')"
-          @click="selectedIds = []"
-        />
+        >
+          <template #icon><i class="pi pi-trash" /></template>
+          {{ t('common.actions.delete') }}
+        </AuButton>
+        <AuTooltip :content="t('world.bulk.clearSelection')" side="bottom">
+          <AuIconButton
+            :label="t('world.bulk.clearSelection')"
+            variant="ghost"
+            @click="selectedIds = []"
+          >
+          <template #icon><i class="pi pi-times" /></template>
+        </AuIconButton>
+        </AuTooltip>
       </div>
 
       <WorldCountryList

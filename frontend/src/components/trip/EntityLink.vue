@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 
 type EntityType = 'place' | 'booking' | 'expense' | 'attachment'
@@ -62,13 +63,14 @@ const to = computed(() => ({
 </script>
 
 <template>
-  <router-link
-    :to="to"
-    class="no-underline"
-    :class="[inheritColor ? 'text-inherit' : meta.color, dimmed ? 'opacity-50 hover:opacity-100' : '']"
-    v-tooltip.top="tooltip ?? $t(meta.tooltipKey)"
-    @click.stop
-  >
+  <AuTooltip :content="tooltip ?? $t(meta.tooltipKey)" side="top">
+    <router-link
+      :to="to"
+      class="no-underline"
+      :class="[inheritColor ? 'text-inherit' : meta.color, dimmed ? 'opacity-50 hover:opacity-100' : '']"
+      @click.stop
+    >
     <i :class="[meta.icon, size === '2xs' ? 'text-2xs' : 'text-xs']" />
   </router-link>
+  </AuTooltip>
 </template>

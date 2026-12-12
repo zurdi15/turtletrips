@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed, onMounted, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
 import PlaceMap from '../components/PlaceMap.vue'
 import TabSkeleton from '../components/TabSkeleton.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -174,7 +174,13 @@ const has = (scope: string) => !!trip.value?.scopes.includes(scope as never)
       :title="t('share.public.errorTitle')"
       :subtitle="t('share.public.errorSubtitle')"
     >
-      <Button :label="t('share.public.retry')" icon="pi pi-refresh" outlined @click="retry" />
+      <AuButton
+        variant="secondary"
+        @click="retry"
+      >
+        <template #icon><i class="pi pi-refresh" /></template>
+        {{ t('share.public.retry') }}
+      </AuButton>
     </EmptyState>
 
     <EmptyState

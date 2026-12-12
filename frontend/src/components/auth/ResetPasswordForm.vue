@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuPasswordInput } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Password from 'primevue/password'
-import Button from 'primevue/button'
 import FormField from '../ui/FormField.vue'
 import { useNotify } from '../../composables/useNotify'
 import { useSessionStore } from '../../stores/session'
@@ -49,36 +48,23 @@ async function submit() {
     <!-- el gestor de contraseñas necesita saber a qué cuenta pertenece la nueva -->
     <input type="text" autocomplete="username" :value="username" hidden readonly />
     <FormField :label="t('auth.password.new')" required>
-      <Password
-        v-model="password"
-        :feedback="false"
-        toggle-mask
-        autocomplete="new-password"
-        input-class="w-full"
-        class="w-full"
-        autofocus
-      />
+      <AuPasswordInput v-model="password" autocomplete="new-password" class="w-full" autofocus />
     </FormField>
     <FormField :label="t('auth.password.confirm')" required>
-      <Password
-        v-model="confirm"
-        :feedback="false"
-        toggle-mask
-        autocomplete="new-password"
-        input-class="w-full"
-        class="w-full"
-      />
+      <AuPasswordInput v-model="confirm" autocomplete="new-password" class="w-full" />
       <template #hint>
         <small v-if="passwordError" class="text-red-600">
           {{ t(`auth.password.${passwordError}`) }}
         </small>
       </template>
     </FormField>
-    <Button
+    <AuButton
+      variant="primary"
       type="submit"
-      :label="t('auth.reset.submit')"
       :loading="loading"
       :disabled="!valid"
-    />
+    >
+      {{ t('auth.reset.submit') }}
+    </AuButton>
   </form>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Button from 'primevue/button'
+import { AuIconButton } from 'audhumla'
 
 // El reveal en hover depende de una clase .group (o .group/item) en el
 // ANCESTRO de la fila — ver .hover-actions en style.css. Con `always` los
@@ -11,7 +11,22 @@ defineEmits<{ edit: []; remove: [] }>()
 <template>
   <div class="flex gap-1" :class="always ? '' : 'hover-actions'">
     <slot name="before" />
-    <Button icon="pi pi-pencil" text size="small" severity="secondary" @click="$emit('edit')" />
-    <Button icon="pi pi-trash" text size="small" severity="danger" @click="$emit('remove')" />
+    <AuIconButton
+      :label="$t('common.actions.edit')"
+      variant="ghost"
+      size="sm"
+      @click="$emit('edit')"
+    >
+      <template #icon><i class="pi pi-pencil" /></template>
+    </AuIconButton>
+    <AuIconButton
+      :label="$t('common.actions.delete')"
+      variant="ghost"
+      tone="danger"
+      size="sm"
+      @click="$emit('remove')"
+    >
+      <template #icon><i class="pi pi-trash" /></template>
+    </AuIconButton>
   </div>
 </template>

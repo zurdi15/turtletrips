@@ -1,10 +1,8 @@
 <script setup lang="ts">
+import { AuInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
-import Textarea from 'primevue/textarea'
-import DatePicker from 'primevue/datepicker'
-import Select from 'primevue/select'
+import TimeField from '../ui/TimeField.vue'
 import AutoComplete from 'primevue/autocomplete'
 import DateRangePicker from '../DateRangePicker.vue'
 import FormDialog from '../ui/FormDialog.vue'
@@ -203,7 +201,7 @@ const { saving, save } = useFormDialog({
       </template>
     </FormField>
     <FormField :label="t('itinerary.form.title')" required>
-      <InputText v-model="title" :placeholder="t('itinerary.form.titlePlaceholder')" />
+      <AuInput v-model="title" :placeholder="t('itinerary.form.titlePlaceholder')" />
     </FormField>
     <FormField :label="t('itinerary.form.days')" required>
       <DateRangePicker
@@ -217,26 +215,20 @@ const { saving, save } = useFormDialog({
     </FormField>
     <div class="grid grid-cols-2 gap-3">
       <FormField :label="t('itinerary.form.startTime')">
-        <DatePicker v-model="startTime" timeOnly hourFormat="24" />
+        <TimeField v-model="startTime" />
       </FormField>
       <FormField :label="t('itinerary.form.endTime')">
-        <DatePicker v-model="endTime" timeOnly hourFormat="24" />
+        <TimeField v-model="endTime" />
       </FormField>
     </div>
     <p class="text-xs text-ink-faint -mt-2">
       {{ t('itinerary.form.rangeHint') }}
     </p>
     <FormField :label="t('itinerary.form.linkedBooking')">
-      <Select
-        v-model="bookingId"
-        :options="bookingOptions"
-        optionLabel="label"
-        optionValue="value"
-        filter
-      />
+      <AuSelect :items="bookingOptions" v-model="bookingId" searchable />
     </FormField>
     <FormField :label="t('itinerary.form.notes')">
-      <Textarea v-model="notes" rows="2" autoResize />
+      <AuTextarea v-model="notes" rows="2" />
     </FormField>
   </FormDialog>
 </template>

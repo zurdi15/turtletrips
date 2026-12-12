@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import EmptyState from '../EmptyState.vue'
 import type { WorldPlace } from '../../api/types'
@@ -84,12 +85,12 @@ function showsCountry(year: number, place: WorldPlace): boolean {
               <span v-if="place.kind === 'country'" class="text-xl leading-none">
                 {{ place.country_code ? flagEmoji(place.country_code) : '🌐' }}
               </span>
-              <span
-                v-else
-                class="w-2.5 h-2.5 rounded-full shrink-0 ml-1.5 mr-1"
-                :style="{ background: KIND_COLORS[place.kind] }"
-                v-tooltip.left="$t(KIND_KEYS[place.kind])"
-              />
+              <AuTooltip v-else :content="$t(KIND_KEYS[place.kind])" side="left">
+                <span
+                  class="w-2.5 h-2.5 rounded-full shrink-0 ml-1.5 mr-1"
+                  :style="{ background: KIND_COLORS[place.kind] }"
+                />
+              </AuTooltip>
               <span
                 class="min-w-0 truncate"
                 :class="place.kind === 'country' ? 'font-semibold text-ink' : 'text-sm text-ink-secondary'"

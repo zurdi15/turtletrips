@@ -97,12 +97,11 @@ export function rowRangeInvalid(row: SegmentRow): boolean {
 </script>
 
 <script setup lang="ts">
+import { AuButton, AuIconButton, AuInput } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
-import DatePicker from 'primevue/datepicker'
+import TimeField from '../ui/TimeField.vue'
 import AutoComplete from 'primevue/autocomplete'
-import Button from 'primevue/button'
 import DateRangePicker from '../DateRangePicker.vue'
 import FormField from '../ui/FormField.vue'
 import type { Trip } from '../../api/types'
@@ -178,16 +177,15 @@ const overlapAt = computed(() =>
         <span class="text-xs font-medium text-ink-secondary">
           {{ t('bookings.form.segments.segmentN', { n: index + 1 }) }}
         </span>
-        <Button
+        <AuIconButton
+          :label="t('bookings.form.segments.remove')"
+          variant="ghost"
+          size="sm"
           v-if="rows.length > 1"
-          icon="pi pi-times"
-          text
-          rounded
-          size="small"
-          severity="secondary"
-          :aria-label="t('bookings.form.segments.remove')"
           @click="removeRow(index)"
-        />
+        >
+          <template #icon><i class="pi pi-times" /></template>
+        </AuIconButton>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <FormField :label="t('bookings.form.origin')">
@@ -210,7 +208,7 @@ const overlapAt = computed(() =>
               </div>
             </template>
           </AutoComplete>
-          <InputText v-else v-model="row.origin" :placeholder="t('bookings.form.originPlaceholder')" />
+          <AuInput v-else v-model="row.origin" :placeholder="t('bookings.form.originPlaceholder')" />
         </FormField>
         <FormField :label="t('bookings.form.destination')">
           <AutoComplete
@@ -232,7 +230,7 @@ const overlapAt = computed(() =>
               </div>
             </template>
           </AutoComplete>
-          <InputText
+          <AuInput
             v-else
             v-model="row.destination"
             :placeholder="t('bookings.form.destinationPlaceholder')"
@@ -250,13 +248,13 @@ const overlapAt = computed(() =>
       />
       <div class="grid grid-cols-2 gap-3" :class="{ 'sm:grid-cols-3': isFlight }">
         <FormField :label="t('bookings.form.dates.transport.startTime')">
-          <DatePicker v-model="row.departureTime" timeOnly hourFormat="24" placeholder="—" />
+          <TimeField v-model="row.departureTime" placeholder="—" />
         </FormField>
         <FormField :label="t('bookings.form.dates.transport.endTime')">
-          <DatePicker v-model="row.arrivalTime" timeOnly hourFormat="24" placeholder="—" />
+          <TimeField v-model="row.arrivalTime" placeholder="—" />
         </FormField>
         <FormField v-if="isFlight" :label="t('bookings.form.flightNumber')" class="col-span-2 sm:col-span-1">
-          <InputText
+          <AuInput
             v-model="row.flightNumber"
             :placeholder="t('bookings.form.flightNumberPlaceholder')"
             class="font-mono"
@@ -271,21 +269,23 @@ const overlapAt = computed(() =>
       </small>
     </div>
     <div class="flex items-center gap-2">
-      <Button
-        icon="pi pi-plus"
-        :label="t('bookings.form.segments.add')"
-        text
-        size="small"
+      <AuButton
+        variant="ghost"
+        size="sm"
         @click="addRow"
-      />
-      <Button
+      >
+        <template #icon><i class="pi pi-plus" /></template>
+        {{ t('bookings.form.segments.add') }}
+      </AuButton>
+      <AuButton
+        variant="ghost"
+        size="sm"
         v-if="canAddReturn"
-        icon="mdi mdi-swap-horizontal"
-        :label="t('bookings.form.segments.addReturn')"
-        text
-        size="small"
         @click="addReturn"
-      />
+      >
+        <template #icon><i class="mdi mdi-swap-horizontal" /></template>
+        {{ t('bookings.form.segments.addReturn') }}
+      </AuButton>
     </div>
   </div>
 </template>

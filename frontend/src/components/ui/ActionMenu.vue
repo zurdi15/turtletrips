@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import { AuIconButton, AuTooltip } from 'audhumla'
 // Primitiva TONTA: botón de hamburguesa con las acciones secundarias de una
 // barra (importar, exportar, suscribirse…) en un popover, con el mismo aspecto
 // que el menú de usuario de la cabecera. Cada ítem trae su acción (`command`)
 // o su enlace de descarga (`href`), así el menú no sabe nada de quién lo usa.
 import { ref } from 'vue'
-import Button from 'primevue/button'
 import Popover from 'primevue/popover'
 
 export interface ActionMenuItem {
@@ -32,16 +32,17 @@ function run(item: ActionMenuItem) {
 </script>
 
 <template>
-  <Button
-    icon="pi pi-bars"
-    severity="secondary"
-    outlined
-    :aria-label="label"
-    aria-haspopup="true"
-    v-tooltip.bottom="label"
-    class="shrink-0"
-    @click="popover?.toggle($event)"
-  />
+  <AuTooltip :content="label" side="bottom">
+    <AuIconButton
+      :label="label"
+      variant="secondary"
+      aria-haspopup="true"
+      class="shrink-0"
+      @click="popover?.toggle($event)"
+    >
+    <template #icon><i class="pi pi-bars" /></template>
+  </AuIconButton>
+  </AuTooltip>
   <Popover ref="popover">
     <div class="tt-stagger flex flex-col min-w-52">
       <component

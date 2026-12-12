@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
 import ShareLinkPanel from '../../components/trip/ShareLinkPanel.vue'
 import type { Trip } from '../../api/types'
 
@@ -30,7 +30,12 @@ const printTo = `/trips/${props.trip.id}/print`
           <p class="text-sm text-ink-muted">{{ t('print.openHint') }}</p>
         </div>
         <router-link :to="printTo">
-          <Button :label="t('print.open')" icon="pi pi-print" severity="secondary" outlined />
+          <AuButton
+            variant="secondary"
+          >
+            <template #icon><i class="pi pi-print" /></template>
+            {{ t('print.open') }}
+          </AuButton>
         </router-link>
       </div>
     </section>

@@ -1,11 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuIconButton, AuInput, AuMultiSelect, AuNumberInput, AuSelect } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
-import Select from 'primevue/select'
-import MultiSelect from 'primevue/multiselect'
-import InputNumber from 'primevue/inputnumber'
-import Button from 'primevue/button'
 import DateRangePicker from '../DateRangePicker.vue'
 import MemberChip from '../MemberChip.vue'
 import CountrySelect from '../ui/CountrySelect.vue'
@@ -73,7 +69,7 @@ watch(
   },
 )
 
-const statusOptions = computed(() => [
+const statusOptions = computed<{ value: TripStatus | 'auto'; label: string }[]>(() => [
   { value: 'auto', label: t('trips.form.statusAuto') },
   ...toSelectOptions(TRIP_STATUS_KEYS, t),
 ])
@@ -191,7 +187,7 @@ defineExpose({ validate, submit })
 <template>
   <div class="flex flex-col gap-4">
     <FormField :label="t('trips.form.name')" required>
-      <InputText v-model="name" :placeholder="t('trips.form.namePlaceholder')" :autofocus="autofocus" />
+      <AuInput v-model="name" :placeholder="t('trips.form.namePlaceholder')" :autofocus="autofocus" />
     </FormField>
     <FormField :label="t('trips.form.countries')">
       <CountrySelect
@@ -201,41 +197,34 @@ defineExpose({ validate, submit })
       />
     </FormField>
     <FormField :label="t('trips.form.travelers')">
-      <MultiSelect
+      <AuMultiSelect
         v-model="travelerIds"
-        :options="travelersStore.items"
-        optionLabel="name"
-        optionValue="id"
-        filter
-        display="chip"
+        :items="travelersStore.items.map((trav) => ({ ...trav, value: trav.id, label: trav.name }))"
+        searchable
+        display="chips"
         :placeholder="t('trips.form.travelersPlaceholder')"
-        :maxSelectedLabels="8"
+        :max-labels="8"
       >
-        <template #option="{ option }">
+        <template #item="{ item }">
           <span class="flex items-center gap-2">
             <span class="w-4 h-4 grid place-items-center overflow-hidden shrink-0">
               <TravelerAvatar
-                :name="option.name"
-                :color="option.color"
-                :avatar-url="option.avatar_url"
-                :focus-x="option.avatar_focus_x"
-                :focus-y="option.avatar_focus_y"
+                :name="item.name"
+                :color="item.color"
+                :avatar-url="item.avatar_url"
+                :focus-x="item.avatar_focus_x"
+                :focus-y="item.avatar_focus_y"
                 size="xs"
               />
             </span>
-            {{ option.name }}
+            {{ item.name }}
           </span>
         </template>
         <!-- chips seleccionados con el dot de color de cada viajero -->
-        <template #chip="{ value, removeCallback }">
-          <MemberChip
-            v-if="travelerById(value)"
-            :member="travelerById(value)!"
-            removable
-            @remove="(e) => removeCallback(e, value)"
-          />
+        <template #chip="{ item, remove }">
+          <MemberChip :member="item" removable @remove="remove" />
         </template>
-      </MultiSelect>
+      </AuMultiSelect>
       <template #hint>
         <span class="text-xs text-ink-faint">
           {{ t('trips.form.travelersHint') }}
@@ -247,14 +236,17 @@ defineExpose({ validate, submit })
     </FormField>
     <div class="grid grid-cols-2 gap-3">
       <FormField :label="t('trips.form.baseCurrency')">
-        <Select v-model="baseCurrency" :options="CURRENCIES" filter />
+        <AuSelect
+          :items="CURRENCIES.map((option) => ({ value: option, label: option }))"
+          v-model="baseCurrency"
+          searchable
+        />
       </FormField>
       <FormField :label="t('trips.form.secondaryCurrency')">
-        <Select
+        <AuSelect
+          :items="secondaryOptions.map((option) => ({ value: option, label: option }))"
           v-model="secondaryCurrency"
-          :options="secondaryOptions"
-          filter
-          showClear
+          searchable
           :placeholder="t('trips.form.secondaryNone')"
         />
         <template #hint>
@@ -263,52 +255,46 @@ defineExpose({ validate, submit })
       </FormField>
     </div>
     <FormField :label="t('trips.form.budget')">
-      <InputNumber
+      <AuNumberInput
         v-model="budget"
-        mode="currency"
-        :currency="baseCurrency"
         :locale="numberLocale"
         :min="0"
         :placeholder="t('trips.form.budgetPlaceholder')"
       />
     </FormField>
     <FormField :label="t('trips.form.status')">
-      <Select
-        v-model="statusOverride"
-        :options="statusOptions"
-        optionLabel="label"
-        optionValue="value"
-      />
+      <AuSelect :items="statusOptions" v-model="statusOverride" />
     </FormField>
     <div v-if="trip" class="flex flex-col gap-1">
       <label class="text-sm font-medium">{{ t('trips.form.cover') }}</label>
       <div class="flex items-center gap-2">
         <input ref="coverInput" type="file" accept="image/*" class="hidden" @change="onCoverChosen" />
-        <Button
-          :label="trip.cover_url ? t('trips.form.changePhoto') : t('trips.form.uploadPhoto')"
-          icon="pi pi-image"
-          severity="secondary"
-          outlined
-          size="small"
+        <AuButton
+          variant="secondary"
+          size="sm"
           :loading="uploadingCover"
           @click="coverInput?.click()"
-        />
-        <Button
-          :label="t('trips.form.searchOnline')"
-          icon="pi pi-search"
-          severity="secondary"
-          outlined
-          size="small"
+        >
+          <template #icon><i class="pi pi-image" /></template>
+          {{ trip.cover_url ? t('trips.form.changePhoto') : t('trips.form.uploadPhoto') }}
+        </AuButton>
+        <AuButton
+          variant="secondary"
+          size="sm"
           @click="togglePhotoSearch"
-        />
-        <Button
+        >
+          <template #icon><i class="pi pi-search" /></template>
+          {{ t('trips.form.searchOnline') }}
+        </AuButton>
+        <AuButton
+          variant="ghost"
+          tone="danger"
+          size="sm"
           v-if="trip.cover_url"
-          :label="t('trips.form.removePhoto')"
-          severity="danger"
-          text
-          size="small"
           @click="removeCover"
-        />
+        >
+          {{ t('trips.form.removePhoto') }}
+        </AuButton>
       </div>
       <span v-if="!trip.cover_url" class="text-xs text-ink-faint">
         {{ t('trips.form.noCoverHint') }}
@@ -327,13 +313,20 @@ defineExpose({ validate, submit })
       <!-- buscador de fotos (Wikimedia Commons): clic en una para usarla -->
       <div v-if="showPhotoSearch" class="flex flex-col gap-2 mt-1">
         <div class="flex gap-2">
-          <InputText
+          <AuInput
             v-model="photoQuery"
             :placeholder="t('trips.form.photoSearchPlaceholder')"
             class="flex-1"
             @keyup.enter="searchPhotos"
           />
-          <Button icon="pi pi-search" :loading="searchingPhotos" @click="searchPhotos" />
+          <AuIconButton
+            :label="$t('common.actions.search')"
+            variant="primary"
+            :loading="searchingPhotos"
+            @click="searchPhotos"
+          >
+            <template #icon><i class="pi pi-search" /></template>
+          </AuIconButton>
         </div>
         <div v-if="photoResults.length" class="grid grid-cols-3 gap-2 max-h-60 overflow-y-auto">
           <button
@@ -360,7 +353,7 @@ defineExpose({ validate, submit })
       </div>
     </div>
     <FormField :label="t('trips.form.album')">
-      <InputText v-model="albumUrl" type="url" placeholder="https://photos.app.goo.gl/…" />
+      <AuInput v-model="albumUrl" type="url" placeholder="https://photos.app.goo.gl/…" />
       <template #hint>
         <span class="text-xs text-ink-faint">
           {{ t('trips.form.albumHint') }}

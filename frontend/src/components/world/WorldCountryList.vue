@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import Button from 'primevue/button'
-import Checkbox from 'primevue/checkbox'
-import Tag from 'primevue/tag'
+import { AuCheckbox, AuChip, AuIconButton, AuTooltip } from 'audhumla'
 import EmptyState from '../EmptyState.vue'
 import Pill from '../ui/Pill.vue'
 import type { WorldPlace } from '../../api/types'
@@ -64,13 +62,9 @@ function toggleGroup(group: CountryGroup) {
     >
       <div class="px-4 py-3 bg-surface-muted border-b border-line-subtle">
         <div class="flex items-center gap-2.5 flex-wrap">
-          <Checkbox
-            v-if="group.children.length"
-            :modelValue="allSelected(group)"
-            binary
-            v-tooltip.right="$t('world.list.selectGroup')"
-            @update:modelValue="toggleGroup(group)"
-          />
+          <AuTooltip v-if="group.children.length" :content="$t('world.list.selectGroup')" side="right">
+            <AuCheckbox :modelValue="allSelected(group)" @update:modelValue="toggleGroup(group)" />
+          </AuTooltip>
           <span class="text-xl">{{ group.flag }}</span>
           <!-- postal del país en miniatura -->
           <img
@@ -83,7 +77,7 @@ function toggleGroup(group: CountryGroup) {
             alt=""
           />
           <span class="font-semibold text-ink-heading">{{ group.title ?? $t('world.noCountry') }}</span>
-          <Tag v-if="group.entry" :value="$t('world.list.visited')" severity="success" class="text-xs" />
+          <AuChip tone="success" v-if="group.entry" class="text-xs">{{ $t('world.list.visited') }}</AuChip>
           <!-- cuándo se visitó el país (retroactivo o heredado del viaje) -->
           <Pill v-if="group.entry && visitedLabel(group.entry)" color="info" icon="pi pi-calendar">
             {{ visitedLabel(group.entry) }}
@@ -96,38 +90,44 @@ function toggleGroup(group: CountryGroup) {
           </span>
           <span class="flex-1" />
           <div v-if="group.entry" class="flex gap-1">
-            <Button
-              icon="pi pi-map-marker"
-              text
-              size="small"
-              severity="secondary"
-              v-tooltip.top="$t('world.list.viewOnMap')"
-              @click="$emit('fly-to', group.entry)"
-            />
-            <Button
-              icon="pi pi-pencil"
-              text
-              size="small"
-              severity="secondary"
+            <AuTooltip :content="$t('world.list.viewOnMap')" side="top">
+              <AuIconButton
+                :label="$t('world.list.viewOnMap')"
+                variant="ghost"
+                size="sm"
+                @click="$emit('fly-to', group.entry)"
+              >
+              <template #icon><i class="pi pi-map-marker" /></template>
+            </AuIconButton>
+            </AuTooltip>
+            <AuIconButton
+              :label="$t('common.actions.edit')"
+              variant="ghost"
+              size="sm"
               @click="$emit('edit', group.entry)"
-            />
+            >
+              <template #icon><i class="pi pi-pencil" /></template>
+            </AuIconButton>
             <!-- el span intermedio recibe el ratón cuando el botón está
                  deshabilitado: el tooltip del porqué sigue saliendo -->
-            <span
-              v-tooltip.top="{
-                value: $t('world.list.countryLocked'),
-                disabled: !(group.code && lockedCodes.has(group.code)),
-              }"
+            <AuTooltip
+              :content="$t('world.list.countryLocked')"
+              :disabled="!(group.code && lockedCodes.has(group.code))"
+              side="top"
             >
-              <Button
-                icon="pi pi-trash"
-                text
-                size="small"
-                severity="danger"
+              <span>
+              <AuIconButton
+                :label="$t('common.actions.delete')"
+                variant="ghost"
+                tone="danger"
+                size="sm"
                 :disabled="!!group.code && lockedCodes.has(group.code)"
                 @click="$emit('remove', group.entry)"
-              />
-            </span>
+              >
+                <template #icon><i class="pi pi-trash" /></template>
+              </AuIconButton>
+              </span>
+            </AuTooltip>
           </div>
         </div>
         <p v-if="group.entry?.note" class="text-sm text-ink-muted mt-1.5 whitespace-pre-wrap">
@@ -143,17 +143,17 @@ function toggleGroup(group: CountryGroup) {
           @click="$emit('fly-to', place)"
         >
           <div class="flex items-center gap-2.5">
-            <Checkbox
+            <AuCheckbox
               :modelValue="selectedIds.includes(place.id)"
-              binary
               @update:modelValue="toggle(place.id)"
               @click.stop
             />
-            <span
-              class="w-2.5 h-2.5 rounded-full shrink-0"
-              :style="{ background: KIND_COLORS[place.kind] }"
-              v-tooltip.left="$t(KIND_KEYS[place.kind])"
-            />
+            <AuTooltip :content="$t(KIND_KEYS[place.kind])" side="left">
+              <span
+                class="w-2.5 h-2.5 rounded-full shrink-0"
+                :style="{ background: KIND_COLORS[place.kind] }"
+              />
+            </AuTooltip>
             <span class="font-medium text-ink">{{ place.name }}</span>
             <span v-if="visitedLabel(place)" class="text-xs text-ink-faint whitespace-nowrap">
               <i class="pi pi-calendar text-2xs" /> {{ visitedLabel(place) }}
@@ -163,20 +163,23 @@ function toggleGroup(group: CountryGroup) {
             </span>
             <span class="flex-1" />
             <div class="flex gap-1 hover-actions">
-              <Button
-                icon="pi pi-pencil"
-                text
-                size="small"
-                severity="secondary"
+              <AuIconButton
+                :label="$t('common.actions.edit')"
+                variant="ghost"
+                size="sm"
                 @click.stop="$emit('edit', place)"
-              />
-              <Button
-                icon="pi pi-trash"
-                text
-                size="small"
-                severity="danger"
+              >
+                <template #icon><i class="pi pi-pencil" /></template>
+              </AuIconButton>
+              <AuIconButton
+                :label="$t('common.actions.delete')"
+                variant="ghost"
+                tone="danger"
+                size="sm"
                 @click.stop="$emit('remove', place)"
-              />
+              >
+                <template #icon><i class="pi pi-trash" /></template>
+              </AuIconButton>
             </div>
           </div>
           <p v-if="place.note" class="text-sm text-ink-faint mt-1 pl-5 whitespace-pre-wrap">

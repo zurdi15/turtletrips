@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuCheckbox, AuChip } from 'audhumla'
 import { computed, ref, watch } from 'vue'
-import Checkbox from 'primevue/checkbox'
 import Paginator from 'primevue/paginator'
-import Tag from 'primevue/tag'
 import PayerBadge from './PayerBadge.vue'
 import OutOfStatsMark from './OutOfStatsMark.vue'
 import RowActions from '../ui/RowActions.vue'
@@ -95,9 +94,8 @@ const { rowClass } = useRowFlash({
           v-if="entry.header"
           class="flex items-center gap-2.5 px-3 py-2 bg-surface-muted"
         >
-          <Checkbox
+          <AuCheckbox
             :modelValue="isGroupSelected(rows, selected, entry.row, groupBy)"
-            binary
             @update:modelValue="selected = toggleGroupSelection(rows, selected, entry.row, groupBy)"
           />
           <span class="font-semibold text-sm text-ink truncate">{{ groupLabel(entry.row) }}</span>
@@ -113,10 +111,9 @@ const { rowClass } = useRowFlash({
           class="tt-list-row grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-2.5 px-3 py-2.5"
           :class="[rowClass(entry.row), { 'tt-row-selected': isRowSelected(entry.row) }]"
         >
-          <Checkbox
+          <AuCheckbox
             class="self-start mt-0.5"
             :modelValue="isRowSelected(entry.row)"
-            binary
             @update:modelValue="selected = toggleRowSelection(selected, entry.row)"
           />
 
@@ -148,13 +145,12 @@ const { rowClass } = useRowFlash({
             <!-- cada dato en su propia línea: se lee de arriba abajo sin mezclas -->
             <p class="mt-1 text-xs text-ink-faint">{{ formatDate(entry.row.day) }}</p>
             <div class="mt-1">
-              <Tag
-                :value="entry.row.category"
+              <AuChip
                 :style="{
                   background: `${catColor(entry.row.category)}20`,
                   color: catColor(entry.row.category),
                 }"
-              />
+              >{{ entry.row.category }}</AuChip>
             </div>
           </div>
 

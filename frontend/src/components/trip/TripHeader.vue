@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Button from 'primevue/button'
+import { AuIconButton, AuTooltip } from 'audhumla'
 import StatusTag from '../StatusTag.vue'
 import MemberChip from '../MemberChip.vue'
 import SettledPill from './SettledPill.vue'
@@ -63,19 +63,20 @@ defineProps<{ trip: Trip; bannerImage: string | null }>()
         <div class="flex gap-1 mr-2 flex-wrap max-sm:flex-1 sm:hidden">
           <MemberChip v-for="t in trip.travelers" :key="t.id" :member="t" />
         </div>
-        <Button
-          v-if="trip.album_url"
-          as="a"
-          :href="trip.album_url"
-          target="_blank"
-          rel="noopener"
-          icon="pi pi-images"
-          severity="secondary"
-          outlined
-          size="small"
-          class="tt-banner-btn"
-          v-tooltip.bottom="$t('trips.header.album')"
-        />
+        <AuTooltip v-if="trip.album_url" :content="$t('trips.header.album')" side="bottom">
+          <AuIconButton
+            :label="$t('trips.header.album')"
+            variant="secondary"
+            size="sm"
+            as="a"
+            :href="trip.album_url"
+            target="_blank"
+            rel="noopener"
+            class="tt-banner-btn"
+          >
+          <template #icon><i class="pi pi-images" /></template>
+        </AuIconButton>
+        </AuTooltip>
       </div>
     </div>
   </div>

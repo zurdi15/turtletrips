@@ -1,13 +1,9 @@
 <script setup lang="ts">
+import { AuAlert, AuIconButton, AuInput, AuNumberInput, AuSelect, AuTooltip } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import InputText from 'primevue/inputtext'
-import InputNumber from 'primevue/inputnumber'
 import TripDatePicker from '../ui/TripDatePicker.vue'
-import Select from 'primevue/select'
 import AutoComplete from 'primevue/autocomplete'
-import Button from 'primevue/button'
-import Message from 'primevue/message'
 import AttachmentList from '../AttachmentList.vue'
 import ExpenseSplitEditor, { type SplitState } from '../ExpenseSplitEditor.vue'
 import PayerSelect from '../PayerSelect.vue'
@@ -243,28 +239,21 @@ const { saving, save } = useFormDialog({
           v-model="day"
           :tripStart="trip.start_date"
           :tripEnd="trip.end_date"
-          showIcon
-          dateFormat="dd/mm/yy"
         />
       </FormField>
       <FormField :label="$t('expenses.fields.category')">
-        <Select
-          v-model="category"
-          :options="categoryOptions"
-          optionLabel="label"
-          optionValue="value"
-        />
+        <AuSelect :items="categoryOptions" v-model="category" />
       </FormField>
     </div>
     <FormField :label="$t('expenses.fields.description')" required>
-      <InputText v-model="description" :placeholder="$t('expenses.form.descriptionPlaceholder')" autofocus />
+      <AuInput v-model="description" :placeholder="$t('expenses.form.descriptionPlaceholder')" autofocus />
     </FormField>
     <div class="grid grid-cols-2 gap-3">
       <FormField :label="$t('expenses.fields.amount')" required>
-        <InputNumber
+        <AuNumberInput
           v-model="amount"
-          :minFractionDigits="0"
-          :maxFractionDigits="2"
+          :min-fraction-digits="0"
+          :max-fraction-digits="2"
           :locale="numberLocale"
           :min="0"
         />
@@ -276,11 +265,11 @@ const { saving, save } = useFormDialog({
           :options="currencyPickOptions"
           size="small"
         />
-        <Select
+        <AuSelect
+          :items="CURRENCIES.map((option) => ({ value: option, label: option }))"
           v-if="!trip.secondary_currency || currencyPick === 'other'"
           v-model="currency"
-          :options="CURRENCIES"
-          filter
+          searchable
           :class="trip.secondary_currency ? 'mt-2' : ''"
         />
       </FormField>
@@ -292,30 +281,36 @@ const { saving, save } = useFormDialog({
           <label class="text-sm font-medium">
             {{ $t('expenses.form.exchangeRate', { from: currency, to: trip.base_currency }) }}
           </label>
-          <InputNumber
+          <AuNumberInput
             v-model="exchangeRate"
-            :minFractionDigits="2"
-            :maxFractionDigits="6"
+            :min-fraction-digits="2"
+            :max-fraction-digits="6"
             :locale="numberLocale"
           />
         </div>
-        <Button
-          icon="pi pi-refresh"
-          severity="secondary"
-          outlined
-          :loading="fetchingRate"
-          v-tooltip.top="$t('expenses.form.fetchRate')"
-          @click="fetchRate"
-        />
+        <AuTooltip :content="$t('expenses.form.fetchRate')" side="top">
+          <AuIconButton
+            :label="$t('expenses.form.fetchRate')"
+            variant="secondary"
+            :loading="fetchingRate"
+            @click="fetchRate"
+          >
+          <template #icon><i class="pi pi-refresh" /></template>
+        </AuIconButton>
+        </AuTooltip>
       </div>
       <p v-if="converted != null" class="text-sm text-ink-secondary mt-2">
         ≈ <strong>{{ formatMoney(converted, trip.base_currency) }}</strong>
         <span v-if="rateSource === 'cache'" class="text-ink-faint"> {{ $t('expenses.form.rateCached') }}</span>
         <span v-else-if="rateSource === 'api'" class="text-ink-faint"> {{ $t('expenses.form.rateApi') }}</span>
       </p>
-      <Message v-if="rateSource === 'error'" severity="warn" size="small" class="mt-2">
+      <AuAlert
+        tone="warning"
+        v-if="rateSource === 'error'"
+        class="mt-2"
+      >
         {{ $t('expenses.form.rateError') }}
-      </Message>
+      </AuAlert>
     </div>
 
     <!-- en móvil cada uno en su línea: en dos columnas el select de pagador y
@@ -359,7 +354,7 @@ const { saving, save } = useFormDialog({
     </p>
 
     <FormField :label="$t('expenses.fields.notes')">
-      <InputText v-model="notes" :placeholder="$t('expenses.form.notesPlaceholder')" />
+      <AuInput v-model="notes" :placeholder="$t('expenses.form.notesPlaceholder')" />
     </FormField>
 
     <!-- recibo (foto o PDF): al editar gestiona los adjuntos del gasto; al

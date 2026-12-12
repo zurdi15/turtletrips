@@ -1,14 +1,12 @@
 <script setup lang="ts">
+import { AuButton, AuInput, AuSelect } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import Select from 'primevue/select'
 import CountrySelect from '../ui/CountrySelect.vue'
 import type { TripStatus } from '../../api/types'
 
 defineProps<{
-  statusOptions: { value: string; label: string }[]
+  statusOptions: { value: TripStatus | 'all'; label: string }[]
   /** países presentes en los viajes: los únicos que filtran algo */
   countryCodes: string[]
   activeCount: number
@@ -31,32 +29,26 @@ const allCountriesOption = computed(() => ({
   <!-- controles de búsqueda y filtrado (colapsados por defecto);
        en móvil el buscador ocupa su propia línea, en desktop todo en una fila -->
   <div class="flex flex-wrap items-center gap-2 bg-surface-muted border border-line rounded-card p-3">
-    <InputText
+    <AuInput
       v-model="search"
       :placeholder="$t('trips.filters.searchPlaceholder')"
       class="w-full sm:w-auto sm:flex-1"
     />
-    <Select
-      v-model="status"
-      :options="statusOptions"
-      optionLabel="label"
-      optionValue="value"
-      class="flex-1 min-w-32 sm:flex-none sm:w-44"
-    />
+    <AuSelect :items="statusOptions" v-model="status" class="flex-1 min-w-32 sm:flex-none sm:w-44" />
     <CountrySelect
       v-model="country"
       :codes="countryCodes"
       :emptyOption="allCountriesOption"
       class="flex-1 min-w-32 sm:flex-none sm:w-48"
     />
-    <Button
+    <AuButton
+      variant="ghost"
+      size="sm"
       v-if="activeCount"
-      :label="$t('common.actions.clear')"
-      icon="pi pi-times"
-      text
-      severity="secondary"
-      size="small"
       @click="$emit('clear')"
-    />
+    >
+      <template #icon><i class="pi pi-times" /></template>
+      {{ $t('common.actions.clear') }}
+    </AuButton>
   </div>
 </template>

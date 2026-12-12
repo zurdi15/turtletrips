@@ -9,11 +9,11 @@ export const TRIP_STATUS_KEYS: Record<TripStatus, string> = {
   done: 'common.tripStatus.done',
 }
 
-export const TRIP_STATUS_SEVERITY: Record<TripStatus, string> = {
+export const TRIP_STATUS_TONE: Record<TripStatus, 'info' | 'success' | 'neutral'> = {
   planning: 'info',
   upcoming: 'success',
   ongoing: 'success',
-  done: 'secondary',
+  done: 'neutral',
 }
 
 export const PLACE_CATEGORY_KEYS: Record<PlaceCategory, string> = {

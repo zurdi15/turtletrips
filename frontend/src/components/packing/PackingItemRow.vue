@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Checkbox from 'primevue/checkbox'
+import { AuCheckbox, AuTooltip } from 'audhumla'
 import RowActions from '../ui/RowActions.vue'
 import PackingQuantity from './PackingQuantity.vue'
 import type { PackingItem } from '../../api/types'
@@ -19,34 +19,29 @@ defineEmits<{ toggle: []; edit: []; remove: [] }>()
   <li
     class="flex items-center gap-3 px-4 py-2 border-b border-line-faint last:border-b-0 hover:bg-surface-hover group/item"
   >
-    <i
-      v-if="reorderable"
-      class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0"
-      v-tooltip.top="$t('packing.dragHint')"
-    />
-    <Checkbox
-      :modelValue="item.checked"
-      binary
-      :disabled="!editable"
-      @update:modelValue="$emit('toggle')"
-    />
+    <AuTooltip v-if="reorderable" :content="$t('packing.dragHint')" side="top">
+      <i
+        class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0"
+      />
+    </AuTooltip>
+    <AuCheckbox :modelValue="item.checked" :disabled="!editable" @update:modelValue="$emit('toggle')" />
     <span
       class="flex-1 transition-colors duration-200"
       :class="{ 'line-through text-ink-faint': item.checked }"
     >
       {{ item.name }}
       <PackingQuantity :quantity="item.quantity" />
-      <a
-        v-if="item.url"
-        :href="item.url"
-        target="_blank"
-        rel="noopener"
-        class="ml-1 text-info hover:underline text-xs"
-        v-tooltip.top="$t('packing.purchaseLink')"
-        @click.stop
-      >
+      <AuTooltip v-if="item.url" :content="$t('packing.purchaseLink')" side="top">
+        <a
+          :href="item.url"
+          target="_blank"
+          rel="noopener"
+          class="ml-1 text-info hover:underline text-xs"
+          @click.stop
+        >
         <i class="pi pi-shopping-cart" />
       </a>
+      </AuTooltip>
     </span>
     <RowActions v-if="editable" @edit="$emit('edit')" @remove="$emit('remove')" />
   </li>

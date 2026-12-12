@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import { AuButton, AuInput } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
 import Popover from 'primevue/popover'
 import PageHeader from '../components/ui/PageHeader.vue'
 import ColorSwatchPopover from '../components/ui/ColorSwatchPopover.vue'
@@ -228,27 +227,29 @@ async function moveFamily(familyId: number | null) {
       </p>
 
       <div class="tt-anim-rise bg-surface rounded-card border border-line p-4 flex flex-col gap-2">
-        <Button
-          :label="t('travelers.newAction')"
-          icon="pi pi-user-plus"
+        <AuButton
+          variant="primary"
           class="self-start"
           @click="showTravelerForm = true"
-        />
+        >
+          <template #icon><i class="pi pi-user-plus" /></template>
+          {{ t('travelers.newAction') }}
+        </AuButton>
         <div v-if="session.isAdmin" class="flex gap-2">
-          <InputText
+          <AuInput
             v-model="newFamilyName"
             :placeholder="t('travelers.families.newPlaceholder')"
             class="flex-1 min-w-0"
             @keyup.enter="addFamily"
           />
-          <Button
-            :label="t('common.actions.add')"
-            icon="pi pi-plus"
-            severity="secondary"
-            outlined
+          <AuButton
+            variant="secondary"
             class="shrink-0 max-sm:[&_.p-button-label]:hidden"
             @click="addFamily"
-          />
+          >
+            <template #icon><i class="pi pi-plus" /></template>
+            {{ t('common.actions.add') }}
+          </AuButton>
         </div>
       </div>
     </div>

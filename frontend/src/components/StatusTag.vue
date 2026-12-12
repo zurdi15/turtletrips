@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import Tag from 'primevue/tag'
+import { AuChip } from 'audhumla'
 import type { TripStatus } from '../api/types'
-import { TRIP_STATUS_KEYS, TRIP_STATUS_SEVERITY } from '../constants'
+import { TRIP_STATUS_KEYS, TRIP_STATUS_TONE } from '../constants'
 
 defineProps<{ status: TripStatus }>()
 </script>
 
 <template>
-  <Tag :value="$t(TRIP_STATUS_KEYS[status])" :severity="TRIP_STATUS_SEVERITY[status]" />
+  <AuChip :tone="TRIP_STATUS_TONE[status]">{{ $t(TRIP_STATUS_KEYS[status]) }}</AuChip>
 </template>

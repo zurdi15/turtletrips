@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import { AuSkeleton } from 'audhumla'
 // Primitiva TONTA: imagen con skeleton shimmer mientras carga y fade al
 // aparecer. El tamaño lo pone el consumidor (clases al root por fallthrough);
 // si la carga falla se queda el fondo del contenedor (sin shimmer eterno).
 import { computed, onMounted, ref, watch } from 'vue'
-import Skeleton from 'primevue/skeleton'
 import { focusStyle } from '../../utils/imageFocus'
 
 const props = withDefaults(
@@ -58,6 +58,6 @@ onMounted(() => {
       @load="loaded = true"
       @error="failed = true"
     />
-    <Skeleton v-if="!loaded && !failed" width="100%" height="100%" class="absolute! inset-0" />
+    <AuSkeleton v-if="!loaded && !failed" class="absolute! inset-0" style="width: 100%; height: 100%" />
   </div>
 </template>

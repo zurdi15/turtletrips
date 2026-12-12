@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import MultiSelect from 'primevue/multiselect'
-import Select from 'primevue/select'
+import { AuButton, AuInput, AuMultiSelect, AuSelect } from 'audhumla'
 import DateRangePicker from '../DateRangePicker.vue'
 import PayerSelect from '../PayerSelect.vue'
 import type { Traveler } from '../../api/types'
@@ -29,7 +26,7 @@ defineEmits<{ clear: [] }>()
   <div
     class="flex flex-wrap items-center gap-2 bg-surface-muted border border-line rounded-card p-3"
   >
-    <InputText
+    <AuInput
       v-model="filters.searchText"
       :placeholder="$t('expenses.filters.searchPlaceholder')"
       class="w-full lg:w-auto lg:flex-1"
@@ -42,20 +39,16 @@ defineEmits<{ clear: [] }>()
       clearable
       class="w-full sm:w-72"
     />
-    <Select
+    <AuSelect
+      :items="categoryOptions"
       v-model="filters.category"
-      :options="categoryOptions"
-      optionLabel="label"
-      optionValue="value"
       class="flex-1 min-w-menu sm:flex-none sm:w-48"
     />
-    <MultiSelect
+    <AuMultiSelect
       v-model="filters.excludedCategories"
-      :options="excludeOptions"
-      optionLabel="label"
-      optionValue="value"
+      :items="excludeOptions"
       :placeholder="$t('expenses.filters.excludePlaceholder')"
-      display="chip"
+      display="chips"
       class="flex-1 min-w-menu sm:flex-none sm:w-52"
     />
     <PayerSelect
@@ -65,22 +58,20 @@ defineEmits<{ clear: [] }>()
       includeNone
       class="flex-1 min-w-menu sm:flex-none sm:w-44"
     />
-    <Select
+    <AuSelect
+      :items="placeOptions"
       v-model="filters.place"
-      :options="placeOptions"
-      optionLabel="label"
-      optionValue="value"
-      filter
+      searchable
       class="flex-1 min-w-menu sm:flex-none sm:w-44"
     />
-    <Button
+    <AuButton
+      variant="ghost"
+      size="sm"
       v-if="activeFilterCount"
-      :label="$t('common.actions.clear')"
-      icon="pi pi-times"
-      text
-      severity="secondary"
-      size="small"
       @click="$emit('clear')"
-    />
+    >
+      <template #icon><i class="pi pi-times" /></template>
+      {{ $t('common.actions.clear') }}
+    </AuButton>
   </div>
 </template>

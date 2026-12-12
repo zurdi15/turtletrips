@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import Button from 'primevue/button'
 import AuthCard from '../components/auth/AuthCard.vue'
 import ForgotPasswordForm from '../components/auth/ForgotPasswordForm.vue'
 
@@ -30,19 +30,21 @@ const sent = ref(false)
             <p class="text-sm text-ink-secondary">{{ t('auth.forgot.sent.body') }}</p>
           </div>
         </div>
-        <Button
-          :label="t('auth.forgot.sent.hasLink')"
-          outlined
+        <AuButton
+          variant="secondary"
           @click="router.push({ name: 'reset-password' })"
-        />
+        >
+          {{ t('auth.forgot.sent.hasLink') }}
+        </AuButton>
       </div>
     </Transition>
-    <Button
-      :label="t('auth.forgot.back')"
-      text
-      size="small"
-      icon="pi pi-arrow-left"
+    <AuButton
+      variant="ghost"
+      size="sm"
       @click="router.push({ name: 'login' })"
-    />
+    >
+      <template #icon><i class="pi pi-arrow-left" /></template>
+      {{ t('auth.forgot.back') }}
+    </AuButton>
   </AuthCard>
 </template>

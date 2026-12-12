@@ -1,10 +1,7 @@
 <script setup lang="ts">
+import { AuCheckbox, AuInput, AuPasswordInput, AuSelect } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Checkbox from 'primevue/checkbox'
-import InputText from 'primevue/inputtext'
-import Password from 'primevue/password'
-import Select from 'primevue/select'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
 import { CATEGORY_PALETTE } from '../../theme'
@@ -95,7 +92,7 @@ const { saving, save } = useFormDialog({
     @save="save"
   >
     <FormField :label="t('travelers.form.name')" required>
-      <InputText v-model="name" autofocus @keyup.enter="save" />
+      <AuInput v-model="name" autofocus @keyup.enter="save" />
     </FormField>
     <FormField :label="t('travelers.form.color')">
       <div class="flex flex-wrap gap-2 pt-1">
@@ -111,30 +108,33 @@ const { saving, save } = useFormDialog({
       </div>
     </FormField>
     <FormField :label="t('travelers.form.family')">
-      <Select v-model="familyId" :options="familyOptions" option-label="name" option-value="id" />
+      <AuSelect
+        :items="familyOptions.map((option) => ({ value: option.id, label: option.name }))"
+        v-model="familyId"
+      />
     </FormField>
 
     <template v-if="session.isAdmin">
       <label class="flex items-center gap-2 text-sm text-ink">
-        <Checkbox v-model="withAccount" binary />
+        <AuCheckbox v-model="withAccount" />
         {{ t('travelers.form.createAccount') }}
       </label>
       <!-- los campos de cuenta entran con un rise suave al marcar la casilla -->
       <Transition name="tt-rise">
         <div v-if="withAccount" class="flex flex-col gap-4">
           <FormField :label="t('travelers.account.username')" required>
-            <InputText v-model="username" autocomplete="off" />
+            <AuInput v-model="username" autocomplete="off" />
           </FormField>
           <div class="grid sm:grid-cols-2 gap-4">
             <FormField :label="t('travelers.account.password')" required>
-              <Password v-model="password" :feedback="false" toggle-mask input-class="w-full" class="w-full" />
+              <AuPasswordInput v-model="password" class="w-full" />
             </FormField>
             <FormField :label="t('travelers.account.confirmPassword')" required>
-              <Password v-model="confirm" :feedback="false" toggle-mask input-class="w-full" class="w-full" />
+              <AuPasswordInput v-model="confirm" class="w-full" />
             </FormField>
           </div>
           <label class="flex items-center gap-2 text-sm text-ink">
-            <Checkbox v-model="accountAdmin" binary />
+            <AuCheckbox v-model="accountAdmin" />
             {{ t('travelers.account.isAdmin') }}
           </label>
         </div>

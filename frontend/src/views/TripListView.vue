@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuSpinner } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import ProgressSpinner from 'primevue/progressspinner'
 import ClusterBtn from '../components/ui/ClusterBtn.vue'
 import TripFormDialog from '../components/trips/TripFormDialog.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -45,7 +44,7 @@ function clearFilters() {
 
 onMounted(() => store.loadTrips())
 
-const statusOptions = computed(() => [
+const statusOptions = computed<{ value: TripStatus | 'all'; label: string }[]>(() => [
   { value: 'all', label: t('trips.filters.allStatuses') },
   ...toSelectOptions(TRIP_STATUS_KEYS, t),
 ])
@@ -86,7 +85,7 @@ function tripImage(trip: Trip): string | null {
 <template>
   <div>
     <div v-if="store.loading" class="flex justify-center py-20">
-      <ProgressSpinner style="width: 40px" />
+      <AuSpinner size="2xl" />
     </div>
 
     <EmptyState
@@ -95,7 +94,13 @@ function tripImage(trip: Trip): string | null {
       :title="t('trips.empty.title')"
       :subtitle="t('trips.empty.subtitle')"
     >
-      <Button :label="t('trips.actions.createTrip')" icon="pi pi-plus" @click="showForm = true" />
+      <AuButton
+        variant="primary"
+        @click="showForm = true"
+      >
+        <template #icon><i class="pi pi-plus" /></template>
+        {{ t('trips.actions.createTrip') }}
+      </AuButton>
     </EmptyState>
 
     <div v-else class="flex flex-col gap-6">
@@ -105,12 +110,14 @@ function tripImage(trip: Trip): string | null {
       <!-- barra de acciones: nuevo viaje, agrupación y toggle de filtros -->
       <div class="flex flex-col gap-3">
         <div class="flex flex-wrap items-center gap-2">
-          <Button
-            :label="t('trips.actions.newTrip')"
-            icon="pi pi-plus"
+          <AuButton
+            variant="primary"
             class="w-full sm:w-auto"
             @click="showForm = true"
-          />
+          >
+            <template #icon><i class="pi pi-plus" /></template>
+            {{ t('trips.actions.newTrip') }}
+          </AuButton>
           <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
           <ClusterBtn v-model="grouping" :options="groupingOptions" class="flex-1" />
         </div>

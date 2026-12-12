@@ -14,6 +14,7 @@ export default {
     retry: 'Reintentar',
     apply: 'Aplicar',
     filters: 'Filtros',
+    download: 'Descargar',
     more: 'Más acciones',
     changeColor: 'Cambiar color',
     backToTop: 'Volver arriba',

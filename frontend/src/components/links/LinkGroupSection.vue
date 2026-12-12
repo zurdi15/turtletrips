@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuIconButton, AuTooltip } from 'audhumla'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
-import Button from 'primevue/button'
 import LinkRow from './LinkRow.vue'
 import type { LinkGroup, TripLink } from '../../api/types'
 import { LINK_GROUP_ICONS } from '../../constants'
@@ -36,11 +36,11 @@ const DEFAULT_ICON = LINK_GROUP_ICONS[0]
       class="flex items-center gap-2 px-3 py-2 border-b border-line-subtle bg-surface-soft"
     >
       <!-- asa del drag & drop de BLOQUES (el <draggable> exterior vive en la pestaña) -->
-      <i
-        v-if="group && reorderable"
-        class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-group-handle cursor-grab active:cursor-grabbing"
-        v-tooltip.top="t('links.dragHint')"
-      />
+      <AuTooltip v-if="group && reorderable" :content="t('links.dragHint')" side="top">
+        <i
+          class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-group-handle cursor-grab active:cursor-grabbing"
+        />
+      </AuTooltip>
       <i
         :class="group ? `mdi mdi-${group.icon ?? DEFAULT_ICON}` : 'mdi mdi-tray'"
         class="text-lg text-ink-muted leading-none"
@@ -51,17 +51,34 @@ const DEFAULT_ICON = LINK_GROUP_ICONS[0]
       <span class="text-2xs text-ink-faint whitespace-nowrap">
         {{ t('links.count', links.length) }}
       </span>
-      <Button
-        icon="pi pi-plus"
-        text
-        size="small"
-        severity="secondary"
-        v-tooltip.top="t('links.addHere')"
-        @click="$emit('add')"
-      />
+      <AuTooltip :content="t('links.addHere')" side="top">
+        <AuIconButton
+          :label="t('links.addHere')"
+          variant="ghost"
+          size="sm"
+          @click="$emit('add')"
+        >
+        <template #icon><i class="pi pi-plus" /></template>
+      </AuIconButton>
+      </AuTooltip>
       <div v-if="group" class="flex gap-1">
-        <Button icon="pi pi-pencil" text size="small" severity="secondary" @click="$emit('edit')" />
-        <Button icon="pi pi-trash" text size="small" severity="danger" @click="$emit('remove')" />
+        <AuIconButton
+          :label="$t('common.actions.edit')"
+          variant="ghost"
+          size="sm"
+          @click="$emit('edit')"
+        >
+          <template #icon><i class="pi pi-pencil" /></template>
+        </AuIconButton>
+        <AuIconButton
+          :label="$t('common.actions.delete')"
+          variant="ghost"
+          tone="danger"
+          size="sm"
+          @click="$emit('remove')"
+        >
+          <template #icon><i class="pi pi-trash" /></template>
+        </AuIconButton>
       </div>
     </header>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
 import ClusterBtn from '../../components/ui/ClusterBtn.vue'
 import ActionMenu, { type ActionMenuItem } from '../../components/ui/ActionMenu.vue'
 import draggable from 'vuedraggable'
@@ -262,12 +262,14 @@ function openNew(day?: string) {
   <div>
     <!-- alta + menú del calendario; los selectores a todo el ancho en móvil -->
     <div class="flex flex-wrap items-center gap-2 mb-4">
-      <Button
-        :label="t('itinerary.actions.newActivity')"
-        icon="pi pi-plus"
+      <AuButton
+        variant="primary"
         class="flex-1 sm:flex-none"
         @click="openNew()"
-      />
+      >
+        <template #icon><i class="pi pi-plus" /></template>
+        {{ t('itinerary.actions.newActivity') }}
+      </AuButton>
       <ActionMenu :items="actionItems" :label="t('common.actions.more')" />
       <span class="hidden sm:block flex-1" />
       <ClusterBtn v-model="view" :options="viewOptions" class="basis-full sm:basis-auto" />
@@ -296,7 +298,13 @@ function openNew(day?: string) {
       :title="t('itinerary.empty.title')"
       :subtitle="t('itinerary.empty.subtitle')"
     >
-      <Button :label="t('itinerary.actions.newActivity')" icon="pi pi-plus" @click="openNew()" />
+      <AuButton
+        variant="primary"
+        @click="openNew()"
+      >
+        <template #icon><i class="pi pi-plus" /></template>
+        {{ t('itinerary.actions.newActivity') }}
+      </AuButton>
     </EmptyState>
 
     <div v-else-if="view === 'agenda'" class="tt-stagger flex flex-col gap-4">

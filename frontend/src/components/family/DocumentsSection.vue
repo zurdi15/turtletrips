@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuIconButton } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
 import TravelerAvatar from '../ui/TravelerAvatar.vue'
 import UploadButton from '../ui/UploadButton.vue'
 import FileRenameDialog from '../files/FileRenameDialog.vue'
@@ -113,24 +113,32 @@ function remove(doc: Document) {
               {{ formatSize(doc.size_bytes) }} · {{ formatDate(doc.created_at) }}
             </span>
             <span class="flex shrink-0 -mr-1.5">
-              <Button
-                icon="pi pi-pencil"
-                text
-                size="small"
-                severity="secondary"
-                :aria-label="t('bookings.files.rename.action')"
+              <AuIconButton
+                :label="t('bookings.files.rename.action')"
+                variant="ghost"
+                size="sm"
                 @click="openRename(doc)"
-              />
+              >
+                <template #icon><i class="pi pi-pencil" /></template>
+              </AuIconButton>
               <a :href="store.downloadUrl(doc.id)" download>
-                <Button icon="pi pi-download" text size="small" severity="secondary" />
+                <AuIconButton
+                  :label="$t('common.actions.download')"
+                  variant="ghost"
+                  size="sm"
+                >
+                  <template #icon><i class="pi pi-download" /></template>
+                </AuIconButton>
               </a>
-              <Button
-                icon="pi pi-trash"
-                text
-                size="small"
-                severity="danger"
+              <AuIconButton
+                :label="$t('common.actions.delete')"
+                variant="ghost"
+                tone="danger"
+                size="sm"
                 @click="remove(doc)"
-              />
+              >
+                <template #icon><i class="pi pi-trash" /></template>
+              </AuIconButton>
             </span>
           </li>
         </ul>

@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import { AuAlert, AuButton, AuChip } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Dialog from 'primevue/dialog'
-import Button from 'primevue/button'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
-import Message from 'primevue/message'
-import Tag from 'primevue/tag'
 import UploadButton from '../ui/UploadButton.vue'
 import type { ImportResult, Trip } from '../../api/types'
 import { useExpensesStore } from '../../stores/expenses'
@@ -91,30 +89,34 @@ async function confirmImport() {
 
     <div v-else class="flex flex-col gap-4">
       <div class="flex items-center gap-3 flex-wrap">
-        <Tag :value="$t('expenses.import.validRows', { n: preview.valid_rows.length })" severity="success" />
-        <Tag
+        <AuChip
+          tone="success"
+        >{{ $t('expenses.import.validRows', { n: preview.valid_rows.length }) }}</AuChip>
+        <AuChip
+          tone="danger"
           v-if="preview.errors.length"
-          :value="$t('expenses.import.errorRows', { n: preview.errors.length })"
-          severity="danger"
-        />
-        <Button
-          :label="$t('expenses.import.chooseAnother')"
-          severity="secondary"
-          text
-          size="small"
-          icon="pi pi-arrow-left"
+        >{{ $t('expenses.import.errorRows', { n: preview.errors.length }) }}</AuChip>
+        <AuButton
+          variant="ghost"
+          size="sm"
           @click="reset"
-        />
+        >
+          <template #icon><i class="pi pi-arrow-left" /></template>
+          {{ $t('expenses.import.chooseAnother') }}
+        </AuButton>
       </div>
 
-      <Message v-if="preview.errors.length" severity="warn" size="small">
+      <AuAlert
+        tone="warning"
+        v-if="preview.errors.length"
+      >
         <ul class="m-0 pl-4">
           <li v-for="err in preview.errors.slice(0, 8)" :key="err.row">
             {{ $t('expenses.import.rowError', { row: err.row, error: err.error }) }}
           </li>
           <li v-if="preview.errors.length > 8">{{ $t('expenses.import.moreErrors', { n: preview.errors.length - 8 }) }}</li>
         </ul>
-      </Message>
+      </AuAlert>
 
       <DataTable
         :value="preview.valid_rows"
@@ -142,15 +144,17 @@ async function confirmImport() {
     </div>
 
     <template #footer>
-      <Button :label="$t('common.actions.cancel')" severity="secondary" text @click="visible = false" />
-      <Button
+      <AuButton variant="ghost" @click="visible = false">{{ $t('common.actions.cancel') }}</AuButton>
+      <AuButton
+        variant="primary"
         v-if="preview"
-        :label="$t('expenses.import.confirm', { n: preview.valid_rows.length })"
-        icon="pi pi-check"
         :disabled="!preview.valid_rows.length"
         :loading="importing"
         @click="confirmImport"
-      />
+      >
+        <template #icon><i class="pi pi-check" /></template>
+        {{ $t('expenses.import.confirm', { n: preview.valid_rows.length }) }}
+      </AuButton>
     </template>
   </Dialog>
 </template>

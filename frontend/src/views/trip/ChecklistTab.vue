@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuCheckbox, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import Checkbox from 'primevue/checkbox'
 import EmptyState from '../../components/EmptyState.vue'
 import TabSkeleton from '../../components/TabSkeleton.vue'
 import ProgressMeter from '../../components/ui/ProgressMeter.vue'
@@ -55,12 +54,14 @@ const { showForm, editing, openNew, openEdit, removeItem } = useCrudView<Checkli
 <template>
   <div>
     <div class="flex items-center justify-between mb-4">
-      <Button
-        :label="$t('checklist.newTask')"
-        icon="pi pi-plus"
+      <AuButton
+        variant="primary"
         class="w-full sm:w-auto"
         @click="openNew"
-      />
+      >
+        <template #icon><i class="pi pi-plus" /></template>
+        {{ $t('checklist.newTask') }}
+      </AuButton>
     </div>
 
     <TabSkeleton v-if="initialLoading" variant="table" :rows="4" />
@@ -89,7 +90,7 @@ const { showForm, editing, openNew, openEdit, removeItem } = useCrudView<Checkli
           :key="item.id"
           class="flex items-center gap-3 px-4 py-2.5 group/item hover:bg-surface-hover"
         >
-          <Checkbox :modelValue="item.done" binary @update:modelValue="toggle(item)" />
+          <AuCheckbox :modelValue="item.done" @update:modelValue="toggle(item)" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <span
@@ -106,17 +107,17 @@ const { showForm, editing, openNew, openEdit, removeItem } = useCrudView<Checkli
                 <i class="pi pi-calendar text-2xs" />
                 {{ formatDate(item.due_date) }}
               </span>
-              <a
-                v-if="item.url"
-                :href="item.url"
-                target="_blank"
-                rel="noopener"
-                class="text-info hover:underline text-xs"
-                v-tooltip.top="$t('checklist.linkTooltip')"
-                @click.stop
-              >
+              <AuTooltip v-if="item.url" :content="$t('checklist.linkTooltip')" side="top">
+                <a
+                  :href="item.url"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-info hover:underline text-xs"
+                  @click.stop
+                >
                 <i class="pi pi-external-link" />
               </a>
+              </AuTooltip>
             </div>
             <p v-if="item.notes" class="text-xs text-ink-faint mt-0.5">{{ item.notes }}</p>
           </div>

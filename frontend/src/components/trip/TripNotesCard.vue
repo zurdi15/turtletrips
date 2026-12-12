@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuIconButton, AuTextarea } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import Textarea from 'primevue/textarea'
 import type { Trip } from '../../api/types'
 import { useTripsStore } from '../../stores/trips'
 import { useNotify } from '../../composables/useNotify'
@@ -44,24 +43,38 @@ async function save() {
         {{ $t('trips.overview.notes') }}
       </h3>
       <template v-if="editing">
-        <Button
-          :label="$t('common.actions.cancel')"
-          text
-          size="small"
-          severity="secondary"
+        <AuButton
+          variant="ghost"
+          size="sm"
           :disabled="saving"
           @click="editing = false"
-        />
-        <Button :label="$t('common.actions.save')" size="small" :loading="saving" @click="save" />
+        >
+          {{ $t('common.actions.cancel') }}
+        </AuButton>
+        <AuButton
+          variant="primary"
+          size="sm"
+          :loading="saving"
+          @click="save"
+        >
+          {{ $t('common.actions.save') }}
+        </AuButton>
       </template>
-      <Button v-else icon="pi pi-pencil" text size="small" severity="secondary" @click="startEdit" />
+      <AuIconButton
+        :label="$t('common.actions.edit')"
+        variant="ghost"
+        size="sm"
+        v-else
+        @click="startEdit"
+      >
+        <template #icon><i class="pi pi-pencil" /></template>
+      </AuIconButton>
     </div>
-    <Textarea
+    <AuTextarea
       v-if="editing"
       v-model="draft"
       class="w-full"
       rows="4"
-      autoResize
       autofocus
       :placeholder="$t('trips.overview.notesPlaceholder')"
       @keydown.ctrl.enter="save"

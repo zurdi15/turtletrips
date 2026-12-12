@@ -1,10 +1,8 @@
 <script setup lang="ts">
+import { AuButton, AuInput, AuSelect } from 'audhumla'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import Select from 'primevue/select'
 import ClusterBtn from '../../components/ui/ClusterBtn.vue'
 import PlaceMap from '../../components/PlaceMap.vue'
 import PlaceFormDialog from '../../components/places/PlaceFormDialog.vue'
@@ -144,25 +142,21 @@ const {
          filas: acciones arriba y, justo encima del contenido, contador (izquierda)
          + selector de vista (derecha) -->
     <div class="flex flex-wrap items-center gap-2 mb-4">
-      <Button
-        :label="t('places.form.newTitle')"
-        icon="pi pi-plus"
+      <AuButton
+        variant="primary"
         class="w-full sm:w-auto sm:order-1"
         @click="openNew"
-      />
-      <InputText
+      >
+        <template #icon><i class="pi pi-plus" /></template>
+        {{ t('places.form.newTitle') }}
+      </AuButton>
+      <AuInput
         v-model="searchText"
         :placeholder="t('places.filters.searchPlaceholder')"
         class="flex-1 sm:flex-none sm:w-44 sm:order-2"
       />
       <!-- el selector de categoría absorbe el espacio sobrante: la fila queda completa -->
-      <Select
-        v-model="filterCategory"
-        :options="categoryOptions"
-        optionLabel="label"
-        optionValue="value"
-        class="flex-1 min-w-40 sm:order-3"
-      />
+      <AuSelect :items="categoryOptions" v-model="filterCategory" class="flex-1 min-w-40 sm:order-3" />
       <ClusterBtn
         v-model="filterVisited"
         :options="visitedOptions"

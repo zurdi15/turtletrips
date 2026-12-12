@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuButton, AuTooltip } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Button from 'primevue/button'
 import type { TripSummary } from '../../api/types'
 import type { ExpenseStats } from '../../utils/expenses'
 import { formatMoney } from '../../composables/useMoney'
@@ -80,14 +80,14 @@ const extraCards = computed(() => [
           {{ formatMoney(total ?? 0, currency) }}
         </p>
         <p class="text-xs text-ink-faint mt-0.5">{{ $t('expenses.stats.count', { n: stats.count }) }}</p>
-        <p
-          v-if="excludedCount"
-          class="text-xs text-info mt-0.5"
-          v-tooltip.bottom="$t('expenses.stats.outOfStatsTooltip', { n: excludedCount }, excludedCount)"
-        >
+        <AuTooltip v-if="excludedCount" :content="$t('expenses.stats.outOfStatsTooltip', { n: excludedCount }, excludedCount)" side="bottom">
+          <p
+            class="text-xs text-info mt-0.5"
+          >
           <i class="pi pi-eye-slash mr-0.5" style="font-size: inherit" />
           {{ $t('expenses.stats.outOfStats', { amount: formatMoney(excludedTotal, currency) }) }}
         </p>
+        </AuTooltip>
       </div>
       <div class="bg-surface rounded-card border border-line p-3.5">
         <p class="text-2xs uppercase tracking-wide text-ink-faint font-semibold">{{ $t('expenses.stats.budget') }}</p>
@@ -146,15 +146,15 @@ const extraCards = computed(() => [
           </p>
         </div>
       </CollapsePanel>
-      <Button
-        text
-        size="small"
-        severity="secondary"
+      <AuButton
+        variant="ghost"
+        size="sm"
         class="w-full mb-3"
-        :icon="showMore ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
-        :label="showMore ? $t('expenses.stats.showLess') : $t('expenses.stats.showMore')"
         @click="showMore = !showMore"
-      />
+      >
+        <template #icon><i :class="showMore ? 'pi pi-chevron-up' : 'pi pi-chevron-down'" /></template>
+        {{ showMore ? $t('expenses.stats.showLess') : $t('expenses.stats.showMore') }}
+      </AuButton>
     </template>
   </div>
 </template>

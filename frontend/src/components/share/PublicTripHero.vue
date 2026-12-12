@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Button from 'primevue/button'
+import { AuIconButton, AuTooltip } from 'audhumla'
 import CoverImage from '../ui/CoverImage.vue'
 import MemberChip from '../MemberChip.vue'
 import StatusTag from '../StatusTag.vue'
@@ -68,15 +68,16 @@ defineProps<{ trip: PublicTrip; printTo: string }>()
         </div>
         <!-- donde la app tiene el álbum: aquí, guardar el plan en PDF -->
         <router-link :to="printTo">
-          <Button
-            icon="pi pi-print"
-            severity="secondary"
-            outlined
-            size="small"
-            class="tt-banner-btn"
-            :aria-label="$t('print.open')"
-            v-tooltip.bottom="$t('print.open')"
-          />
+          <AuTooltip :content="$t('print.open')" side="bottom">
+            <AuIconButton
+              :label="$t('print.open')"
+              variant="secondary"
+              size="sm"
+              class="tt-banner-btn"
+            >
+            <template #icon><i class="pi pi-print" /></template>
+          </AuIconButton>
+          </AuTooltip>
         </router-link>
       </div>
     </div>
