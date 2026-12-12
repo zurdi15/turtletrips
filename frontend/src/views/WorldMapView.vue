@@ -284,37 +284,22 @@ function bulkDelete() {
       :adding="addingCountry"
       @add-city="openNewPlace"
       @add="addCountries"
-    />
-
-    <!-- filtros + vista -->
-    <div class="flex flex-col gap-3 mb-4">
-      <!-- son cuatro vistas: en móvil el cluster se lleva su propia fila a todo
-           lo ancho y filtros + orden bajan debajo (juntos no caben) -->
-      <div class="flex flex-wrap items-center gap-2">
-        <ClusterBtn
-          v-model="viewMode"
-          :options="viewOptions"
-          class="order-1 w-full sm:order-2 sm:w-auto sm:flex-1"
-        />
-        <FilterToggleButton
-          v-model="showFilters"
-          :count="activeFilterCount"
-          class="order-2 sm:order-1"
-        />
-        <!-- orden cronológico: de lo más reciente a lo más antiguo o al revés -->
-        <AuTooltip v-if="sortableView" :content="sortDesc ? t('world.sort.newestFirst') : t('world.sort.oldestFirst')" side="bottom">
-          <AuIconButton
-            :label="sortDesc ? t('world.sort.newestFirst') : t('world.sort.oldestFirst')"
-            variant="secondary"
-            class="order-3"
-            @click="sortDesc = !sortDesc"
-          >
+    >
+      <!-- orden cronológico: de lo más reciente a lo más antiguo o al revés -->
+      <AuTooltip v-if="sortableView" :content="sortDesc ? t('world.sort.newestFirst') : t('world.sort.oldestFirst')" side="bottom">
+        <AuIconButton
+          :label="sortDesc ? t('world.sort.newestFirst') : t('world.sort.oldestFirst')"
+          variant="secondary"
+          @click="sortDesc = !sortDesc"
+        >
           <template #icon><i :class="sortDesc ? 'pi pi-sort-amount-down' : 'pi pi-sort-amount-up'" /></template>
         </AuIconButton>
-        </AuTooltip>
-      </div>
-
-      <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->
+      </AuTooltip>
+      <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
+    </WorldAddBar>
+    <!-- vista y, plegados debajo, los filtros -->
+    <div class="flex flex-col gap-3 mb-4">
+      <ClusterBtn v-model="viewMode" :options="viewOptions" />
       <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->
       <CollapsePanel :open="showFilters" class="-mt-3">
         <div class="pt-3">

@@ -25,18 +25,22 @@ const codes = defineModel<string[]>('codes', { required: true })
       <template #icon><i class="pi pi-plus" /></template>
       {{ $t('world.search.addCity') }}
     </AuButton>
+    <!-- acciones de la vista (orden, filtros) a la derecha de la misma fila -->
+    <div class="ml-auto flex items-center gap-2 sm:order-last">
+      <slot />
+    </div>
     <CountrySelect
       v-model="codes"
       multiple
       :exclude="markedCountryCodes"
       :placeholder="$t('world.search.countryPlaceholder')"
       :disabled="adding"
-      class="w-full sm:w-80"
+      class="w-full sm:w-80 sm:order-2"
     />
     <AuButton
       variant="primary"
       v-if="codes.length"
-      class="tt-pop-in max-sm:w-full"
+      class="tt-pop-in max-sm:w-full sm:order-3"
       :loading="adding"
       @click="emit('add')"
     >

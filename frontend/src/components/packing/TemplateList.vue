@@ -95,7 +95,6 @@ function create() {
       <AuInput
         v-model="newName"
         :placeholder="$t('packing.templates.newPlaceholder')"
-        size="sm"
         @keyup.enter="create"
       />
       <div class="flex gap-2">
@@ -106,7 +105,6 @@ function create() {
           v-model="newOwner"
           :aria-label="$t('packing.templates.owner')"
           class="flex-1"
-          size="sm"
         >
           <template #item="{ item }">
             <span class="flex items-center gap-2 min-w-0">
@@ -140,7 +138,6 @@ function create() {
         <AuIconButton
           :label="$t('common.actions.add')"
           variant="primary"
-          size="sm"
           @click="create"
         >
           <template #icon><i class="pi pi-plus" /></template>
