@@ -120,7 +120,7 @@ async function removeAvatar() {
       <section class="bg-surface rounded-card border border-line p-5">
         <h2 class="font-semibold text-ink mb-1">{{ t('profile.identity.title') }}</h2>
         <p class="text-xs text-ink-faint mb-4">{{ t('profile.identity.hint') }}</p>
-        <div class="flex flex-col sm:flex-row gap-6 items-start">
+        <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
           <div class="flex flex-col items-center gap-3">
             <!-- el key hace que cambiar la foto entre con un pop -->
             <div :key="traveler.avatar_url ?? 'none'" class="tt-pop-in">
@@ -148,7 +148,6 @@ async function removeAvatar() {
               <UploadButton
                 :label="t('profile.identity.uploadAvatar')"
                 accept="image/*"
-                size="small"
                 severity="secondary"
                 outlined
                 :loading="uploadingAvatar"
@@ -157,7 +156,6 @@ async function removeAvatar() {
               <AuButton
                 variant="ghost"
                 tone="danger"
-                size="sm"
                 v-if="traveler.avatar_url"
                 @click="removeAvatar"
               >

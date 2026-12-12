@@ -163,16 +163,16 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
     <PageHeader :title="t('settings.title')" class="mb-6" />
 
     <div class="flex flex-col gap-6">
-      <section class="bg-surface rounded-card border border-line p-5">
-        <h2 class="font-semibold text-ink mb-1">{{ t('settings.appearance.title') }}</h2>
-        <p class="text-xs text-ink-faint mb-4">{{ t('settings.appearance.hint') }}</p>
-        <ClusterBtn v-model="theme" :options="themeOptions" :aria-label="t('settings.appearance.title')" />
-      </section>
-
-      <section class="bg-surface rounded-card border border-line p-5">
-        <h2 class="font-semibold text-ink mb-1">{{ t('settings.language.title') }}</h2>
-        <p class="text-xs text-ink-faint mb-4">{{ t('settings.language.hint') }}</p>
-        <ClusterBtn v-model="language" :options="languageOptions" :aria-label="t('settings.language.title')" />
+      <!-- tema e idioma: dos ajustes de una línea, en la misma tarjeta -->
+      <section class="bg-surface rounded-card border border-line divide-y divide-line-subtle">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4">
+          <h2 class="font-semibold text-ink">{{ t('settings.appearance.title') }}</h2>
+          <ClusterBtn v-model="theme" :options="themeOptions" icon-only="mobile" :aria-label="t('settings.appearance.title')" />
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4">
+          <h2 class="font-semibold text-ink">{{ t('settings.language.title') }}</h2>
+          <ClusterBtn v-model="language" :options="languageOptions" :aria-label="t('settings.language.title')" />
+        </div>
       </section>
 
       <section
@@ -182,7 +182,7 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
       >
         <h2 class="font-semibold text-ink mb-1">{{ section.title }}</h2>
         <p class="text-xs text-ink-faint mb-4">{{ section.hint }}</p>
-        <ul class="flex flex-col gap-1.5 mb-4">
+        <ul class="flex flex-col gap-0.5 mb-4">
           <EditableListItem
             v-for="category in categories[section.kind]"
             :key="category.id"

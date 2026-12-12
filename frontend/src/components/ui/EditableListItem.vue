@@ -35,7 +35,7 @@ function confirmEdit() {
 </script>
 
 <template>
-  <li class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-hover group">
+  <li class="flex min-h-10 items-center gap-3 px-3 py-1 rounded-lg hover:bg-surface-hover group">
     <AuTooltip :content="$t('common.actions.changeColor')" side="top">
       <button
         class="w-5 h-5 rounded-full shrink-0 ring-1 ring-line hover:scale-110 transition-transform overflow-hidden"

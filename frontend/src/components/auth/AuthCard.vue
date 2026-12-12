@@ -39,7 +39,7 @@ const languageOptions = [
       <img src="/favicon.svg" alt="" class="mx-auto w-16 h-16" />
       <h1 class="mt-4 text-base font-semibold text-ink-heading">{{ title }}</h1>
       <p v-if="subtitle" class="auth-tagline mt-1 text-ink-muted">{{ subtitle }}</p>
-      <div class="auth-ways mt-6 text-start">
+      <div class="mt-6 text-start">
         <slot />
       </div>
     </div>
@@ -60,8 +60,5 @@ const languageOptions = [
   font-size: 0.8125rem;
   line-height: 1.25rem;
   text-wrap: pretty;
-}
-.auth-ways :deep(button) {
-  min-height: 2.75rem;
 }
 </style>

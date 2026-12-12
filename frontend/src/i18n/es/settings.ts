@@ -2,11 +2,9 @@ export default {
   title: 'Ajustes',
   language: {
     title: 'Idioma',
-    hint: 'Idioma de la interfaz.',
   },
   appearance: {
     title: 'Apariencia',
-    hint: 'Tema de la interfaz.',
     light: 'Claro',
     dark: 'Oscuro',
     system: 'Sistema',
