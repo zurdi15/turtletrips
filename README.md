@@ -132,7 +132,7 @@ Requirements: [uv](https://docs.astral.sh/uv/) and Node 22+.
 
 ```
 backend/    FastAPI · SQLAlchemy 2 · Alembic · SQLite (REST API + serves the SPA)
-frontend/   Vue 3 · Vite · TypeScript · PrimeVue · Pinia (SPA)
+frontend/   Vue 3 · Vite · TypeScript · Audhumla · Pinia (SPA)
 Dockerfile  multi-stage: frontend build → python runtime
 ```
 

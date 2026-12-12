@@ -50,7 +50,7 @@ const first = ref(0)
 const pageRows = ref(50)
 
 const columns = computed(() => [
-  { key: 'day', header: t('expenses.fields.date'), class: 'w-28' },
+  { key: 'day', header: t('expenses.fields.date'), class: 'w-28 whitespace-nowrap' },
   { key: 'category', header: t('expenses.fields.category'), class: 'w-36' },
   { key: 'description', header: t('expenses.fields.description') },
   { key: 'amount', header: t('expenses.fields.amount'), class: 'w-32', align: 'end' as const },

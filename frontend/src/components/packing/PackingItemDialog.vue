@@ -20,7 +20,7 @@ const visible = defineModel<boolean>('visible', { required: true })
 const store = usePackingStore()
 const { t } = useI18n()
 
-// 0 = maleta común: el Select de PrimeVue pinta null como vacío, no como opción
+// 0 = maleta común: un Select pinta null como vacío, no como opción
 const COMMON_BAG = 0
 const bagSelectOptions = computed(() =>
   props.bagOptions.map((b) => ({ value: b.value ?? COMMON_BAG, label: b.label })),

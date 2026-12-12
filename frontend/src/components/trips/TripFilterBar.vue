@@ -18,7 +18,7 @@ const status = defineModel<TripStatus | 'all'>('status', { required: true })
 const country = defineModel<string>('country', { required: true })
 
 const { t } = useI18n()
-// 'all' como centinela: con null PrimeVue mostraría el placeholder vacío
+// 'all' como centinela: un valor null se pintaría como selector vacío
 const allCountriesOption = computed(() => ({
   value: 'all',
   label: t('trips.filters.allCountries'),

@@ -17,5 +17,5 @@ const model = defineModel<number>({ required: true })
 </script>
 
 <template>
-  <AuStepper v-model="model" :label="label" :min="min" :max="max" :size="size === 'small' ? 'compact' : 'md'" editable :precision="0" disable-at-limits />
+  <AuStepper v-model="model" :label="label" :min="min" :max="max" :size="size === 'small' ? 'compact' : 'md'" :class="size === 'small' ? 'w-32' : 'w-40'" editable :precision="0" disable-at-limits />
 </template>

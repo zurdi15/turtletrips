@@ -23,7 +23,7 @@ const notify = useNotify()
 const store = useLinksStore()
 const groups = useLinkGroupsStore()
 
-// 0 = "sin bloque": el Select de PrimeVue pinta null como vacío, no como opción
+// 0 = "sin bloque": un Select pinta null como vacío, no como opción
 const NO_GROUP = 0
 // -1 = "nuevo bloque": abre el campo de nombre y el bloque se crea al guardar
 const NEW_GROUP = -1
@@ -44,8 +44,7 @@ const pendingPreview = computed(() =>
 )
 
 // "Nuevo bloque" va el primero y con un filete debajo: es una acción, no un
-// bloque más de la lista (con ! porque la opción de PrimeVue fija su color y
-// su overflow: hidden, que recortaría el filete)
+// bloque más de la lista
 const groupOptions = computed(() => [
   { value: NEW_GROUP, label: t('links.newGroup'), iconClass: 'pi pi-folder-plus' as string | null },
   { value: NO_GROUP, label: t('links.noGroup'), iconClass: null },

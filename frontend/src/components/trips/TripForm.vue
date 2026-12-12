@@ -51,7 +51,7 @@ const secondaryCurrency = ref<string | null>(props.trip?.secondary_currency ?? n
 const secondaryOptions = computed(() => CURRENCIES.filter((c) => c !== baseCurrency.value))
 const budget = ref<number | null>(props.trip?.budget_amount ?? null)
 const albumUrl = ref(props.trip?.album_url ?? '')
-// 'auto' como centinela: con null PrimeVue mostraba el placeholder vacío
+// 'auto' como centinela: un valor null se pintaba como selector vacío
 const statusOverride = ref<TripStatus | 'auto'>(props.trip?.status_override ?? 'auto')
 const uploadingCover = ref(false)
 const coverInput = ref<HTMLInputElement>()

@@ -51,7 +51,7 @@ async function add() {
 <template>
   <div class="flex flex-wrap items-center gap-2">
     <AuInput v-model="name" :placeholder="placeholder" class="w-full sm:w-56" @keyup.enter="add" />
-    <QuantityStepper v-model="quantity" :label="t('packing.quantity')" class="shrink-0" />
+    <QuantityStepper v-model="quantity" :label="t('packing.quantity')" size="small" class="shrink-0" />
     <PackingCategorySelect v-model="category" class="flex-1 min-w-0 sm:flex-none sm:w-44" />
     <AuTooltip :content="t('packing.addBar.linkTooltip')" side="top">
       <AuIconButton

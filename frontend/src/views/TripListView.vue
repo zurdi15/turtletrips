@@ -23,7 +23,7 @@ const { imageFor } = useCountryImage()
 const showForm = ref(false)
 
 const searchText = ref('')
-// 'all' como centinela: PrimeVue muestra el placeholder (vacío) si el valor es null
+// 'all' como centinela: un valor null se pinta como selector vacío
 const filterStatus = ref<TripStatus | 'all'>('all')
 const filterCountry = ref<string>('all')
 const grouping = ref<'year' | 'status'>('year')

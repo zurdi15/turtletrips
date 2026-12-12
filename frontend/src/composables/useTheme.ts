@@ -15,6 +15,7 @@ function systemDark(): boolean {
 
 function apply() {
   document.documentElement.classList.toggle('tt-dark', isDark.value)
+  document.documentElement.dataset.scheme = isDark.value ? 'dark' : 'light'
 }
 
 /** Fija la preferencia, la aplica y la espeja a localStorage (caché anti-flash). */
