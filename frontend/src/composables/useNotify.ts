@@ -1,4 +1,4 @@
-import { useToast } from 'primevue/usetoast'
+import { toast } from 'audhumla'
 
 /**
  * Detalle legible de un error para mostrar en un toast. Los ApiError llegan
@@ -11,21 +11,20 @@ export function errorDetail(err: unknown): string | undefined {
   return String(err)
 }
 
-/** Toasts con severidades y duraciones estandarizadas en toda la app. */
+/** Toasts con tonos y duraciones estandarizados en toda la app. */
 export function useNotify() {
-  const toast = useToast()
   return {
     success(summary: string, detail?: string) {
-      toast.add({ severity: 'success', summary, detail, life: 3000 })
+      toast.success(summary, { description: detail, duration: 3000 })
     },
     info(summary: string, detail?: string) {
-      toast.add({ severity: 'info', summary, detail, life: 2500 })
+      toast.info(summary, { description: detail, duration: 2500 })
     },
     warn(summary: string, detail?: string) {
-      toast.add({ severity: 'warn', summary, detail, life: 3000 })
+      toast.warning(summary, { description: detail, duration: 3000 })
     },
     error(summary: string, err?: unknown) {
-      toast.add({ severity: 'error', summary, detail: errorDetail(err), life: 5000 })
+      toast.danger(summary, { description: errorDetail(err), duration: 5000 })
     },
   }
 }

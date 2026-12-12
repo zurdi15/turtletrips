@@ -5,6 +5,8 @@ import { ref } from 'vue'
 withDefaults(
   defineProps<{
     label?: string
+    /** en móvil solo queda el icono; el texto sigue siendo el nombre accesible */
+    collapseLabel?: boolean
     icon?: string
     accept?: string
     loading?: boolean
@@ -38,7 +40,7 @@ function onChange(event: Event) {
       @click="input?.click()"
     >
       <template #icon><i :class="icon" /></template>
-      {{ label }}
+      <span :class="{ 'max-sm:sr-only': collapseLabel }">{{ label }}</span>
     </AuButton>
   </span>
 </template>

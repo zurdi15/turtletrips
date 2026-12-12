@@ -3,7 +3,7 @@ import { AuButton, AuInput } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
-import Popover from 'primevue/popover'
+import Popover from '../components/ui/AnchoredPopover.vue'
 import PageHeader from '../components/ui/PageHeader.vue'
 import ColorSwatchPopover from '../components/ui/ColorSwatchPopover.vue'
 import FamilyGroup from '../components/travelers/FamilyGroup.vue'
@@ -243,13 +243,12 @@ async function moveFamily(familyId: number | null) {
             @keyup.enter="addFamily"
           />
           <AuButton
-            variant="secondary"
-            class="shrink-0 max-sm:[&_.p-button-label]:hidden"
+            variant="secondary" class="shrink-0"
             @click="addFamily"
           >
             <template #icon><i class="pi pi-plus" /></template>
-            {{ t('common.actions.add') }}
-          </AuButton>
+      <span class="max-sm:sr-only">{{ t('common.actions.add') }}</span>
+    </AuButton>
         </div>
       </div>
     </div>

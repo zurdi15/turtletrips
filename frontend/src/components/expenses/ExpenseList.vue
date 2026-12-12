@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { AuCheckbox, AuChip } from 'audhumla'
+import { AuCheckbox, AuChip, AuPaginator } from 'audhumla'
 import { computed, ref, watch } from 'vue'
-import Paginator from 'primevue/paginator'
 import PayerBadge from './PayerBadge.vue'
 import OutOfStatsMark from './OutOfStatsMark.vue'
 import RowActions from '../ui/RowActions.vue'
@@ -191,13 +190,11 @@ const { rowClass } = useRowFlash({
       </template>
     </div>
 
-    <Paginator
+    <AuPaginator
       v-if="rows.length > pageRows"
       v-model:first="first"
       :rows="pageRows"
-      :totalRecords="rows.length"
-      template="PrevPageLink CurrentPageReport NextPageLink"
-      currentPageReportTemplate="{currentPage} / {totalPages}"
+      :total="rows.length"
       class="border-t border-line"
     />
   </div>
@@ -209,9 +206,9 @@ const { rowClass } = useRowFlash({
   transition: background-color var(--tt-dur-600) ease;
 }
 .tt-list-row.tt-row-selected {
-  background: color-mix(in srgb, var(--p-primary-color) 8%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 .tt-list-row.tt-row-flash {
-  background: color-mix(in srgb, var(--p-primary-color) 14%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
 }
 </style>

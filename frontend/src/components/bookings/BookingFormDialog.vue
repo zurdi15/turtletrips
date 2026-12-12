@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
+import { AuAutoComplete, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TimeField from '../ui/TimeField.vue'
-import AutoComplete from 'primevue/autocomplete'
 import DateRangePicker from '../DateRangePicker.vue'
 import PayerSelect, { type PayerValue } from '../PayerSelect.vue'
 import FormDialog from '../ui/FormDialog.vue'
@@ -52,7 +51,7 @@ const startTime = ref<Date | null>(null)
 const endTime = ref<Date | null>(null)
 // transportes: la ruta, fechas y número de vuelo viven en los TRAMOS
 const segmentRows = ref<SegmentRow[]>([emptySegmentRow()])
-const address = ref<string | GeocodeResult>('')
+const address = ref('')
 const lat = ref<number | null>(null)
 const lon = ref<number | null>(null)
 // dirección que produjo las coordenadas; si el texto cambia, las coordenadas caducan
@@ -63,11 +62,10 @@ const paidById = ref<PayerValue>(null)
 const notes = ref('')
 
 function addressText(): string {
-  return typeof address.value === 'string' ? address.value : address.value.display_name
+  return address.value
 }
 
-function onAddressSelect(event: { value: GeocodeResult }) {
-  const r = event.value
+function onAddressSelect(r: GeocodeResult) {
   address.value = r.display_name
   lat.value = r.lat
   lon.value = r.lon
@@ -242,15 +240,14 @@ const { saving, save } = useFormDialog({
     <!-- lo primero es el lugar, como en Sitios: la selección autorellena el título
          (los transportes llevan su ruta en los tramos, más abajo) -->
     <FormField v-if="!isTransport" :label="$t('bookings.form.address')">
-      <AutoComplete
+      <AuAutoComplete
         v-model="address"
         :suggestions="geoResults"
-        optionLabel="display_name"
+        :item-label="(result) => result.display_name"
         :placeholder="$t('bookings.form.addressPlaceholder')"
-        fluid
         autofocus
-        @complete="(e) => geoSearch(e.query)"
-        @item-select="onAddressSelect"
+        @search="geoSearch"
+        @select="onAddressSelect"
       />
       <template #hint>
         <p v-if="lat != null && lon != null" class="text-xs text-ink-faint">

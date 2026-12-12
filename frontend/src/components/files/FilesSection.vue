@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { AuChip, AuIconButton, AuTooltip } from 'audhumla'
-import Column from 'primevue/column'
-import DataTable from 'primevue/datatable'
+import { AuChip, AuDataTable, AuIconButton, AuTooltip } from 'audhumla'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import EntityLink from '../trip/EntityLink.vue'
 import type { Attachment } from '../../api/types'
 import { useAttachmentsStore } from '../../stores/attachments'
@@ -23,7 +23,19 @@ const props = defineProps<{
 }>()
 defineEmits<{ remove: [id: number, name: string]; rename: [file: Attachment] }>()
 
+const { t } = useI18n()
 const store = useAttachmentsStore()
+const columns = computed(() => [
+  { key: 'file', header: t('bookings.files.columns.file') },
+  {
+    key: 'link',
+    header: props.kind === 'trip' ? t('bookings.files.columns.booking') : t('bookings.files.columns.expense'),
+    class: 'w-64',
+  },
+  { key: 'size', header: t('bookings.files.columns.size'), class: 'w-24' },
+  { key: 'uploaded', header: t('bookings.files.columns.uploaded'), class: 'w-32' },
+  { key: 'actions', class: 'w-32' },
+])
 const isDesktop = useMediaQuery('(min-width: 640px)')
 
 function rowClass(row: Attachment): string {
@@ -33,73 +45,60 @@ function rowClass(row: Attachment): string {
 
 <template>
   <!-- escritorio: tabla -->
-  <DataTable
+  <AuDataTable
     v-if="isDesktop"
-    :value="items"
-    size="small"
-    stripedRows
-    :rowClass="rowClass"
-    :tableStyle="{ minWidth: '560px' }"
-    class="bg-surface rounded-card overflow-hidden border border-line"
+    :rows="items"
+    :columns="columns"
+    :row-key="(row) => row.id"
+    :row-class="rowClass"
+    min-width="560px"
   >
-    <Column :header="$t('bookings.files.columns.file')">
-      <template #body="{ data }">
+    <template #cell-file="{ row }">
         <div class="flex items-center gap-2">
-          <i :class="fileIcon(data.content_type)" />
+          <i :class="fileIcon(row.content_type)" />
           <a
-            :href="store.downloadUrl(data.id, true)"
+            :href="store.downloadUrl(row.id, true)"
             target="_blank"
             rel="noopener"
             class="text-ink hover:text-info hover:underline"
           >
-            {{ data.original_name }}
+            {{ row.original_name }}
           </a>
         </div>
-      </template>
-    </Column>
-    <Column
-      :header="kind === 'trip' ? $t('bookings.files.columns.booking') : $t('bookings.files.columns.expense')"
-      style="width: 16rem"
-    >
-      <template #body="{ data }">
+    </template>
+    <template #cell-link="{ row }">
         <template v-if="kind === 'trip'">
           <AuChip
-            v-if="data.booking_id && bookingTitle.get(data.booking_id)"
-          >{{ bookingTitle.get(data.booking_id) }}</AuChip>
+            v-if="row.booking_id && bookingTitle.get(row.booking_id)"
+          >{{ bookingTitle.get(row.booking_id) }}</AuChip>
           <span v-else class="text-xs text-ink-faint">{{ $t('bookings.files.tripLevel') }}</span>
         </template>
         <span v-else class="flex items-center gap-2 min-w-0">
-          <EntityLink type="expense" :tripId="tripId" :targetId="data.expense_id!" />
+          <EntityLink type="expense" :tripId="tripId" :targetId="row.expense_id!" />
           <span class="text-sm text-ink-muted truncate">
-            {{ expenseDesc.get(data.expense_id!) ?? '—' }}
+            {{ expenseDesc.get(row.expense_id!) ?? '—' }}
           </span>
         </span>
-      </template>
-    </Column>
-    <Column :header="$t('bookings.files.columns.size')" style="width: 6rem">
-      <template #body="{ data }">
-        <span class="text-sm text-ink-muted">{{ formatSize(data.size_bytes) }}</span>
-      </template>
-    </Column>
-    <Column :header="$t('bookings.files.columns.uploaded')" style="width: 8rem">
-      <template #body="{ data }">
-        <span class="text-sm text-ink-muted">{{ formatDate(data.created_at) }}</span>
-      </template>
-    </Column>
-    <Column style="width: 8rem">
-      <template #body="{ data }">
+    </template>
+    <template #cell-size="{ row }">
+        <span class="text-sm text-ink-muted">{{ formatSize(row.size_bytes) }}</span>
+    </template>
+    <template #cell-uploaded="{ row }">
+        <span class="text-sm text-ink-muted">{{ formatDate(row.created_at) }}</span>
+    </template>
+    <template #cell-actions="{ row }">
         <div class="flex gap-1 justify-end">
           <AuTooltip :content="$t('bookings.files.rename.action')" side="top">
             <AuIconButton
               :label="$t('bookings.files.rename.action')"
               variant="ghost"
               size="sm"
-              @click="$emit('rename', data)"
+              @click="$emit('rename', row)"
             >
             <template #icon><i class="pi pi-pencil" /></template>
           </AuIconButton>
           </AuTooltip>
-          <a :href="store.downloadUrl(data.id)" download>
+          <a :href="store.downloadUrl(row.id)" download>
             <AuIconButton
               :label="$t('common.actions.download')"
               variant="ghost"
@@ -113,14 +112,13 @@ function rowClass(row: Attachment): string {
             variant="ghost"
             tone="danger"
             size="sm"
-            @click="$emit('remove', data.id, data.original_name)"
+            @click="$emit('remove', row.id, row.original_name)"
           >
             <template #icon><i class="pi pi-trash" /></template>
           </AuIconButton>
         </div>
-      </template>
-    </Column>
-  </DataTable>
+    </template>
+  </AuDataTable>
 
   <!-- móvil: una tarjeta por fichero, cada dato en su línea -->
   <div v-else class="tt-stagger flex flex-col gap-2">
@@ -202,11 +200,11 @@ function rowClass(row: Attachment): string {
 
 <style scoped>
 /* adjunto enlazado desde un gasto: se enciende y se apaga suave al limpiar */
-:deep(.p-datatable-tbody > tr > td) {
+:deep(tbody > tr > td) {
   transition: background-color var(--tt-dur-600) ease;
 }
-:deep(.p-datatable-tbody > tr.tt-row-flash > td),
+:deep(tbody > tr.tt-row-flash > td),
 .tt-row-flash {
-  background: color-mix(in srgb, var(--p-primary-color) 14%, transparent) !important;
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
 }
 </style>

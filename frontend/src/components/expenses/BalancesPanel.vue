@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import { AuAlert, AuButton, AuIconButton, AuNumberInput, AuTooltip } from 'audhumla'
+import { AuAlert, AuButton, AuDataTable, AuIconButton, AuNumberInput, AuTooltip } from 'audhumla'
 import { computed, onMounted, ref, watch, TransitionGroup } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Column from 'primevue/column'
-import DataTable from 'primevue/datatable'
 import MemberChip from '../MemberChip.vue'
 import type { SettlementTransfer, Trip } from '../../api/types'
 import { useExpensesStore } from '../../stores/expenses'
@@ -21,6 +19,13 @@ const trips = useTripsStore()
 const notify = useNotify()
 
 // bajo `sm` la tabla se sustituye por tarjetas apiladas (sin scroll lateral)
+const balanceColumns = computed(() => [
+  { key: 'traveler', header: t('expenses.balances.columns.traveler') },
+  { key: 'paid', header: t('expenses.balances.columns.paid') },
+  { key: 'owed', header: t('expenses.balances.columns.owed') },
+  { key: 'net', header: t('expenses.balances.columns.net') },
+])
+
 const isDesktop = useMediaQuery('(min-width: 640px)')
 
 onMounted(() => store.loadBalances())
@@ -130,36 +135,28 @@ async function undo(settlementId: number) {
     </p>
 
     <template v-else>
-      <DataTable
+      <AuDataTable
         v-if="isDesktop"
-        :value="data.balances"
-        dataKey="traveler_id"
-        size="small"
-        class="bg-surface rounded-card overflow-hidden border border-line"
+        :rows="data.balances"
+        :columns="balanceColumns"
+        :row-key="(b) => b.traveler_id"
+        :striped="false"
       >
-        <Column :header="$t('expenses.balances.columns.traveler')">
-          <template #body="{ data: b }">
-            <MemberChip :member="chipOf(b.traveler_id, b.name, b.color)" />
-          </template>
-        </Column>
-        <Column :header="$t('expenses.balances.columns.paid')">
-          <template #body="{ data: b }">
-            <span class="tabular-nums">{{ money(b.paid_base) }}</span>
-          </template>
-        </Column>
-        <Column :header="$t('expenses.balances.columns.owed')">
-          <template #body="{ data: b }">
-            <span class="tabular-nums">{{ money(b.owed_base) }}</span>
-          </template>
-        </Column>
-        <Column :header="$t('expenses.balances.columns.net')">
-          <template #body="{ data: b }">
-            <span class="font-semibold tabular-nums" :class="netClass(b.net_base)">
-              {{ b.net_base > 0 ? '+' : '' }}{{ money(b.net_base) }}
-            </span>
-          </template>
-        </Column>
-      </DataTable>
+        <template #cell-traveler="{ row: b }">
+          <MemberChip :member="chipOf(b.traveler_id, b.name, b.color)" />
+        </template>
+        <template #cell-paid="{ row: b }">
+          <span class="tabular-nums">{{ money(b.paid_base) }}</span>
+        </template>
+        <template #cell-owed="{ row: b }">
+          <span class="tabular-nums">{{ money(b.owed_base) }}</span>
+        </template>
+        <template #cell-net="{ row: b }">
+          <span class="font-semibold tabular-nums" :class="netClass(b.net_base)">
+            {{ b.net_base > 0 ? '+' : '' }}{{ money(b.net_base) }}
+          </span>
+        </template>
+      </AuDataTable>
 
       <!-- móvil: una tarjeta por viajero — saldo grande y el desglose debajo -->
       <ul
@@ -295,12 +292,3 @@ async function undo(settlementId: number) {
     </FormDialog>
   </div>
 </template>
-
-<style scoped>
-/* size="small" deja las celdas muy apretadas: un poco más de aire, igual que
-   en la tabla de gastos */
-:deep(.p-datatable-thead > tr > th),
-:deep(.p-datatable-tbody > tr > td) {
-  padding: 0.625rem 1rem;
-}
-</style>

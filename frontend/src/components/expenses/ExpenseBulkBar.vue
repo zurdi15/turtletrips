@@ -64,11 +64,10 @@ function onPayer(value: number | 'none' | 'common' | null) {
       variant="secondary"
       tone="danger"
       :loading="working"
-      class="max-sm:[&_.p-button-label]:hidden"
       @click="$emit('delete')"
     >
       <template #icon><i class="pi pi-trash" /></template>
-      {{ $t('common.actions.delete') }}
+      <span class="max-sm:sr-only">{{ $t('common.actions.delete') }}</span>
     </AuButton>
     <AuTooltip :content="$t('expenses.bulk.clearSelection')" side="bottom">
       <AuIconButton

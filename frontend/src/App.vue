@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import { AuConfirmHost, AuToaster, provideAudhumlaLocale } from 'audhumla'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import Toast from 'primevue/toast'
-import ConfirmDialog from 'primevue/confirmdialog'
 import AppNav from './components/app/AppNav.vue'
 import AppBottomNav from './components/app/AppBottomNav.vue'
 import BackToTopButton from './components/ui/BackToTopButton.vue'
 import { useMediaQuery } from './composables/useMediaQuery'
 import { AUTH_ROUTES } from './router'
+
+// los componentes de Audhumla (fechas, horas, steppers…) hablan el idioma de la app
+const { locale } = useI18n()
+provideAudhumlaLocale(() => (locale.value === 'en' ? 'en' : 'es'))
 
 const route = useRoute()
 const router = useRouter()
@@ -62,7 +66,7 @@ function onViewBeforeEnter() {
       <AppBottomNav v-if="navVisible && !isDesktop" />
     </Transition>
     <BackToTopButton />
-    <Toast position="bottom-right" />
-    <ConfirmDialog class="w-full max-w-md mx-4" />
+    <AuToaster />
+    <AuConfirmHost />
   </div>
 </template>

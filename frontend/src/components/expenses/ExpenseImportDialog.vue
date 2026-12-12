@@ -1,10 +1,7 @@
 <script setup lang="ts">
-import { AuAlert, AuButton, AuChip } from 'audhumla'
-import { ref } from 'vue'
+import { AuAlert, AuButton, AuChip, AuDataTable, AuDialog } from 'audhumla'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Dialog from 'primevue/dialog'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
 import UploadButton from '../ui/UploadButton.vue'
 import type { ImportResult, Trip } from '../../api/types'
 import { useExpensesStore } from '../../stores/expenses'
@@ -24,10 +21,25 @@ const preview = ref<ImportResult | null>(null)
 const loading = ref(false)
 const importing = ref(false)
 
+const columns = computed(() => [
+  { key: 'day', header: t('expenses.fields.date') },
+  { key: 'category', header: t('expenses.fields.category') },
+  { key: 'description', header: t('expenses.fields.description') },
+  { key: 'amount', header: t('expenses.fields.amount') },
+  { key: 'amount_base', header: t('expenses.import.inCurrency', { currency: props.trip.base_currency }) },
+  { key: 'paid_by', header: t('expenses.fields.paidBy') },
+  { key: 'place', header: t('expenses.fields.place') },
+  { key: 'notes', header: t('expenses.fields.notes') },
+])
+
 function reset() {
   file.value = null
   preview.value = null
 }
+
+watch(visible, (open) => {
+  if (!open) reset()
+})
 
 async function onFileChosen(chosen: File) {
   file.value = chosen
@@ -61,13 +73,7 @@ async function confirmImport() {
 </script>
 
 <template>
-  <Dialog
-    v-model:visible="visible"
-    modal
-    :header="$t('expenses.import.title')"
-    class="w-full max-w-3xl mx-4"
-    @hide="reset"
-  >
+  <AuDialog v-model:open="visible" :title="$t('expenses.import.title')" size="lg">
     <div v-if="!preview" class="flex flex-col gap-4">
       <p class="text-sm text-ink-secondary">
         {{ $t('expenses.import.introColumns') }}
@@ -118,29 +124,17 @@ async function confirmImport() {
         </ul>
       </AuAlert>
 
-      <DataTable
-        :value="preview.valid_rows"
-        size="small"
-        scrollable
-        scrollHeight="320px"
-        :tableStyle="{ minWidth: '540px' }"
-        class="text-sm"
+      <AuDataTable
+        :rows="preview.valid_rows"
+        :columns="columns"
+        :row-key="(row) => row.row"
+        scroll-height="320px"
+        min-width="540px"
       >
-        <Column :header="$t('expenses.fields.date')">
-          <template #body="{ data }">{{ formatDate(data.day) }}</template>
-        </Column>
-        <Column field="category" :header="$t('expenses.fields.category')" />
-        <Column field="description" :header="$t('expenses.fields.description')" />
-        <Column :header="$t('expenses.fields.amount')">
-          <template #body="{ data }">{{ formatMoney(data.amount, data.currency) }}</template>
-        </Column>
-        <Column :header="$t('expenses.import.inCurrency', { currency: trip.base_currency })">
-          <template #body="{ data }">{{ formatMoney(data.amount_base, trip.base_currency) }}</template>
-        </Column>
-        <Column field="paid_by" :header="$t('expenses.fields.paidBy')" />
-        <Column field="place" :header="$t('expenses.fields.place')" />
-        <Column field="notes" :header="$t('expenses.fields.notes')" />
-      </DataTable>
+        <template #cell-day="{ row }">{{ formatDate(row.day) }}</template>
+        <template #cell-amount="{ row }">{{ formatMoney(row.amount, row.currency) }}</template>
+        <template #cell-amount_base="{ row }">{{ formatMoney(row.amount_base, trip.base_currency) }}</template>
+      </AuDataTable>
     </div>
 
     <template #footer>
@@ -156,5 +150,5 @@ async function confirmImport() {
         {{ $t('expenses.import.confirm', { n: preview.valid_rows.length }) }}
       </AuButton>
     </template>
-  </Dialog>
+  </AuDialog>
 </template>

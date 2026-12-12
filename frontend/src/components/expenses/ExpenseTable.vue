@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuCheckbox, AuChip, AuTooltip } from 'audhumla'
-import { ref } from 'vue'
-import Column from 'primevue/column'
-import DataTable from 'primevue/datatable'
+import { AuCheckbox, AuChip, AuDataTable, AuTooltip } from 'audhumla'
+import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import PayerBadge from './PayerBadge.vue'
 import RowActions from '../ui/RowActions.vue'
 import EntityLink from '../trip/EntityLink.vue'
@@ -45,9 +44,19 @@ function groupLabel(row: ExpenseRow): string {
 
 // --- resaltar un gasto al llegar enlazado (?expense=id desde reserva/sitio/itinerario) ---
 
+const { t } = useI18n()
 const tableRef = ref<{ $el?: HTMLElement } | null>(null)
 const first = ref(0)
 const pageRows = ref(50)
+
+const columns = computed(() => [
+  { key: 'day', header: t('expenses.fields.date'), class: 'w-28' },
+  { key: 'category', header: t('expenses.fields.category'), class: 'w-36' },
+  { key: 'description', header: t('expenses.fields.description') },
+  { key: 'amount', header: t('expenses.fields.amount'), class: 'w-32', align: 'end' as const },
+  { key: 'payer', header: t('expenses.table.paid'), class: 'w-28' },
+  { key: 'actions', class: 'w-24' },
+])
 
 const { rowClass } = useRowFlash({
   rows: () => props.rows,
@@ -59,184 +68,112 @@ const { rowClass } = useRowFlash({
 </script>
 
 <template>
-  <DataTable
+  <AuDataTable
     ref="tableRef"
     v-model:selection="selected"
     v-model:first="first"
-    :value="rows"
-    dataKey="id"
-    size="small"
-    stripedRows
-    paginator
-    :rows="50"
-    :rowsPerPageOptions="[25, 50, 100, 200]"
-    :alwaysShowPaginator="false"
-    :rowClass="rowClass"
-    @page="(e) => (pageRows = e.rows)"
-    :tableStyle="{ minWidth: '640px' }"
-    :rowGroupMode="groupBy !== 'none' ? 'subheader' : undefined"
-    :groupRowsBy="groupBy !== 'none' ? groupBy : undefined"
-    class="bg-surface rounded-card overflow-hidden border border-line"
+    v-model:page-size="pageRows"
+    :rows="rows"
+    :columns="columns"
+    :row-key="(row) => row.id"
+    selectable
+    :page-sizes="[25, 50, 100, 200]"
+    :row-class="rowClass"
+    min-width="640px"
+    :group-by="groupBy !== 'none' ? (row) => rowGroupKey(row, groupBy) : undefined"
     :class="{ 'tt-grouped': groupBy !== 'none' }"
   >
-    <Column selectionMode="multiple" headerStyle="width: 2.5rem" />
-    <template v-if="groupBy !== 'none'" #groupheader="{ data }">
+    <template #group="{ row }">
       <div class="flex items-center gap-3 py-0.5">
         <AuTooltip :content="$t('expenses.table.selectGroup')" side="right">
           <AuCheckbox
-            :modelValue="isGroupSelected(rows, selected, data, groupBy)"
-            @update:modelValue="selected = toggleGroupSelection(rows, selected, data, groupBy)"
+            :modelValue="isGroupSelected(rows, selected, row, groupBy)"
+            @update:modelValue="selected = toggleGroupSelection(rows, selected, row, groupBy)"
             @click.stop
           />
         </AuTooltip>
-        <span class="font-semibold text-ink">{{ groupLabel(data) }}</span>
+        <span class="font-semibold text-ink">{{ groupLabel(row) }}</span>
         <span class="text-xs text-ink-faint">
-          {{ $t('expenses.table.groupCount', { n: groupTotals.get(rowGroupKey(data, groupBy))?.count ?? 0 }) }}
+          {{ $t('expenses.table.groupCount', { n: groupTotals.get(rowGroupKey(row, groupBy))?.count ?? 0 }) }}
         </span>
         <span class="ml-auto font-semibold text-ink">
-          {{ formatMoney(groupTotals.get(rowGroupKey(data, groupBy))?.total ?? 0, trip.base_currency) }}
+          {{ formatMoney(groupTotals.get(rowGroupKey(row, groupBy))?.total ?? 0, trip.base_currency) }}
         </span>
       </div>
     </template>
-    <Column :header="$t('expenses.fields.date')" field="day" style="width: 7rem">
-      <template #body="{ data }">{{ formatDate(data.day) }}</template>
-    </Column>
-    <Column :header="$t('expenses.fields.category')" field="category" style="width: 9rem">
-      <template #body="{ data }">
+    <template #cell-day="{ row }">{{ formatDate(row.day) }}</template>
+    <template #cell-category="{ row }">
         <AuChip
           :style="{
-            background: `${catColor(data.category)}20`,
-            color: catColor(data.category),
+            background: `${catColor(row.category)}20`,
+            color: catColor(row.category),
           }"
-        >{{ data.category }}</AuChip>
+        >{{ row.category }}</AuChip>
       </template>
-    </Column>
-    <Column :header="$t('expenses.fields.description')" field="description">
-      <template #body="{ data }">
-        <span>{{ data.description }}</span>
+    <template #cell-description="{ row }">
+        <span>{{ row.description }}</span>
         <!-- reserva y sitio como iconos agrupados: fila propia en móvil
              (como en las tarjetas de reserva), en línea desde sm -->
         <span
-          v-if="data.booking_id || (data.place_id && placeById.get(data.place_id)) || receiptIds?.has(data.id)"
+          v-if="row.booking_id || (row.place_id && placeById.get(row.place_id)) || receiptIds?.has(row.id)"
           class="mt-1.5 flex items-center gap-2 sm:mt-0 sm:ml-2 sm:inline-flex sm:align-middle"
         >
           <EntityLink
-            v-if="receiptIds?.has(data.id)"
+            v-if="receiptIds?.has(row.id)"
             type="attachment"
             :tripId="trip.id"
-            :targetId="receiptIds.get(data.id)!"
+            :targetId="receiptIds.get(row.id)!"
             :tooltip="$t('expenses.table.viewReceipt')"
           />
-          <EntityLink v-if="data.booking_id" type="booking" :tripId="trip.id" :targetId="data.booking_id" />
+          <EntityLink v-if="row.booking_id" type="booking" :tripId="trip.id" :targetId="row.booking_id" />
           <EntityLink
-            v-if="data.place_id && placeById.get(data.place_id)"
+            v-if="row.place_id && placeById.get(row.place_id)"
             type="place"
             :tripId="trip.id"
-            :targetId="data.place_id"
-            :tooltip="$t('expenses.table.placeTooltip', { name: placeById.get(data.place_id)!.name })"
+            :targetId="row.place_id"
+            :tooltip="$t('expenses.table.placeTooltip', { name: placeById.get(row.place_id)!.name })"
           />
         </span>
-        <ExpenseNote v-if="data.notes" :text="data.notes" />
+        <ExpenseNote v-if="row.notes" :text="row.notes" />
       </template>
-    </Column>
-    <Column :header="$t('expenses.fields.amount')" style="width: 8rem">
-      <template #body="{ data }">
+    <template #cell-amount="{ row }">
         <div class="text-right">
           <!-- lo pagado manda; la conversión a la moneda base va de caption -->
-          <div class="font-medium">{{ formatMoney(data.amount, data.currency) }}</div>
-          <div v-if="data.currency !== trip.base_currency" class="text-xs text-ink-faint">
-            ≈ {{ formatMoney(data.amount_base, trip.base_currency) }}
+          <div class="font-medium">{{ formatMoney(row.amount, row.currency) }}</div>
+          <div v-if="row.currency !== trip.base_currency" class="text-xs text-ink-faint">
+            ≈ {{ formatMoney(row.amount_base, trip.base_currency) }}
           </div>
-          <OutOfStatsMark v-if="!data.in_stats" />
+          <OutOfStatsMark v-if="!row.in_stats" />
         </div>
       </template>
-    </Column>
-    <Column :header="$t('expenses.table.paid')" field="payer_name" style="width: 7rem">
-      <template #body="{ data }">
-        <PayerBadge :expense="data" :memberById="memberById">
+    <template #cell-payer="{ row }">
+        <PayerBadge :expense="row" :memberById="memberById">
           <span class="text-ink-disabled text-xs">—</span>
         </PayerBadge>
       </template>
-    </Column>
-    <Column style="width: 5.5rem">
-      <template #body="{ data }">
+    <template #cell-actions="{ row }">
         <RowActions
           always
           class="justify-end"
-          @edit="$emit('edit', data)"
-          @remove="$emit('remove', data)"
+          @edit="$emit('edit', row)"
+          @remove="$emit('remove', row)"
         />
       </template>
-    </Column>
-  </DataTable>
+  </AuDataTable>
 </template>
 
 <style scoped>
-/* con agrupación, las filas de datos (no el header del grupo) se indentan
+/* con agrupación, las filas de datos (no el encabezado del grupo) se indentan
    para distinguir qué pertenece a cada agrupación */
-.tt-grouped
-  :deep(.p-datatable-tbody > tr:not(.p-datatable-row-group-header) > td:first-child) {
+.tt-grouped :deep(tbody > tr:not(:has(> td[colspan])) > td:nth-child(2)) {
   padding-left: 1.75rem;
 }
 
-/* size="small" deja las filas muy apretadas: un poco más de aire vertical */
-:deep(.p-datatable-tbody > tr:not(.p-datatable-row-group-header) > td) {
-  padding-block: 0.625rem;
-}
-
 /* gasto enlazado desde otra pestaña: se enciende y se apaga suave al limpiar */
-:deep(.p-datatable-tbody > tr > td) {
+:deep(tbody > tr > td) {
   transition: background-color var(--tt-dur-600) ease;
 }
-:deep(.p-datatable-tbody > tr.tt-row-flash > td) {
-  background: color-mix(in srgb, var(--p-primary-color) 14%, transparent) !important;
-}
-
-/* el contenedor interno solo necesita scroll horizontal (el vertical es de la
-   página): sin esto, las filas entrando desde +8px hacen aparecer un scrollbar
-   vertical fugaz durante la animación. !important porque PrimeVue pone su
-   overflow: auto como estilo inline (inlineStyles.tableContainer). */
-:deep(.p-datatable-table-container) {
-  overflow-y: hidden !important;
-}
-
-/* las filas entran en cascada rápida al montarse (o al cambiar de página);
-   a partir de la 12ª entran juntas para no alargar la espera.
-   reduced-motion lo cubre el guard global de style.css */
-:deep(.p-datatable-tbody > tr) {
-  animation: tt-rise-in var(--tt-dur-250) var(--tt-ease-spring) both;
-}
-:deep(.p-datatable-tbody > tr:nth-child(2)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 1);
-}
-:deep(.p-datatable-tbody > tr:nth-child(3)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 2);
-}
-:deep(.p-datatable-tbody > tr:nth-child(4)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 3);
-}
-:deep(.p-datatable-tbody > tr:nth-child(5)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 4);
-}
-:deep(.p-datatable-tbody > tr:nth-child(6)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 5);
-}
-:deep(.p-datatable-tbody > tr:nth-child(7)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 6);
-}
-:deep(.p-datatable-tbody > tr:nth-child(8)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 7);
-}
-:deep(.p-datatable-tbody > tr:nth-child(9)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 8);
-}
-:deep(.p-datatable-tbody > tr:nth-child(10)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 9);
-}
-:deep(.p-datatable-tbody > tr:nth-child(11)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 10);
-}
-:deep(.p-datatable-tbody > tr:nth-child(n + 12)) {
-  animation-delay: calc(var(--tt-stagger-step-dense) * 11);
+:deep(tbody > tr.tt-row-flash > td) {
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
 }
 </style>

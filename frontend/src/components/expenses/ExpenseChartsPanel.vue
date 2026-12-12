@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Chart from 'primevue/chart'
+import Chart from '../ui/ChartCanvas.vue'
 import ClusterBtn from '../ui/ClusterBtn.vue'
 import type { Expense, Trip } from '../../api/types'
 import { useExpenseCharts } from '../../composables/useExpenseCharts'

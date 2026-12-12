@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuAlert, AuIconButton, AuInput, AuNumberInput, AuSelect, AuTooltip } from 'audhumla'
+import { AuAlert, AuAutoComplete, AuIconButton, AuInput, AuNumberInput, AuSelect, AuTooltip } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TripDatePicker from '../ui/TripDatePicker.vue'
-import AutoComplete from 'primevue/autocomplete'
 import AttachmentList from '../AttachmentList.vue'
 import ExpenseSplitEditor, { type SplitState } from '../ExpenseSplitEditor.vue'
 import PayerSelect from '../PayerSelect.vue'
@@ -73,6 +72,11 @@ const exchangeRate = ref<number | null>(null)
 const paidById = ref<number | 'common' | null>(null)
 const placeValue = ref<string | Place>('')
 const placeSuggestions = ref<Place[]>([])
+// escribir descarta el sitio elegido y deja el texto; elegir uno lo fija
+const placeText = computed({
+  get: () => (typeof placeValue.value === 'string' ? placeValue.value : placeValue.value.name),
+  set: (text: string) => (placeValue.value = text),
+})
 const notes = ref('')
 // false = se paga in situ: cuenta en el total pero nadie lo ha adelantado
 const paid = ref(true)
@@ -320,13 +324,14 @@ const { saving, save } = useFormDialog({
         <PayerSelect v-model="paidById" :travelers="trip.travelers" />
       </FormField>
       <FormField :label="$t('expenses.fields.place')">
-        <AutoComplete
-          v-model="placeValue"
+        <AuAutoComplete
+          v-model="placeText"
           :suggestions="placeSuggestions"
-          optionLabel="name"
+          :item-label="(place) => place.name"
           dropdown
           :placeholder="$t('expenses.form.placePlaceholder')"
-          @complete="(e) => searchPlaces(e.query)"
+          @search="searchPlaces"
+          @select="(place) => (placeValue = place)"
         />
       </FormField>
     </div>

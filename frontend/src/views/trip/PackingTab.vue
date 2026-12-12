@@ -274,7 +274,6 @@ function syncTemplate() {
       bag: activeBagLabel.value,
     }),
     header: t('packing.syncDialog.header'),
-    icon: 'pi pi-sync',
     acceptLabel: t('packing.syncDialog.accept'),
     acceptSeverity: undefined,
     accept: async () => {

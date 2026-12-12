@@ -97,11 +97,10 @@ export function rowRangeInvalid(row: SegmentRow): boolean {
 </script>
 
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuInput } from 'audhumla'
+import { AuAutoComplete, AuButton, AuIconButton, AuInput } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TimeField from '../ui/TimeField.vue'
-import AutoComplete from 'primevue/autocomplete'
 import DateRangePicker from '../DateRangePicker.vue'
 import FormField from '../ui/FormField.vue'
 import type { Trip } from '../../api/types'
@@ -189,47 +188,43 @@ const overlapAt = computed(() =>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <FormField :label="t('bookings.form.origin')">
-          <AutoComplete
+          <AuAutoComplete
             v-if="isFlight"
             v-model="row.origin"
             :suggestions="airportOptions"
-            optionLabel="code"
+            :item-label="(airport) => airport.code"
             :placeholder="t('bookings.form.originFlightPlaceholder')"
             dropdown
-            fluid
-            @complete="searchAirports"
-            @item-select="row.origin = $event.value.code"
+            @search="searchAirports"
           >
-            <template #option="{ option }">
+            <template #item="{ item }">
               <div class="flex items-center gap-2 w-full min-w-0">
-                <span class="font-mono font-semibold text-xs w-9 shrink-0">{{ option.code }}</span>
-                <span class="truncate text-sm">{{ option.city || option.name }}</span>
-                <span class="ml-auto shrink-0 text-sm">{{ flagEmoji(option.country) }}</span>
+                <span class="font-mono font-semibold text-xs w-9 shrink-0">{{ item.code }}</span>
+                <span class="truncate text-sm">{{ item.city || item.name }}</span>
+                <span class="ml-auto shrink-0 text-sm">{{ flagEmoji(item.country) }}</span>
               </div>
             </template>
-          </AutoComplete>
+          </AuAutoComplete>
           <AuInput v-else v-model="row.origin" :placeholder="t('bookings.form.originPlaceholder')" />
         </FormField>
         <FormField :label="t('bookings.form.destination')">
-          <AutoComplete
+          <AuAutoComplete
             v-if="isFlight"
             v-model="row.destination"
             :suggestions="airportOptions"
-            optionLabel="code"
+            :item-label="(airport) => airport.code"
             :placeholder="t('bookings.form.destinationFlightPlaceholder')"
             dropdown
-            fluid
-            @complete="searchAirports"
-            @item-select="row.destination = $event.value.code"
+            @search="searchAirports"
           >
-            <template #option="{ option }">
+            <template #item="{ item }">
               <div class="flex items-center gap-2 w-full min-w-0">
-                <span class="font-mono font-semibold text-xs w-9 shrink-0">{{ option.code }}</span>
-                <span class="truncate text-sm">{{ option.city || option.name }}</span>
-                <span class="ml-auto shrink-0 text-sm">{{ flagEmoji(option.country) }}</span>
+                <span class="font-mono font-semibold text-xs w-9 shrink-0">{{ item.code }}</span>
+                <span class="truncate text-sm">{{ item.city || item.name }}</span>
+                <span class="ml-auto shrink-0 text-sm">{{ flagEmoji(item.country) }}</span>
               </div>
             </template>
-          </AutoComplete>
+          </AuAutoComplete>
           <AuInput
             v-else
             v-model="row.destination"

@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuAlert, AuButton, AuIconButton, AuInput, AuTooltip } from 'audhumla'
+import { AuAlert, AuButton, AuDialog, AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Dialog from 'primevue/dialog'
 import { api } from '../../api/client'
 import { useNotify } from '../../composables/useNotify'
 import type { Trip } from '../../api/types'
@@ -42,12 +41,7 @@ function copy() {
 </script>
 
 <template>
-  <Dialog
-    v-model:visible="visible"
-    modal
-    :header="t('itinerary.subscribe.title')"
-    class="w-full max-w-lg mx-4"
-  >
+  <AuDialog v-model:open="visible" :title="t('itinerary.subscribe.title')" size="md">
     <div class="flex flex-col gap-4 text-sm text-ink-secondary">
       <i18n-t keypath="itinerary.subscribe.intro" tag="p" scope="global">
         <template #path>
@@ -107,5 +101,5 @@ function copy() {
         </i18n-t>
       </AuAlert>
     </div>
-  </Dialog>
+  </AuDialog>
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import Popover from 'primevue/popover'
+import Popover from './AnchoredPopover.vue'
 import { CATEGORY_PALETTE } from '../../theme'
 
 withDefaults(defineProps<{ colors?: string[] }>(), { colors: () => CATEGORY_PALETTE })

@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuCheckbox, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
+import { AuAutoComplete, AuCheckbox, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import AutoComplete from 'primevue/autocomplete'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
 import LocationPicker from './LocationPicker.vue'
@@ -28,7 +27,7 @@ const fallbackCenter = computed(() => centerFor(trips.current?.countries[0]))
 
 const name = ref('')
 const category = ref<PlaceCategory>('sight')
-const geocodeQuery = ref<string | GeocodeResult>('')
+const geocodeQuery = ref('')
 const address = ref('')
 const lat = ref<number | null>(null)
 const lon = ref<number | null>(null)
@@ -77,8 +76,7 @@ function onPick(newLat: number, newLon: number) {
   lon.value = newLon
 }
 
-function onGeocodeSelect(event: { value: GeocodeResult }) {
-  const r = event.value
+function onGeocodeSelect(r: GeocodeResult) {
   address.value = r.display_name
   lat.value = r.lat
   lon.value = r.lon
@@ -96,15 +94,14 @@ function onGeocodeSelect(event: { value: GeocodeResult }) {
     @save="save"
   >
     <FormField :label="t('places.form.location')">
-      <AutoComplete
+      <AuAutoComplete
         v-model="geocodeQuery"
         :suggestions="results"
-        optionLabel="display_name"
+        :item-label="(result) => result.display_name"
         :placeholder="t('places.form.locationPlaceholder')"
-        fluid
         autofocus
-        @complete="(e) => search(e.query)"
-        @item-select="onGeocodeSelect"
+        @search="search"
+        @select="onGeocodeSelect"
       />
       <template #hint>
         <p v-if="lat != null && lon != null" class="text-xs text-ink-faint">

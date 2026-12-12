@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Chart from 'primevue/chart'
+import Chart from '../ui/ChartCanvas.vue'
 import ClusterBtn from '../ui/ClusterBtn.vue'
 import EmptyState from '../EmptyState.vue'
 import TabSkeleton from '../TabSkeleton.vue'

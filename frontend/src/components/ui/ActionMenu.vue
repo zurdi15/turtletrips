@@ -5,7 +5,7 @@ import { AuIconButton, AuTooltip } from 'audhumla'
 // que el menú de usuario de la cabecera. Cada ítem trae su acción (`command`)
 // o su enlace de descarga (`href`), así el menú no sabe nada de quién lo usa.
 import { ref } from 'vue'
-import Popover from 'primevue/popover'
+import Popover from './AnchoredPopover.vue'
 
 export interface ActionMenuItem {
   label: string

@@ -27,9 +27,9 @@ async function loadAirports(): Promise<Airport[]> {
 export function useAirportSearch() {
   const airportOptions = ref<Airport[]>([])
 
-  async function searchAirports(event: { query: string }) {
+  async function searchAirports(query: string) {
     const all = await loadAirports()
-    const q = event.query.trim().toLowerCase()
+    const q = query.trim().toLowerCase()
     if (!q) {
       airportOptions.value = all.slice(0, 20)
       return

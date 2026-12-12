@@ -71,11 +71,11 @@ async function add() {
     />
     <AuButton
       variant="primary"
-      class="shrink-0 max-sm:[&_.p-button-label]:hidden"
+      class="shrink-0"
       @click="add"
     >
       <template #icon><i class="pi pi-plus" /></template>
-      {{ t('common.actions.add') }}
+      <span class="max-sm:sr-only">{{ t('common.actions.add') }}</span>
     </AuButton>
   </div>
 </template>

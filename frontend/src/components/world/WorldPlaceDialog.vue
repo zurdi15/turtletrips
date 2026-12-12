@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuButton, AuInput, AuSelect, AuTextarea } from 'audhumla'
+import { AuAutoComplete, AuButton, AuInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import AutoComplete from 'primevue/autocomplete'
 import CountrySelect from '../ui/CountrySelect.vue'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
@@ -51,7 +50,7 @@ const formCountry = ref<string | null>(null)
 // cuándo se visitó (opcional, retroactivo): alimenta las estadísticas anuales
 const formYear = ref<number | null>(null)
 const formMonth = ref<number | null>(null)
-const searchValue = ref<string | null>(null)
+const searchValue = ref('')
 const { results: geoResults, loading: geoLoading, search: geoSearch } = useGeocodeSearch()
 
 const kindOptions = computed<{ value: WorldPlaceKind; label: string }[]>(() => [
@@ -67,13 +66,12 @@ const kindOptions = computed<{ value: WorldPlaceKind; label: string }[]>(() => [
 
 const noCountryOption = computed(() => ({ value: null, label: t('world.noCountry') }))
 
-function onGeocodeSelect(event: { value: { display_name: string; lat: number; lon: number } }) {
-  const result = event.value
+function onGeocodeSelect(result: { display_name: string; lat: number; lon: number }) {
   formName.value = result.display_name.split(',')[0].trim()
   formLat.value = result.lat
   formLon.value = result.lon
   formCountry.value = inferCountryCode(result.display_name)
-  searchValue.value = null
+  searchValue.value = ''
 }
 
 // ---- postal (solo países ya guardados; se sube al momento) ----
@@ -141,7 +139,7 @@ const { saving, save } = useFormDialog({
       photoUrl.value = null
       photoFocus.value = { x: 0.5, y: 0.5 }
     }
-    searchValue.value = null
+    searchValue.value = ''
   },
   validate: () => (formName.value.trim() ? null : t('world.form.nameRequired')),
   submit() {
@@ -177,15 +175,15 @@ const { saving, save } = useFormDialog({
     @save="save"
   >
     <FormField :label="t('world.form.searchLocation')">
-      <AutoComplete
+      <AuAutoComplete
         v-model="searchValue"
         :suggestions="geoResults"
-        optionLabel="display_name"
+        :item-label="(result) => result.display_name"
         :placeholder="t('world.form.searchLocationPlaceholder')"
         :loading="geoLoading"
-        class="w-full [&_input]:w-full"
-        @complete="(event) => geoSearch(event.query)"
-        @item-select="onGeocodeSelect"
+        class="w-full"
+        @search="geoSearch"
+        @select="onGeocodeSelect"
       />
     </FormField>
     <FormField :label="t('world.form.name')" required>

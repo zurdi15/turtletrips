@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuIconButton, AuNumberInput, AuSelect, AuTooltip } from 'audhumla'
+import { AuDialog, AuIconButton, AuNumberInput, AuSelect, AuTooltip } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Dialog from 'primevue/dialog'
 import { api } from '../../api/client'
 import type { RateRead } from '../../api/types'
 import { CURRENCIES } from '../../constants'
@@ -81,7 +80,7 @@ function swap() {
 </script>
 
 <template>
-  <Dialog v-model:visible="visible" modal :header="t('expenses.converter.title')" class="w-full mx-4 max-w-md">
+  <AuDialog v-model:open="visible" :title="t('expenses.converter.title')" size="sm">
     <div class="flex flex-col gap-4">
       <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3 items-end">
         <div class="flex flex-col gap-1">
@@ -148,5 +147,5 @@ function swap() {
         {{ t('expenses.converter.unavailable', { from, to }) }}
       </p>
     </div>
-  </Dialog>
+  </AuDialog>
 </template>

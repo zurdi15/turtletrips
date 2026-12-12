@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import Popover from 'primevue/popover'
+import Popover from '../ui/AnchoredPopover.vue'
 import BrandMark from '../BrandMark.vue'
 import TravelerAvatar from '../ui/TravelerAvatar.vue'
 import { useMediaQuery } from '../../composables/useMediaQuery'

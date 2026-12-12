@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { AuIconButton, AuTooltip } from 'audhumla'
 import { computed, ref } from 'vue'
-import Popover from 'primevue/popover'
+import Popover from '../ui/AnchoredPopover.vue'
 import Pill from '../ui/Pill.vue'
 import ForecastChip from './ForecastChip.vue'
 import type { DayForecast } from '../../api/types'

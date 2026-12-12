@@ -89,7 +89,8 @@ function remove(doc: Document) {
             size="small"
             accept="application/pdf,image/*"
             :loading="busyFor === member.id"
-            class="shrink-0 max-sm:[&_.p-button-label]:hidden"
+            class="shrink-0"
+            collapse-label
             @file="(file: File) => upload(file, member.id)"
           />
         </div>

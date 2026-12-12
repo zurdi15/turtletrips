@@ -67,9 +67,8 @@ function gapLabel(gap: LodgingGap): string {
         <AuButton
           variant="ghost"
           size="sm"
-          class="max-sm:[&_.p-button-label]:hidden"
         >
-          {{ $t('trips.lodging.viewBookings') }}
+          <span class="max-sm:sr-only">{{ $t('trips.lodging.viewBookings') }}</span>
           <template #icon-end><i class="pi pi-arrow-right" /></template>
         </AuButton>
       </router-link>

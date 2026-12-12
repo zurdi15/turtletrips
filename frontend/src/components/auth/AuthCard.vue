@@ -61,7 +61,7 @@ const languageOptions = [
   line-height: 1.25rem;
   text-wrap: pretty;
 }
-.auth-ways :deep(.p-button:not(.p-button-icon-only)) {
+.auth-ways :deep(button) {
   min-height: 2.75rem;
 }
 </style>

@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuInput, AuSelect, AuTextarea } from 'audhumla'
+import { AuAutoComplete, AuInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TimeField from '../ui/TimeField.vue'
-import AutoComplete from 'primevue/autocomplete'
 import DateRangePicker from '../DateRangePicker.vue'
 import FormDialog from '../ui/FormDialog.vue'
 import FormField from '../ui/FormField.vue'
@@ -51,10 +50,16 @@ interface PlaceOption {
 const placeValue = ref<string | PlaceOption>('')
 const placeQuery = ref('')
 
-function onPlaceComplete(e: { query: string }) {
-  placeQuery.value = e.query
-  geoSearch(e.query)
+function onPlaceComplete(query: string) {
+  placeQuery.value = query
+  geoSearch(query)
 }
+
+// escribir descarta el sitio elegido y deja el texto; elegir uno lo fija
+const placeText = computed({
+  get: () => (typeof placeValue.value === 'string' ? placeValue.value : placeValue.value.label),
+  set: (text: string) => (placeValue.value = text),
+})
 
 const placeSuggestions = computed(() => {
   const q = placeQuery.value.trim().toLowerCase()
@@ -67,15 +72,16 @@ const placeSuggestions = computed(() => {
     sub: r.display_name,
     geo: r,
   }))
-  const groups: { label: string; items: PlaceOption[] }[] = []
-  if (local.length) groups.push({ label: t('itinerary.form.placeGroupTrip'), items: local })
-  if (geo.length) groups.push({ label: t('itinerary.form.placeGroupMap'), items: geo })
-  return groups
+  return [
+    ...local.map((option) => ({ ...option, group: t('itinerary.form.placeGroupTrip') })),
+    ...geo.map((option) => ({ ...option, group: t('itinerary.form.placeGroupMap') })),
+  ]
 })
 
-function onPlaceSelect(e: { value: PlaceOption }) {
+function onPlaceSelect(option: PlaceOption) {
+  placeValue.value = option
   // el título se autorellena con el nombre del sitio; se puede editar después
-  title.value = e.value.label
+  title.value = option.label
 }
 
 /** Resuelve el sitio enlazado, creándolo en la pestaña Sitios si hace falta. */
@@ -173,27 +179,25 @@ const { saving, save } = useFormDialog({
     @save="save"
   >
     <FormField :label="t('itinerary.form.place')">
-      <AutoComplete
-        v-model="placeValue"
+      <AuAutoComplete
+        v-model="placeText"
         :suggestions="placeSuggestions"
-        optionLabel="label"
-        optionGroupLabel="label"
-        optionGroupChildren="items"
+        :item-label="(option) => option.label"
+        :item-group="(option) => option.group"
         :placeholder="t('itinerary.form.placePlaceholder')"
-        fluid
         autofocus
-        @complete="onPlaceComplete"
-        @item-select="onPlaceSelect"
+        @search="onPlaceComplete"
+        @select="onPlaceSelect"
       >
-        <template #option="{ option }">
+        <template #item="{ item }">
           <div class="flex flex-col">
-            <span>{{ option.label }}</span>
-            <span v-if="option.sub" class="text-xs text-ink-faint truncate max-w-96">
-              {{ option.sub }}
+            <span>{{ item.label }}</span>
+            <span v-if="item.sub" class="text-xs text-ink-faint truncate max-w-96">
+              {{ item.sub }}
             </span>
           </div>
         </template>
-      </AutoComplete>
+      </AuAutoComplete>
       <template #hint>
         <p class="text-xs text-ink-faint">
           {{ t('itinerary.form.placeHint') }}
