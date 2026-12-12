@@ -70,15 +70,17 @@ function remove(id: number, name: string) {
             {{ att.original_name }}
           </a>
           <span class="text-xs text-ink-faint shrink-0">{{ formatSize(att.size_bytes) }}</span>
-          <a :href="store.downloadUrl(att.id)" download class="shrink-0">
-            <AuIconButton
+          <AuIconButton
+  as="a"
+  :href="store.downloadUrl(att.id)"
+  download
+  class="shrink-0"
               :label="$t('common.actions.download')"
               variant="ghost"
               size="sm"
             >
               <template #icon><i class="pi pi-download" /></template>
             </AuIconButton>
-          </a>
           <AuIconButton
             :label="$t('common.actions.cancel')"
             variant="ghost"

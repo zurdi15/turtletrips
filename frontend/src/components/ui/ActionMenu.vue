@@ -40,7 +40,7 @@ function run(item: ActionMenuItem) {
       class="shrink-0"
       @click="popover?.toggle($event)"
     >
-    <template #icon><i class="pi pi-bars" /></template>
+    <template #icon><i class="pi pi-ellipsis-h" /></template>
   </AuIconButton>
   </AuTooltip>
   <Popover ref="popover">

@@ -30,6 +30,7 @@ export default {
     exportCsv: 'Export CSV',
   },
   view: {
+    label: 'View',
     table: 'Table',
     charts: 'Charts',
     balances: 'Balances',

@@ -107,7 +107,7 @@ const { rowClass } = useRowFlash({
         </div>
 
         <div
-          class="tt-list-row grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-2.5 px-3 py-2.5"
+          class="tt-list-row grid grid-cols-[auto_minmax(0,1fr)_auto_auto] gap-x-2.5 px-3 py-2.5"
           :class="[rowClass(entry.row), { 'tt-row-selected': isRowSelected(entry.row) }]"
         >
           <AuCheckbox
@@ -141,9 +141,9 @@ const { rowClass } = useRowFlash({
                 :tooltip="$t('expenses.table.placeTooltip', { name: placeById.get(entry.row.place_id)!.name })"
               />
             </div>
-            <!-- cada dato en su propia línea: se lee de arriba abajo sin mezclas -->
-            <p class="mt-1 text-xs text-ink-faint">{{ formatDate(entry.row.day) }}</p>
-            <div class="mt-1">
+            <!-- fecha y categoría en una línea: la fila queda baja y se lee igual -->
+            <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="text-xs text-ink-faint">{{ formatDate(entry.row.day) }}</span>
               <AuChip
                 :style="{
                   background: `${catColor(entry.row.category)}20`,
@@ -153,9 +153,9 @@ const { rowClass } = useRowFlash({
             </div>
           </div>
 
-          <!-- derecha: importe arriba (a la altura del título), pagador debajo
-               y las acciones al pie de la fila -->
-          <div class="flex flex-col items-end gap-1.5">
+          <!-- derecha: importe arriba (a la altura del título) y pagador debajo;
+               las acciones, en su propia columna arriba del todo -->
+          <div class="flex flex-col items-end gap-1">
             <div class="text-right">
               <!-- lo pagado manda; la conversión a la moneda base va de caption -->
               <div class="text-sm font-medium text-ink whitespace-nowrap">
@@ -170,19 +170,19 @@ const { rowClass } = useRowFlash({
               <OutOfStatsMark v-if="!entry.row.in_stats" />
             </div>
             <PayerBadge :expense="entry.row" :memberById="memberById" />
-            <RowActions
-              always
-              class="mt-auto -mr-1.5 -mb-1"
-              @edit="$emit('edit', entry.row)"
-              @remove="$emit('remove', entry.row)"
-            />
           </div>
+          <RowActions
+            always
+            class="self-start -mt-1 -mr-1.5"
+            @edit="$emit('edit', entry.row)"
+            @remove="$emit('remove', entry.row)"
+          />
 
           <!-- la nota, a lo ancho de la fila entera: en la columna estrecha se
                agolpaba en un churro de líneas cortas -->
           <p
             v-if="entry.row.notes"
-            class="col-span-3 mt-2 text-xs text-ink-faint wrap-break-word"
+            class="col-start-2 col-span-3 mt-2 text-xs text-ink-faint wrap-break-word"
           >
             {{ entry.row.notes }}
           </p>

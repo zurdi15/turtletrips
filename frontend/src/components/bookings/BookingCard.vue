@@ -60,7 +60,7 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
             @click="$emit('copy-code', booking.confirmation_code!)"
           >{{ booking.confirmation_code }}</AuChip>
         </AuTooltip>
-        <span v-if="booking.flight_number" class="max-sm:basis-full">
+        <span v-if="booking.flight_number">
           <AuTooltip :content="$t('bookings.card.copyFlightCode')" side="top">
             <AuChip
               tone="info"
@@ -162,20 +162,6 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
             </AuTooltip>
           </span>
         </div>
-        <!-- sitio y gasto como iconos, siempre en su propia fila -->
-        <div
-          v-if="(booking.place_id && placeName) || expenseId"
-          class="mt-1.5 flex items-center gap-2.5 text-sm"
-        >
-          <EntityLink
-            v-if="booking.place_id && placeName"
-            type="place"
-            :tripId="trip.id"
-            :targetId="booking.place_id"
-            :tooltip="$t('bookings.card.placeTooltip', { name: placeName })"
-          />
-          <EntityLink v-if="expenseId" type="expense" :tripId="trip.id" :targetId="expenseId" />
-        </div>
         <p v-if="booking.notes" class="text-sm text-ink-faint mt-1">{{ booking.notes }}</p>
       </div>
 
@@ -186,16 +172,15 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
       >
         <!-- en móvil el pagador se calla: la fila de iconos ya enlaza al
              gasto, que es quien lleva el pagador -->
-        <AuTooltip v-if="booking.paid_by_common" :content="$t('bookings.card.paidFromCommon')" side="left">
-          <Pill
-            color="warn"
-            icon="pi pi-wallet"
-            class="mt-0.5 hidden sm:inline-flex"
-          >
-          {{ $t('bookings.card.commonFund') }}
-        </Pill>
-        </AuTooltip>
-        <MemberChip v-else-if="payer" :member="payer" class="mt-0.5 hidden sm:inline-flex" />
+        <!-- envuelto: la clase hidden sobre el chip perdía contra su propio inline-flex -->
+        <div class="mt-0.5 hidden sm:block">
+          <AuTooltip v-if="booking.paid_by_common" :content="$t('bookings.card.paidFromCommon')" side="left">
+            <Pill color="warn" icon="pi pi-wallet">
+              {{ $t('bookings.card.commonFund') }}
+            </Pill>
+          </AuTooltip>
+          <MemberChip v-else-if="payer" :member="payer" />
+        </div>
         <!-- normalmente el gasto nace solo con la reserva; este botón es
              la vía de regeneración (gasto borrado o tasa no disponible) -->
         <AuButton
@@ -210,8 +195,23 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
         </AuButton>
       </div>
     </div>
-    <div class="mt-3 pt-3 border-t border-line-subtle">
-      <AttachmentList :bookingId="booking.id" />
+    <!-- pie: adjuntos a la izquierda y, a la derecha, los enlaces al sitio
+         y al gasto (iconos), así no ocupan una fila propia en la tarjeta -->
+    <div class="mt-3 pt-3 border-t border-line-subtle flex items-start gap-3">
+      <AttachmentList :bookingId="booking.id" class="flex-1 min-w-0" />
+      <div
+        v-if="(booking.place_id && placeName) || expenseId"
+        class="flex h-8 items-center gap-2.5 text-sm"
+      >
+        <EntityLink
+          v-if="booking.place_id && placeName"
+          type="place"
+          :tripId="trip.id"
+          :targetId="booking.place_id"
+          :tooltip="$t('bookings.card.placeTooltip', { name: placeName })"
+        />
+        <EntityLink v-if="expenseId" type="expense" :tripId="trip.id" :targetId="expenseId" />
+      </div>
     </div>
   </div>
 </template>

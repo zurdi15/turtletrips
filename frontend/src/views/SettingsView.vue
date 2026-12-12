@@ -218,14 +218,15 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
           {{ t('settings.backup.hint') }}
         </p>
         <div class="flex flex-wrap gap-2">
-          <a :href="backupExportUrl" download>
-            <AuButton
+          <AuButton
+  as="a"
+  :href="backupExportUrl"
+  download
               variant="secondary"
             >
               <template #icon><i class="pi pi-download" /></template>
               {{ t('settings.backup.download') }}
             </AuButton>
-          </a>
           <UploadButton
             :label="t('settings.backup.restore')"
             icon="pi pi-upload"

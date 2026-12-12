@@ -98,15 +98,16 @@ function rowClass(row: Attachment): string {
             <template #icon><i class="pi pi-pencil" /></template>
           </AuIconButton>
           </AuTooltip>
-          <a :href="store.downloadUrl(row.id)" download>
-            <AuIconButton
+          <AuIconButton
+  as="a"
+  :href="store.downloadUrl(row.id)"
+  download
               :label="$t('common.actions.download')"
               variant="ghost"
               size="sm"
             >
               <template #icon><i class="pi pi-download" /></template>
             </AuIconButton>
-          </a>
           <AuIconButton
             :label="$t('common.actions.delete')"
             variant="ghost"
@@ -147,15 +148,16 @@ function rowClass(row: Attachment): string {
           >
             <template #icon><i class="pi pi-pencil" /></template>
           </AuIconButton>
-          <a :href="store.downloadUrl(att.id)" download>
-            <AuIconButton
+          <AuIconButton
+  as="a"
+  :href="store.downloadUrl(att.id)"
+  download
               :label="$t('common.actions.download')"
               variant="ghost"
               size="sm"
             >
               <template #icon><i class="pi pi-download" /></template>
             </AuIconButton>
-          </a>
           <AuIconButton
             :label="$t('common.actions.delete')"
             variant="ghost"

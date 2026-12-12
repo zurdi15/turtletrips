@@ -120,12 +120,8 @@ function copyCode(code: string) {
 
 <template>
   <div>
-    <div class="flex items-center justify-between mb-4">
-      <AuButton
-        variant="primary"
-        class="w-full sm:w-auto"
-        @click="openNew"
-      >
+    <div class="flex items-center mb-4">
+      <AuButton variant="primary" @click="openNew">
         <template #icon><i class="pi pi-plus" /></template>
         {{ $t('bookings.newBooking') }}
       </AuButton>

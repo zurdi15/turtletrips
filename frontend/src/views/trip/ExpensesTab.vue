@@ -276,21 +276,17 @@ const {
       :excludedTotal="forStats.excludedTotal"
     />
 
-    <!-- barra de acciones: alta + menú (importar, exportar, conversor); el
-         selector de vista debajo a todo el ancho en móvil (a la derecha en
-         escritorio) y, bajo él, filtros y agrupar con su panel -->
+    <!-- barra de acciones: alta + menú (importar, exportar, conversor) y la
+         vista a la derecha (solo iconos en móvil); debajo, filtros y agrupar
+         con su panel -->
     <div class="flex flex-wrap items-center gap-2 mb-3">
-      <AuButton
-        variant="primary"
-        class="flex-1 sm:flex-none"
-        @click="openNew"
-      >
+      <AuButton variant="primary" @click="openNew">
         <template #icon><i class="pi pi-plus" /></template>
         {{ $t('expenses.actions.newExpense') }}
       </AuButton>
       <ActionMenu :items="actionItems" :label="$t('common.actions.more')" />
-      <span class="hidden sm:block flex-1" />
-      <ClusterBtn v-model="viewMode" :options="viewOptions" class="basis-full sm:basis-auto" />
+      <span class="flex-1" />
+      <ClusterBtn v-model="viewMode" :options="viewOptions" icon-only="mobile" :aria-label="$t('expenses.view.label')" />
       <div v-if="viewMode !== 'balances'" class="basis-full flex items-center gap-2">
         <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
         <AuSelect
