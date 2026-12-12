@@ -260,30 +260,28 @@ function openNew(day?: string) {
 
 <template>
   <div>
-    <!-- alta + menú del calendario; los selectores a todo el ancho en móvil -->
-    <div class="flex flex-wrap items-center gap-2 mb-4">
-      <AuButton
-        variant="primary"
-        class="flex-1 sm:flex-none"
-        @click="openNew()"
-      >
-        <template #icon><i class="pi pi-plus" /></template>
-        {{ t('itinerary.actions.newActivity') }}
-      </AuButton>
-      <ActionMenu :items="actionItems" :label="t('common.actions.more')" />
-      <span class="hidden sm:block flex-1" />
-      <ClusterBtn v-model="view" :options="viewOptions" class="basis-full sm:basis-auto" />
-      <!-- cómo te mueves: solo cambia la estimación de los traslados. En móvil
-           baja a su propia fila (con los cuatro modos en la misma no cabían las
-           etiquetas de Agenda/Calendario) -->
-      <ClusterBtn
-        v-if="view === 'agenda'"
-        v-model="transferMode"
-        :options="transferModeOptions"
-        size="small"
-        iconOnly
-        class="max-sm:basis-full"
-      />
+    <!-- alta + menú + vista en una fila; el modo de los traslados (solo cambia
+         la estimación de tiempos) va aparte y en pequeño, que es un ajuste -->
+    <div class="flex flex-col gap-2 mb-4">
+      <div class="flex items-center gap-2">
+        <AuButton variant="primary" @click="openNew()">
+          <template #icon><i class="pi pi-plus" /></template>
+          {{ t('itinerary.actions.newActivity') }}
+        </AuButton>
+        <ActionMenu :items="actionItems" :label="t('common.actions.more')" />
+        <span class="flex-1" />
+        <ClusterBtn v-model="view" :options="viewOptions" icon-only="mobile" :aria-label="t('itinerary.view.label')" />
+      </div>
+      <div v-if="view === 'agenda'" class="flex items-center justify-end gap-2">
+        <span class="text-xs text-ink-faint">{{ t('itinerary.transfers.label') }}</span>
+        <ClusterBtn
+          v-model="transferMode"
+          :options="transferModeOptions"
+          size="small"
+          icon-only
+          :aria-label="t('itinerary.transfers.label')"
+        />
+      </div>
     </div>
 
     <TabSkeleton

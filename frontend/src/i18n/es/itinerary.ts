@@ -1,5 +1,6 @@
 export default {
   view: {
+    label: 'Vista',
     agenda: 'Agenda',
     calendar: 'Calendario',
   },
@@ -34,6 +35,7 @@ export default {
     bookingTooltip: 'Reserva: {name}',
   },
   transfers: {
+    label: 'Desplazamientos',
     estimate: 'Estimación en línea recta con factor de rodeo: no es una ruta real',
     covered: 'Este salto lo cubre una reserva de transporte de ese día',
     tight: 'Día apretado',

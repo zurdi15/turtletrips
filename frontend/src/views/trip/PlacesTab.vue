@@ -4,6 +4,8 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ClusterBtn from '../../components/ui/ClusterBtn.vue'
+import CollapsePanel from '../../components/ui/CollapsePanel.vue'
+import FilterToggleButton from '../../components/ui/FilterToggleButton.vue'
 import PlaceMap from '../../components/PlaceMap.vue'
 import PlaceFormDialog from '../../components/places/PlaceFormDialog.vue'
 import PlaceCard from '../../components/places/PlaceCard.vue'
@@ -31,6 +33,10 @@ const selectedId = ref<number | null>(null)
 const searchText = ref('')
 const filterCategory = ref<string>('all')
 const filterVisited = ref<'all' | 'pending' | 'visited'>('all')
+const showFilters = ref(false)
+const activeFilterCount = computed(
+  () => Number(!!searchText.value.trim()) + Number(filterCategory.value !== 'all') + Number(filterVisited.value !== 'all'),
+)
 
 // vista de la tab: lista, mapa a todo el ancho, o ambos lado a lado.
 // "Ambos" solo existe donde caben las dos columnas (lg): en pantallas
@@ -138,46 +144,38 @@ const {
 
 <template>
   <div>
-    <!-- el DOM es el orden móvil; en desktop los sm:order-* lo recomponen en dos
-         filas: acciones arriba y, justo encima del contenido, contador (izquierda)
-         + selector de vista (derecha) -->
-    <div class="flex flex-wrap items-center gap-2 mb-4">
-      <AuButton
-        variant="primary"
-        class="w-full sm:w-auto sm:order-1"
-        @click="openNew"
-      >
-        <template #icon><i class="pi pi-plus" /></template>
-        {{ t('places.form.newTitle') }}
-      </AuButton>
-      <AuInput
-        v-model="searchText"
-        :placeholder="t('places.filters.searchPlaceholder')"
-        class="flex-1 sm:flex-none sm:w-44 sm:order-2"
-      />
-      <!-- el selector de categoría absorbe el espacio sobrante: la fila queda completa -->
-      <AuSelect :items="categoryOptions" v-model="filterCategory" class="flex-1 min-w-40 sm:order-3" />
-      <ClusterBtn
-        v-model="filterVisited"
-        :options="visitedOptions"
-        class="max-sm:basis-full max-sm:w-full sm:order-4"
-      />
-      <ClusterBtn
-        v-model="panel"
-        :options="panelOptions"
-        class="max-sm:basis-full max-sm:w-full sm:order-8"
-      />
-      <span class="hidden sm:block shrink-0 text-sm text-ink-faint sm:order-6">
-        {{
-          t('places.visitedCount', {
-            visited: store.items.filter((p) => p.visited).length,
-            total: store.items.length,
-          })
-        }}
-      </span>
-      <span class="hidden sm:block flex-1 sm:order-7" />
-      <!-- salto de fila entre acciones y vista; el -mt-2 compensa el doble row-gap -->
-      <span class="hidden sm:block basis-full -mt-2 sm:order-5" />
+    <!-- una fila de acciones (nuevo sitio · vista · filtros) y los filtros
+         plegados debajo, como en Gastos y en la lista de viajes -->
+    <div class="flex flex-col gap-3 mb-4">
+      <div class="flex items-center gap-2">
+        <AuButton variant="primary" @click="openNew">
+          <template #icon><i class="pi pi-plus" /></template>
+          {{ t('places.form.newTitle') }}
+        </AuButton>
+        <span class="hidden sm:block text-sm text-ink-faint">
+          {{
+            t('places.visitedCount', {
+              visited: store.items.filter((p) => p.visited).length,
+              total: store.items.length,
+            })
+          }}
+        </span>
+        <span class="flex-1" />
+        <ClusterBtn v-model="panel" :options="panelOptions" icon-only :aria-label="t('places.view.label')" />
+        <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
+      </div>
+      <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->
+      <CollapsePanel :open="showFilters" class="-mt-3">
+        <div class="pt-3 flex flex-wrap items-center gap-2">
+          <AuInput
+            v-model="searchText"
+            :placeholder="t('places.filters.searchPlaceholder')"
+            class="flex-1 min-w-48"
+          />
+          <AuSelect :items="categoryOptions" v-model="filterCategory" class="flex-1 min-w-40 sm:max-w-56" />
+          <ClusterBtn v-model="filterVisited" :options="visitedOptions" class="max-sm:w-full" />
+        </div>
+      </CollapsePanel>
     </div>
 
     <div class="grid grid-cols-1 gap-6" :class="panel === 'both' ? 'lg:grid-cols-2' : ''">

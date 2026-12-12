@@ -1,5 +1,6 @@
 export default {
   view: {
+    label: 'View',
     agenda: 'Agenda',
     calendar: 'Calendar',
   },
@@ -34,6 +35,7 @@ export default {
     bookingTooltip: 'Booking: {name}',
   },
   transfers: {
+    label: 'Getting around',
     estimate: 'Straight-line estimate with a detour factor: not a real route',
     covered: 'A transport booking that day covers this hop',
     tight: 'Tight day',

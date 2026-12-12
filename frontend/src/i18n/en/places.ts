@@ -33,6 +33,7 @@ export default {
     visited: 'Visited',
   },
   view: {
+    label: 'Show as',
     list: 'List',
     both: 'Both',
     map: 'Map',
