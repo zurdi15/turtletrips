@@ -366,7 +366,6 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
             <AuTooltip :content="reordering ? $t('packing.reorderDone') : $t('packing.reorder')" side="bottom">
               <AuIconButton
                 :label="reordering ? $t('packing.reorderDone') : $t('packing.reorder')"
-                :variant="!reordering ? 'secondary' : 'secondary'"
                 size="sm"
                 :aria-pressed="reordering"
                 @click="reordering = !reordering"

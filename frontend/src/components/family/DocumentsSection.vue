@@ -123,9 +123,9 @@ function remove(doc: Document) {
                 <template #icon><i class="pi pi-pencil" /></template>
               </AuIconButton>
               <AuIconButton
-  as="a"
-  :href="store.downloadUrl(doc.id)"
-  download
+                  as="a"
+                  :href="store.downloadUrl(doc.id)"
+                  download
                   :label="$t('common.actions.download')"
                   variant="ghost"
                   size="sm"

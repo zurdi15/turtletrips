@@ -5,6 +5,7 @@ import draggable from 'vuedraggable'
 import LinkRow from './LinkRow.vue'
 import type { LinkGroup, TripLink } from '../../api/types'
 import { LINK_GROUP_ICONS } from '../../constants'
+import RowActions from '../ui/RowActions.vue'
 
 defineProps<{
   /** null = enlaces sin bloque */
@@ -61,25 +62,7 @@ const DEFAULT_ICON = LINK_GROUP_ICONS[0]
         <template #icon><i class="pi pi-plus" /></template>
       </AuIconButton>
       </AuTooltip>
-      <div v-if="group" class="flex gap-1">
-        <AuIconButton
-          :label="$t('common.actions.edit')"
-          variant="ghost"
-          size="sm"
-          @click="$emit('edit')"
-        >
-          <template #icon><i class="pi pi-pencil" /></template>
-        </AuIconButton>
-        <AuIconButton
-          :label="$t('common.actions.delete')"
-          variant="ghost"
-          tone="danger"
-          size="sm"
-          @click="$emit('remove')"
-        >
-          <template #icon><i class="pi pi-trash" /></template>
-        </AuIconButton>
-      </div>
+      <RowActions v-if="group" always @edit="$emit('edit')" @remove="$emit('remove')" />
     </header>
 
     <!-- alto mínimo: un bloque vacío sigue siendo destino del arrastre, y la

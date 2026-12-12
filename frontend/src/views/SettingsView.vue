@@ -219,9 +219,9 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
         </p>
         <div class="flex flex-wrap gap-2">
           <AuButton
-  as="a"
-  :href="backupExportUrl"
-  download
+              as="a"
+              :href="backupExportUrl"
+              download
               variant="secondary"
             >
               <template #icon><i class="pi pi-download" /></template>

@@ -130,18 +130,13 @@ function removeGroup(group: LinkGroup) {
     <!-- los bloques se crean desde el propio enlace ("Nuevo bloque" en su
          selector); Ordenar queda de icono a la derecha, en la misma fila -->
     <div class="flex items-center gap-2 mb-4">
-      <AuButton
-        variant="primary"
-        class="flex-1 sm:flex-none"
-        @click="openNewIn(null)"
-      >
+      <AuButton variant="primary" @click="openNewIn(null)">
         <template #icon><i class="pi pi-plus" /></template>
         {{ $t('links.newLink') }}
       </AuButton>
       <AuTooltip v-if="!isEmpty" :content="reordering ? $t('links.reorderDone') : $t('links.reorder')" side="bottom">
         <AuIconButton
           :label="reordering ? $t('links.reorderDone') : $t('links.reorder')"
-          :variant="!reordering ? 'secondary' : 'secondary'"
           :aria-pressed="reordering"
           class="ml-auto shrink-0"
           @click="reordering = !reordering"

@@ -15,8 +15,10 @@ const props = withDefaults(
     showList?: boolean
     /** texto del botón: "Adjuntar" por defecto (recibos), "Añadir fichero" en Ficheros */
     label?: string
+    /** botón principal a tamaño normal (la acción de una pantalla), no el "adjuntar" discreto de una tarjeta */
+    prominent?: boolean
   }>(),
-  { showList: true, label: undefined },
+  { showList: true, label: undefined, prominent: false },
 )
 const store = useAttachmentsStore()
 const confirmAction = useConfirmDelete()
@@ -71,10 +73,10 @@ function remove(id: number, name: string) {
           </a>
           <span class="text-xs text-ink-faint shrink-0">{{ formatSize(att.size_bytes) }}</span>
           <AuIconButton
-  as="a"
-  :href="store.downloadUrl(att.id)"
-  download
-  class="shrink-0"
+              as="a"
+              :href="store.downloadUrl(att.id)"
+              download
+              class="shrink-0"
               :label="$t('common.actions.download')"
               variant="ghost"
               size="sm"
@@ -96,9 +98,8 @@ function remove(id: number, name: string) {
       <UploadButton
         :label="label ?? $t('common.attachments.attach')"
         icon="pi pi-paperclip"
-        severity="secondary"
-        outlined
-        size="small"
+        :outlined="!prominent"
+        :size="prominent ? undefined : 'small'"
         accept="application/pdf,image/*"
         :loading="uploading"
         @file="onFileChosen"

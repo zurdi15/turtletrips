@@ -91,12 +91,12 @@ function remove(id: number, name: string) {
       :title="$t('bookings.files.empty.title')"
       :subtitle="$t('bookings.files.empty.subtitle')"
     >
-      <AttachmentList :show-list="false" :label="$t('bookings.files.add')" />
+      <AttachmentList :show-list="false" prominent :label="$t('bookings.files.add')" />
     </EmptyState>
 
     <template v-else>
       <div class="mb-4">
-        <AttachmentList :show-list="false" :label="$t('bookings.files.add')" />
+        <AttachmentList :show-list="false" prominent :label="$t('bookings.files.add')" />
       </div>
 
       <!-- documentación del viaje (billetes, visados, adjuntos de reservas…) -->

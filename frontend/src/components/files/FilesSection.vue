@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RowActions from '../ui/RowActions.vue'
 import { AuChip, AuDataTable, AuIconButton, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -99,9 +100,9 @@ function rowClass(row: Attachment): string {
           </AuIconButton>
           </AuTooltip>
           <AuIconButton
-  as="a"
-  :href="store.downloadUrl(row.id)"
-  download
+              as="a"
+              :href="store.downloadUrl(row.id)"
+              download
               :label="$t('common.actions.download')"
               variant="ghost"
               size="sm"
@@ -139,63 +140,31 @@ function rowClass(row: Attachment): string {
         >
           {{ att.original_name }}
         </a>
-        <div class="flex gap-1 -mt-1.5 -mr-1.5 shrink-0">
+        <div class="flex items-center gap-1 -mt-1.5 -mr-1.5 shrink-0">
           <AuIconButton
-            :label="$t('bookings.files.rename.action')"
+            as="a"
+            :href="store.downloadUrl(att.id)"
+            download
+            :label="$t('common.actions.download')"
             variant="ghost"
             size="sm"
-            @click="$emit('rename', att)"
           >
-            <template #icon><i class="pi pi-pencil" /></template>
+            <template #icon><i class="pi pi-download" /></template>
           </AuIconButton>
-          <AuIconButton
-  as="a"
-  :href="store.downloadUrl(att.id)"
-  download
-              :label="$t('common.actions.download')"
-              variant="ghost"
-              size="sm"
-            >
-              <template #icon><i class="pi pi-download" /></template>
-            </AuIconButton>
-          <AuIconButton
-            :label="$t('common.actions.delete')"
-            variant="ghost"
-            tone="danger"
-            size="sm"
-            @click="$emit('remove', att.id, att.original_name)"
-          >
-            <template #icon><i class="pi pi-trash" /></template>
-          </AuIconButton>
+          <RowActions always @edit="$emit('rename', att)" @remove="$emit('remove', att.id, att.original_name)" />
         </div>
       </div>
-      <dl class="mt-2 flex flex-col gap-1 text-xs">
-        <div class="flex items-center gap-2 min-w-0">
-          <dt class="text-ink-faint w-16 shrink-0">
-            {{ kind === 'trip' ? $t('bookings.files.columns.booking') : $t('bookings.files.columns.expense') }}
-          </dt>
-          <dd class="min-w-0 flex items-center gap-2">
-            <template v-if="kind === 'trip'">
-              <AuChip
-                v-if="att.booking_id && bookingTitle.get(att.booking_id)"
-              >{{ bookingTitle.get(att.booking_id) }}</AuChip>
-              <span v-else class="text-ink-faint">{{ $t('bookings.files.tripLevel') }}</span>
-            </template>
-            <template v-else>
-              <EntityLink type="expense" :tripId="tripId" :targetId="att.expense_id!" />
-              <span class="text-ink-muted truncate">{{ expenseDesc.get(att.expense_id!) ?? '—' }}</span>
-            </template>
-          </dd>
-        </div>
-        <div class="flex items-center gap-2">
-          <dt class="text-ink-faint w-16 shrink-0">{{ $t('bookings.files.columns.size') }}</dt>
-          <dd class="text-ink-muted">{{ formatSize(att.size_bytes) }}</dd>
-        </div>
-        <div class="flex items-center gap-2">
-          <dt class="text-ink-faint w-16 shrink-0">{{ $t('bookings.files.columns.uploaded') }}</dt>
-          <dd class="text-ink-muted">{{ formatDate(att.created_at) }}</dd>
-        </div>
-      </dl>
+      <!-- tamaño y fecha en una línea; la reserva o el gasto, solo si lo hay -->
+      <div class="mt-1.5 ml-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-faint">
+        <span>{{ formatSize(att.size_bytes) }} · {{ formatDate(att.created_at) }}</span>
+        <AuChip
+          v-if="kind === 'trip' && att.booking_id && bookingTitle.get(att.booking_id)"
+        >{{ bookingTitle.get(att.booking_id) }}</AuChip>
+        <span v-else-if="kind !== 'trip'" class="flex min-w-0 items-center gap-1.5">
+          <EntityLink type="expense" :tripId="tripId" :targetId="att.expense_id!" />
+          <span class="text-ink-muted truncate">{{ expenseDesc.get(att.expense_id!) ?? '—' }}</span>
+        </span>
+      </div>
     </div>
   </div>
 </template>
