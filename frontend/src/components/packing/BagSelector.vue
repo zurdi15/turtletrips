@@ -56,6 +56,5 @@ const active = defineModel<number | null>('active', { required: true })
         {{ bag.done }}/{{ bag.total }}
       </span>
     </button>
-    <slot />
   </div>
 </template>

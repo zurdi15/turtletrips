@@ -301,11 +301,10 @@ async function saveTemplate() {
 <template>
   <div>
     <!-- selector de maleta: común + una por viajero -->
-    <BagSelector v-model:active="activeTraveler" :bags="bags" class="mb-4">
-      <p v-if="!trip.travelers.length" class="shrink-0 text-xs text-ink-faint sm:ml-2">
-        {{ $t('packing.noTravelersHint') }}
-      </p>
-    </BagSelector>
+    <BagSelector v-model:active="activeTraveler" :bags="bags" class="mb-4" />
+    <p v-if="!trip.travelers.length" class="-mt-2 mb-4 text-xs text-ink-faint">
+      {{ $t('packing.noTravelersHint') }}
+    </p>
 
     <!-- barra de la maleta activa: plantilla + progreso -->
     <div class="bg-surface rounded-card border border-line p-4 mb-4">

@@ -73,7 +73,7 @@ defineEmits<{ edit: []; remove: [] }>()
         <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span class="font-medium text-ink">{{ item.title }}</span>
           <!-- enlaces compactos: solo icono, el detalle vive en el tooltip -->
-          <span v-if="readonly && placeName" class="text-xs text-ink-faint">{{ placeName }}</span>
+          <span v-if="readonly && placeName && placeName !== item.title" class="text-xs text-ink-faint">{{ placeName }}</span>
           <EntityLink
             v-if="!readonly && item.place_id && placeName"
             type="place"
