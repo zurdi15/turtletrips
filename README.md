@@ -39,24 +39,37 @@ Turtle Trips is a **self-hosted, multi-user** app to plan your trips: manage you
 
 ## Screenshots
 
-| Desktop | Mobile |
-| :---: | :---: |
-| <img src="docs/screenshots/home.png" alt="trip list" width="720"> | <img src="docs/screenshots/mobile-home.png" alt="mobile view" width="240"> |
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Trip list: every trip of the family at a glance" width="100%" />
+</p>
 
-| Trip overview | Multi-currency expenses |
-| :---: | :---: |
-| <img src="docs/screenshots/trip-overview-light.png" alt="trip overview"> | <img src="docs/screenshots/expenses-light.png" alt="expenses"> |
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/trip-overview-light.png" alt="Trip overview" /><br /><sub>Trip overview</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/expenses-light.png" alt="Multi-currency expenses split between travelers" /><br /><sub>Expenses</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/itinerary.png" alt="Day-by-day itinerary" /><br /><sub>Itinerary</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/world-map.png" alt="World map of the family's trips" /><br /><sub>World map</sub></td>
+  </tr>
+</table>
 
-| Itinerary | World map |
-| :---: | :---: |
-| <img src="docs/screenshots/itinerary.png" alt="itinerary"> | <img src="docs/screenshots/world-map.png" alt="world map"> |
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/mobile-home.png" alt="Trip list on a phone" width="240" /><br /><sub>On a phone</sub></td>
+  </tr>
+</table>
 
 <details>
   <summary>More screenshots</summary>
+  <br />
 
-| Places to see | Packing list |
-| :---: | :---: |
-| <img src="docs/screenshots/places-light.png" alt="places"> | <img src="docs/screenshots/packing-light.png" alt="packing"> |
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/places-light.png" alt="Places to see" /><br /><sub>Places to see</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/packing-light.png" alt="Packing list" /><br /><sub>Packing list</sub></td>
+  </tr>
+</table>
 
 </details>
 
