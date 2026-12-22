@@ -49,11 +49,11 @@ function onViewBeforeEnter() {
     <Transition name="tt-fade">
       <AppNav v-if="navVisible" />
     </Transition>
-    <!-- pb generoso en móvil con la barra inferior montada: el último elemento
-         de la página no queda debajo de ella -->
+    <!-- en móvil, au-dock-pb deja el hueco que mide la barra inferior: el
+         último elemento de la página no queda debajo de ella -->
     <main
       class="max-w-6xl mx-auto px-4 pt-6"
-      :class="navVisible && !isDesktop ? 'pb-28' : 'pb-6'"
+      :class="navVisible && !isDesktop ? 'au-dock-pb' : 'pb-6'"
     >
       <!-- cada vista entra con un rise suave (appear cubre la carga inicial) -->
       <router-view v-slot="{ Component }">

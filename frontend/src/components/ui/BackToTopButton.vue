@@ -32,7 +32,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', update))
   <Transition name="tt-fade">
     <div
       v-if="visible"
-      class="pointer-events-none fixed right-4 bottom-24 sm:bottom-6 z-map-overlay"
+      class="pointer-events-none fixed right-4 bottom-0 pb-4 sm:pb-6 z-map-overlay"
+      style="margin-bottom: var(--au-dock-bottom)"
     >
       <AuTooltip :content="$t('common.actions.backToTop')" side="top">
         <AuIconButton
