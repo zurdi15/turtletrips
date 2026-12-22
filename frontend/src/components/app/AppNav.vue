@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { LogOutIcon, SettingsIcon, ShieldIcon, UserIcon } from '@lucide/vue'
-import { AuMenu, AuTopNav, type AuMenuEntry } from 'audhumla'
+import { AuAccountMenu, AuTopNav, type AuMenuEntry } from 'audhumla'
 import { computed } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -22,10 +22,9 @@ const { items: navItems, active, pendingTo } = useNavItems()
 
 // --- menú de usuario ---
 
-// menú de usuario: AuMenu (desplegable con ratón, hoja de acciones en táctil);
-// el nombre del viajero lo titula y el usuario va como cabecera
+// desplegable con ratón, hoja de acciones en táctil; lo encabezan el nombre del
+// viajero y su usuario
 const menuItems = computed<AuMenuEntry[]>(() => [
-  { type: 'label', label: session.me?.user.username ?? '' },
   { label: t('common.userMenu.profile'), icon: UserIcon, onSelect: () => router.push('/profile') },
   // el panel de administración (usuarios, viajeros, familias): solo admin
   ...(session.isAdmin
@@ -62,24 +61,23 @@ async function logout() {
         @select="(to) => (pendingTo = to)"
       />
       <span class="flex-1" />
-      <AuMenu v-if="session.me" :items="menuItems" :title="session.me.traveler.name">
-        <template #trigger>
-          <button
-            type="button"
-            class="rounded-full transition-shadow hover:shadow-lift shrink-0"
-            :aria-label="session.me.traveler.name"
-          >
-            <TravelerAvatar
-              :name="session.me.traveler.name"
-              :color="session.me.traveler.color"
-              :avatar-url="session.me.traveler.avatar_url"
-              :focus-x="session.me.traveler.avatar_focus_x"
-              :focus-y="session.me.traveler.avatar_focus_y"
-              size="md"
-            />
-          </button>
+      <AuAccountMenu
+        v-if="session.me"
+        :name="session.me.traveler.name"
+        :detail="`@${session.me.user.username}`"
+        :items="menuItems"
+      >
+        <template #avatar>
+          <TravelerAvatar
+            :name="session.me.traveler.name"
+            :color="session.me.traveler.color"
+            :avatar-url="session.me.traveler.avatar_url"
+            :focus-x="session.me.traveler.avatar_focus_x"
+            :focus-y="session.me.traveler.avatar_focus_y"
+            size="md"
+          />
         </template>
-      </AuMenu>
+      </AuAccountMenu>
     </div>
   </header>
 </template>
