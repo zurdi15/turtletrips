@@ -2,7 +2,7 @@ import colors from 'tailwindcss/colors'
 import type { BookingType, PlaceCategory, WorldPlaceKind } from './api/types'
 
 // ---------------------------------------------------------------------------
-// Colores de DATOS renderizados desde JS (canvas de Chart.js, divIcons de
+// Colores de DATOS renderizados desde JS (series de los gráficos, divIcons de
 // Leaflet, eventos de FullCalendar, paletas guardadas en DB): invariantes al
 // tema, por eso son constantes TS y no CSS vars. La fuente primitiva es la
 // paleta de Tailwind — la misma que usan los tokens CSS, cero drift.
@@ -100,8 +100,6 @@ export const ALLDAY_EVENT_COLOR = colors.teal[700]
 /** línea de ruta del itinerario en el mapa del viaje */
 export const ROUTE_COLOR = colors.emerald[500]
 
-/** países estrenados en las estadísticas anuales (vs. repetidos = FALLBACK_COLOR) */
+/** países estrenados en las estadísticas anuales (los repetidos van en el tono neutro) */
 export const STATS_NEW_COLOR = colors.emerald[500]
 
-/** serie temporal de la vista de gráficos de gastos */
-export const CHART_LINE_COLOR = colors.sky[500]

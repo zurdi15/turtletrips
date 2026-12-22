@@ -173,7 +173,6 @@
   --tt-cal-page-bg: var(--color-white);
   --tt-cal-ink: var(--tt-ink);
   --tt-cal-ink-strong: var(--tt-ink);
-  --tt-chart-grid: rgb(226 232 240 / 0.8);
   /* franja de "días del viaje" en los calendarios de los formularios: floja a
      propósito, por debajo de la selección */
   /* movimiento */
@@ -281,7 +280,6 @@ html.tt-dark {
   --tt-cal-page-bg: transparent;
   --tt-cal-ink: var(--tt-ink-secondary);
   --tt-cal-ink-strong: var(--tt-ink);
-  --tt-chart-grid: rgb(63 63 70 / 0.5);
 }
 
 body {

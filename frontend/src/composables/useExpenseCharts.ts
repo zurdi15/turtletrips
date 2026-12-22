@@ -2,8 +2,7 @@ import { ArrowUpRightIcon, CalendarIcon, ChartColumnIcon, ChartLineIcon, ChartPi
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Expense, Trip } from '../api/types'
-import { CATEGORY_PALETTE, CHART_LINE_COLOR, WHITE } from '../theme'
-import { cssVar } from './useTheme'
+import { CATEGORY_PALETTE } from '../theme'
 import { FALLBACK_CATEGORY_COLOR } from '../stores/categories'
 import { aggregate, cumulative } from '../utils/expenses'
 import { formatDate, formatMoney } from './useMoney'
@@ -11,14 +10,13 @@ import { formatDate, formatMoney } from './useMoney'
 export type ChartDim = 'category' | 'payer' | 'place' | 'day'
 export type ChartKind = 'pie' | 'bar' | 'line' | 'cumulative'
 
-/** Configuración y series del gráfico de gastos (dimensión + tipo, Chart.js). */
+/** Series del gráfico de gastos (dimensión + tipo) para los gráficos de Audhumla. */
 export function useExpenseCharts(ctx: {
   filtered: () => Expense[]
   trip: () => Trip
   catColor: (name: string) => string
   payerName: (e: Expense) => string
   placeNameOf: (e: Expense) => string
-  isDark: () => boolean
 }) {
   const { t } = useI18n()
   const chartDim = ref<ChartDim>('category')
@@ -34,6 +32,9 @@ export function useExpenseCharts(ctx: {
       ] as const,
   )
 
+  // la línea pide al menos dos días: con uno solo, barras
+  const dayCount = computed(() => new Set(ctx.filtered().map((e) => e.day)).size)
+
   const typeOptions = computed(() =>
     chartDim.value === 'day'
       ? ([
@@ -44,7 +45,7 @@ export function useExpenseCharts(ctx: {
             label: t('expenses.charts.type.cumulative'),
             icon: ArrowUpRightIcon,
           },
-        ] as const)
+        ] as const).filter((o) => o.value === 'bar' || dayCount.value > 1)
       : ([
           { value: 'pie', label: t('expenses.charts.type.pie'), icon: ChartPieIcon },
           { value: 'bar', label: t('expenses.charts.type.bar'), icon: ChartColumnIcon },
@@ -52,7 +53,7 @@ export function useExpenseCharts(ctx: {
   )
 
   // si cambia la dimensión y el tipo actual no aplica, elegir el primero válido
-  watch(chartDim, () => {
+  watch([chartDim, dayCount], () => {
     if (!typeOptions.value.some((o) => o.value === chartType.value)) {
       chartType.value = typeOptions.value[0].value as ChartKind
     }
@@ -88,103 +89,44 @@ export function useExpenseCharts(ctx: {
       a.label.localeCompare(b.label),
     )
     const points = chartType.value === 'cumulative' ? cumulative(series) : series
-    return points.map((d) => ({ ...d, color: CHART_LINE_COLOR }))
+    return points.map((d) => ({ ...d, color: FALLBACK_CATEGORY_COLOR }))
   })
 
   const chartTotal = computed(() => ctx.filtered().reduce((acc, e) => acc + e.amount_base, 0))
 
-  const chartJsType = computed(() => {
-    if (chartType.value === 'pie') return 'doughnut'
-    if (chartType.value === 'bar') return 'bar'
-    return 'line'
-  })
+  const money = (v: number) => formatMoney(v, ctx.trip().base_currency)
+  /** el eje va en números redondos: sin los ",00" */
+  const moneyTick = (v: number) => money(v).replace(/[.,]00(?=\D*$)/, '')
 
-  const chartData = computed(() => {
-    const labels = chartSeries.value.map((d) =>
-      chartDim.value === 'day' ? formatDate(d.label) : d.label,
-    )
-    const values = chartSeries.value.map((d) => d.value)
-    const colors = chartSeries.value.map((d) => d.color)
-    if (chartJsType.value === 'line') {
-      return {
-        labels,
-        datasets: [
-          {
-            data: values,
-            borderColor: CHART_LINE_COLOR,
-            backgroundColor: `${CHART_LINE_COLOR}55`,
-            fill: chartType.value === 'cumulative',
-            tension: 0.25,
-            pointRadius: 3,
-          },
-        ],
-      }
-    }
-    return {
-      labels,
-      datasets: [
-        {
-          data: values,
-          backgroundColor: colors,
-          borderRadius: chartJsType.value === 'bar' ? 4 : 0,
-          borderWidth: chartJsType.value === 'doughnut' ? 2 : 0,
-          borderColor: WHITE,
-        },
-      ],
-    }
-  })
+  /** dona: cada parte con su color de dominio (categoría, viajero, sitio) */
+  const donutItems = computed(() =>
+    chartSeries.value.map((d) => ({ label: d.label, value: d.value, color: d.color })),
+  )
 
-  const chartOptions = computed(() => {
-    const currency = ctx.trip().base_currency
-    const money = (v: number) => formatMoney(v, currency)
-    ctx.isDark() // dependencia reactiva: relee los tokens al cambiar de tema
-    const textColor = cssVar('--tt-ink-secondary')
-    const gridColor = cssVar('--tt-chart-grid')
-    if (chartJsType.value === 'doughnut') {
-      return {
-        cutout: '58%',
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { position: 'bottom' as const, labels: { boxWidth: 12, color: textColor } },
-          tooltip: {
-            callbacks: {
-              label: (ctx2: { label: string; parsed: number }) => {
-                const pct = chartTotal.value
-                  ? Math.round((ctx2.parsed / chartTotal.value) * 100)
-                  : 0
-                return ` ${money(ctx2.parsed)} · ${pct}%`
-              },
-            },
-          },
-        },
-      }
-    }
-    return {
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: (ctx2: { parsed: { y: number } }) => ` ${money(ctx2.parsed.y)}`,
-          },
-        },
+  /** barras: una serie, cada barra con su color (por día, todas en el tono de la línea) */
+  const barProps = computed(() => ({
+    labels: chartSeries.value.map((d) => (chartDim.value === 'day' ? formatDate(d.label) : d.label)),
+    series: [
+      {
+        values: chartSeries.value.map((d) => d.value),
+        tone: 'info' as const,
+        colors: chartDim.value === 'day' ? undefined : chartSeries.value.map((d) => d.color),
       },
-      scales: {
-        y: {
-          beginAtZero: true,
-          ticks: {
-            color: textColor,
-            callback: (v: number | string) => money(Number(v)).replace(/,00\s/, ' '),
-          },
-          grid: { color: gridColor },
-        },
-        x: {
-          ticks: { color: textColor },
-          grid: { display: false },
-        },
+    ],
+  }))
+
+  /** línea por día (la acumulada, rellena) */
+  const lineProps = computed(() => ({
+    times: chartSeries.value.map((d) => Date.parse(`${d.label}T12:00:00Z`)),
+    series: [
+      {
+        label: t('expenses.charts.dim.day'),
+        values: chartSeries.value.map((d) => d.value),
+        tone: 'info' as const,
+        area: chartType.value === 'cumulative',
       },
-    }
-  })
+    ],
+  }))
 
   return {
     chartDim,
@@ -193,8 +135,10 @@ export function useExpenseCharts(ctx: {
     typeOptions,
     chartSeries,
     chartTotal,
-    chartJsType,
-    chartData,
-    chartOptions,
+    money,
+    moneyTick,
+    donutItems,
+    barProps,
+    lineProps,
   }
 }

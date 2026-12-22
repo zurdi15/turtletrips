@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { CalendarIcon, ChartColumnIcon, CompassIcon, GlobeIcon, WalletIcon } from '@lucide/vue'
-import { AuChip, AuProgress } from 'audhumla'
+import { AuBarChart, AuChip, AuProgress } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Chart from '../ui/ChartCanvas.vue'
 import ClusterBtn from '../ui/ClusterBtn.vue'
 import EmptyState from '../EmptyState.vue'
 import TabSkeleton from '../TabSkeleton.vue'
@@ -12,8 +11,7 @@ import type { YearStats } from '../../api/types'
 import { CONTINENT_KEYS, continentStats } from '../../continents'
 import { countryName, flagEmoji } from '../../countries'
 import { formatMoney } from '../../composables/useMoney'
-import { cssVar, useTheme } from '../../composables/useTheme'
-import { CATEGORY_PALETTE, CHART_LINE_COLOR, FALLBACK_COLOR, STATS_NEW_COLOR } from '../../theme'
+import { CATEGORY_PALETTE, STATS_NEW_COLOR } from '../../theme'
 
 // "Tu año viajero": resumen anual de los viajes en los que participas
 const props = defineProps<{
@@ -28,7 +26,6 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
-const { isDark } = useTheme()
 const years = ref<YearStats[]>([])
 const loading = ref(true)
 
@@ -76,92 +73,57 @@ const metricOptions = computed(
 // cronológico para el eje X (el gráfico se lee siempre de izquierda a derecha)
 const chronological = computed(() => [...visibleYears.value].sort((a, b) => a.year - b.year))
 
-const chartData = computed(() => {
+const chartProps = computed(() => {
   const labels = chronological.value.map((y) => String(y.year))
   if (metric.value === 'countries') {
     // apiladas: estrenados ese año vs. repetidos
     return {
       labels,
-      datasets: [
+      stacked: true,
+      series: [
         {
           label: t('world.years.newCountries'),
-          data: chronological.value.map((y) => y.new_countries.length),
-          backgroundColor: STATS_NEW_COLOR,
-          borderRadius: 4,
+          values: chronological.value.map((y) => y.new_countries.length),
+          color: STATS_NEW_COLOR,
         },
         {
           label: t('world.years.repeatCountries'),
-          data: chronological.value.map((y) => y.countries.length - y.new_countries.length),
-          backgroundColor: FALLBACK_COLOR,
-          borderRadius: 4,
+          values: chronological.value.map((y) => y.countries.length - y.new_countries.length),
+          tone: 'neutral' as const,
         },
       ],
     }
   }
   if (metric.value === 'spent') {
-    // un dataset por moneda base (lo normal es una sola)
+    // una serie por moneda base (lo normal es una sola)
     const currencies = [...new Set(chronological.value.flatMap((y) => y.spent.map((s) => s.currency)))]
     return {
       labels,
-      datasets: currencies.map((currency, idx) => ({
-        label: currency,
-        data: chronological.value.map(
-          (y) => y.spent.find((s) => s.currency === currency)?.amount ?? 0,
-        ),
-        backgroundColor: idx === 0 ? CHART_LINE_COLOR : CATEGORY_PALETTE[idx % CATEGORY_PALETTE.length],
-        borderRadius: 4,
+      series: currencies.map((currency, idx) => ({
+        label: currencies.length > 1 ? currency : undefined,
+        values: chronological.value.map((y) => y.spent.find((s) => s.currency === currency)?.amount ?? 0),
+        tone: 'info' as const,
+        color: idx === 0 ? undefined : CATEGORY_PALETTE[idx % CATEGORY_PALETTE.length],
       })),
+      format: currencies.length === 1 ? (v: number) => formatMoney(v, currencies[0]!) : undefined,
+      tickFormat:
+        currencies.length === 1
+          ? (v: number) => formatMoney(v, currencies[0]!).replace(/[.,]00(?=\D*$)/, '')
+          : undefined,
     }
   }
   return {
     labels,
-    datasets: [
+    series: [
       {
-        data: chronological.value.map((y) => (metric.value === 'days' ? y.days : y.trips)),
-        backgroundColor: CHART_LINE_COLOR,
-        borderRadius: 4,
+        values: chronological.value.map((y) => (metric.value === 'days' ? y.days : y.trips)),
+        tone: 'info' as const,
       },
     ],
   }
 })
 
-const chartOptions = computed(() => {
-  isDark.value // dependencia reactiva: relee los tokens al cambiar de tema
-  const textColor = cssVar('--tt-ink-secondary')
-  const gridColor = cssVar('--tt-chart-grid')
-  const stacked = metric.value === 'countries'
-  const showLegend = metric.value === 'countries' || metric.value === 'spent'
-  return {
-    maintainAspectRatio: false,
-    plugins: {
-      legend: showLegend
-        ? { position: 'bottom' as const, labels: { boxWidth: 12, color: textColor } }
-        : { display: false },
-      tooltip:
-        metric.value === 'spent'
-          ? {
-              callbacks: {
-                label: (ctx: { dataset: { label?: string }; parsed: { y: number } }) =>
-                  ` ${formatMoney(ctx.parsed.y, ctx.dataset.label ?? 'EUR')}`,
-              },
-            }
-          : {},
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        stacked,
-        ticks: { color: textColor, precision: 0 },
-        grid: { color: gridColor },
-      },
-      x: {
-        stacked,
-        ticks: { color: textColor },
-        grid: { display: false },
-      },
-    },
-  }
-})
+const metricLabel = computed(() => metricOptions.value.find((o) => o.value === metric.value)?.label ?? '')
 </script>
 
 <template>
@@ -195,15 +157,7 @@ const chartOptions = computed(() => {
     <!-- gráfico por métrica -->
     <div v-if="visibleYears.length" class="bg-surface rounded-card border border-line p-4 sm:p-5">
       <ClusterBtn v-model="metric" :options="metricOptions" size="small" icon-only="mobile" block="mobile" :aria-label="t('world.years.metric')" class="mb-4" />
-      <div class="h-64 sm:h-72">
-        <Chart
-          :key="metric"
-          type="bar"
-          :data="chartData"
-          :options="chartOptions"
-          class="h-full [&_canvas]:w-full!"
-        />
-      </div>
+      <AuBarChart :key="metric" v-bind="chartProps" :label="metricLabel" plot-class="h-52 sm:h-60" />
     </div>
 
     <!-- los filtros del diario pueden dejar la parte anual sin nada que enseñar -->
