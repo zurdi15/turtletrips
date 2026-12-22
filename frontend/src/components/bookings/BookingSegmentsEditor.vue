@@ -97,12 +97,11 @@ export function rowRangeInvalid(row: SegmentRow): boolean {
 </script>
 
 <script setup lang="ts">
-import { AuAutoComplete, AuButton, AuIconButton, AuInput } from 'audhumla'
+import { AuAutoComplete, AuButton, AuField, AuIconButton, AuInput } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TimeField from '../ui/TimeField.vue'
 import DateRangePicker from '../DateRangePicker.vue'
-import FormField from '../ui/FormField.vue'
 import type { Trip } from '../../api/types'
 import { useAirportSearch } from '../../composables/useAirportSearch'
 import { flagEmoji } from '../../countries'
@@ -187,7 +186,7 @@ const overlapAt = computed(() =>
         </AuIconButton>
       </div>
       <div class="grid grid-cols-2 gap-3">
-        <FormField :label="t('bookings.form.origin')">
+        <AuField :label="t('bookings.form.origin')">
           <AuAutoComplete
             v-if="isFlight"
             v-model="row.origin"
@@ -206,8 +205,8 @@ const overlapAt = computed(() =>
             </template>
           </AuAutoComplete>
           <AuInput v-else v-model="row.origin" :placeholder="t('bookings.form.originPlaceholder')" />
-        </FormField>
-        <FormField :label="t('bookings.form.destination')">
+        </AuField>
+        <AuField :label="t('bookings.form.destination')">
           <AuAutoComplete
             v-if="isFlight"
             v-model="row.destination"
@@ -230,7 +229,7 @@ const overlapAt = computed(() =>
             v-model="row.destination"
             :placeholder="t('bookings.form.destinationPlaceholder')"
           />
-        </FormField>
+        </AuField>
       </div>
       <DateRangePicker
         v-model:start="row.departureDate"
@@ -242,19 +241,19 @@ const overlapAt = computed(() =>
         clearable
       />
       <div class="grid grid-cols-2 gap-3" :class="{ 'sm:grid-cols-3': isFlight }">
-        <FormField :label="t('bookings.form.dates.transport.startTime')">
+        <AuField :label="t('bookings.form.dates.transport.startTime')">
           <TimeField v-model="row.departureTime" placeholder="—" />
-        </FormField>
-        <FormField :label="t('bookings.form.dates.transport.endTime')">
+        </AuField>
+        <AuField :label="t('bookings.form.dates.transport.endTime')">
           <TimeField v-model="row.arrivalTime" placeholder="—" />
-        </FormField>
-        <FormField v-if="isFlight" :label="t('bookings.form.flightNumber')" class="col-span-2 sm:col-span-1">
+        </AuField>
+        <AuField v-if="isFlight" :label="t('bookings.form.flightNumber')" class="col-span-2 sm:col-span-1">
           <AuInput
             v-model="row.flightNumber"
             :placeholder="t('bookings.form.flightNumberPlaceholder')"
             class="font-mono"
           />
-        </FormField>
+        </AuField>
       </div>
       <small v-if="rowRangeInvalid(row)" class="text-red-600">
         {{ t('bookings.form.segments.arrivalBeforeDeparture') }}

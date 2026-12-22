@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { AuButton, AuTooltip } from 'audhumla'
+import { AuButton, AuProgress, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import PlaceMap from '../../components/PlaceMap.vue'
 import LodgingGapsCard from '../../components/trip/LodgingGapsCard.vue'
 import TripNotesCard from '../../components/trip/TripNotesCard.vue'
 import TabSkeleton from '../../components/TabSkeleton.vue'
-import ProgressMeter from '../../components/ui/ProgressMeter.vue'
 import type { Trip } from '../../api/types'
 import { BOOKING_TYPE_ICONS, BOOKING_TYPE_KEYS } from '../../constants'
 import { useExpensesStore } from '../../stores/expenses'
@@ -142,7 +141,7 @@ const initialLoading = computed(
           </span>
         </div>
         <div v-if="budgetPct != null" class="mt-3">
-          <ProgressMeter :value="budgetPct" thresholds size="md" />
+          <AuProgress :value="budgetPct" thresholds size="md" />
         </div>
         <p v-else class="text-xs text-ink-faint mt-2">
           {{ $t('trips.overview.noBudgetHint') }}

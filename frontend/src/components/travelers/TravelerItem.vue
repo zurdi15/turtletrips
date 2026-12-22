@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { AuIconButton, AuInput, AuTooltip } from 'audhumla'
+import { AuChip, AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { inject, ref, watch } from 'vue'
-import Pill from '../ui/Pill.vue'
 import RowActions from '../ui/RowActions.vue'
 import type { Traveler } from '../../api/types'
 import { FALLBACK_CATEGORY_COLOR } from '../../stores/categories'
@@ -110,15 +109,11 @@ function confirmEdit() {
           @{{ username }}
         </span>
       </span>
-      <Pill v-if="isSelf" color="info" pop-in>{{ $t('travelers.badges.you') }}</Pill>
+      <AuChip size="sm" tone="info" v-if="isSelf" class="tt-pop-in">{{ $t('travelers.badges.you') }}</AuChip>
       <AuTooltip v-else-if="traveler.has_user" :content="$t('travelers.badges.accountTooltip')" side="top">
-        <Pill
-          color="brand"
-          icon="pi pi-user"
-          pop-in
-        >
+        <AuChip size="sm" tone="accent" class="tt-pop-in"><template #leading><i class="pi pi-user" /></template>
         {{ $t('travelers.badges.account') }}
-      </Pill>
+      </AuChip>
       </AuTooltip>
       <!-- extras del contexto (p. ej. el toggle de permiso de maletas en Familia) -->
       <slot />

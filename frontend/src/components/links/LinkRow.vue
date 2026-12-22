@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { AuTooltip } from 'audhumla'
-import CoverImage from '../ui/CoverImage.vue'
+import { AuMedia, AuTooltip } from 'audhumla'
 import RowActions from '../ui/RowActions.vue'
 import type { TripLink } from '../../api/types'
 import { linkHost } from '../../utils/links'
@@ -50,12 +49,11 @@ defineEmits<{ edit: []; remove: [] }>()
       </div>
       <!-- miniatura OG (hoteles de Booking/Agoda…): la descarga el servidor.
            Va en su propia fila, debajo del texto, para que se vea de verdad -->
-      <CoverImage
+      <AuMedia
         v-if="link.image_url"
         :src="link.image_url"
         :alt="link.title"
-        lazy
-        imgClass="w-full h-full object-cover transition-transform duration-300 group-hover/item:scale-[1.03]"
+        image-class="w-full h-full object-cover transition-[opacity,transform] duration-300 group-hover/item:scale-[1.03]"
         class="mt-2 w-full sm:w-80 h-40 rounded-lg bg-surface-muted"
       />
     </a>

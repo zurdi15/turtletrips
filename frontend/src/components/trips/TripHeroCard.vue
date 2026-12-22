@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { AuMedia } from 'audhumla'
+import { focusStyle } from '../../utils/imageFocus'
 import type { Trip } from '../../api/types'
-import CoverImage from '../ui/CoverImage.vue'
 import { daysUntil } from '../../utils/dates'
 import { tripDateRange } from '../../utils/trips'
 import { flagEmoji } from '../../countries'
@@ -13,12 +14,11 @@ defineProps<{ trip: Trip; image: string | null }>()
     <div class="relative rounded-2xl overflow-hidden bg-slate-800 group">
       <!-- ajustada a los laterales (sin zoom): ancho completo y alto según la imagen -->
       <!-- mientras carga, el min-h del img deja hueco y el skeleton lo rellena -->
-      <CoverImage
+      <AuMedia
         v-if="image"
         :src="image"
-        img-class="block w-full h-52 sm:h-auto sm:min-h-40 sm:max-h-104 object-cover group-hover:scale-105 transition-transform duration-700"
-        :focus-x="trip.cover_url ? trip.cover_focus_x : null"
-        :focus-y="trip.cover_url ? trip.cover_focus_y : null"
+        image-class="size-auto w-full h-52 sm:h-auto sm:min-h-40 sm:max-h-104 object-cover group-hover:scale-105 transition-[opacity,transform] duration-700"
+        :image-style="{ objectPosition: focusStyle(trip.cover_url ? trip.cover_focus_x : null, trip.cover_url ? trip.cover_focus_y : null) }"
       />
       <div v-else class="h-52 bg-linear-to-br from-emerald-600 to-emerald-950" />
       <div

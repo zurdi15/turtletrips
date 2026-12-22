@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuInput, AuSelect, AuTooltip } from 'audhumla'
+import { AuButton, AuIconButton, AuInput, AuProgress, AuSelect, AuTooltip } from 'audhumla'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
 import EmptyState from '../../components/EmptyState.vue'
 import TabSkeleton from '../../components/TabSkeleton.vue'
 import FormDialog from '../../components/ui/FormDialog.vue'
-import ProgressMeter from '../../components/ui/ProgressMeter.vue'
 import TravelerAvatar from '../../components/ui/TravelerAvatar.vue'
 import BagSelector, { type BagOption } from '../../components/packing/BagSelector.vue'
 import PackingAddBar, { type PackingAddPayload } from '../../components/packing/PackingAddBar.vue'
@@ -429,7 +428,7 @@ async function saveTemplate() {
         </div>
       </div>
       <div v-if="activeProgress.total" class="mt-3">
-        <ProgressMeter :value="activeProgress.pct" />
+        <AuProgress :value="activeProgress.pct" size="md" />
         <p class="text-xs text-ink-faint mt-1">
           {{ $t('packing.progress', { done: activeProgress.done, total: activeProgress.total, pct: activeProgress.pct }) }}
         </p>

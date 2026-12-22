@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { AuInput, AuSelect } from 'audhumla'
+import { AuField, AuInput, AuSelect, AuStepper } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
-import QuantityStepper from '../ui/QuantityStepper.vue'
 import PackingCategorySelect from './PackingCategorySelect.vue'
 import type { PackingItem } from '../../api/types'
 import { usePackingStore } from '../../stores/packing'
@@ -64,23 +62,23 @@ const { saving, save } = useFormDialog({
     @save="save"
   >
     <div class="grid grid-cols-[1fr_auto] gap-3">
-      <FormField :label="t('packing.itemDialog.name')" required>
+      <AuField :label="t('packing.itemDialog.name')" required>
         <AuInput v-model="name" />
-      </FormField>
-      <FormField :label="t('packing.quantity')">
-        <QuantityStepper v-model="quantity" :label="t('packing.quantity')" class="w-auto!" />
-      </FormField>
+      </AuField>
+      <AuField :label="t('packing.quantity')">
+        <AuStepper v-model="quantity" :label="t('packing.quantity')" :min="1" :max="99" editable :precision="0" disable-at-limits />
+      </AuField>
     </div>
     <div class="grid grid-cols-2 gap-3">
-      <FormField :label="t('packing.itemDialog.category')">
+      <AuField :label="t('packing.itemDialog.category')">
         <PackingCategorySelect v-model="category" />
-      </FormField>
-      <FormField :label="t('packing.itemDialog.bag')">
+      </AuField>
+      <AuField :label="t('packing.itemDialog.bag')">
         <AuSelect :items="bagSelectOptions" v-model="traveler" />
-      </FormField>
+      </AuField>
     </div>
-    <FormField :label="t('packing.purchaseLink')">
+    <AuField :label="t('packing.purchaseLink')">
       <AuInput v-model="url" placeholder="https://…" />
-    </FormField>
+    </AuField>
   </FormDialog>
 </template>

@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { AuButton } from 'audhumla'
+import { AuButton, AuChip } from 'audhumla'
 import { computed } from 'vue'
-import Pill from '../ui/Pill.vue'
 import type { Booking, Trip } from '../../api/types'
 import { fmtDayShort } from '../../utils/itinerary'
 import { hasLodgingBookings, lodgingCoverage, type LodgingGap } from '../../utils/lodging'
@@ -49,9 +48,9 @@ function gapLabel(gap: LodgingGap): string {
           }}
         </p>
         <div v-if="coverage.gaps.length" class="flex flex-wrap gap-1.5 mt-2">
-          <Pill v-for="gap in coverage.gaps" :key="gap.from" color="warn">
+          <AuChip size="sm" tone="warning" v-for="gap in coverage.gaps" :key="gap.from">
             {{ gapLabel(gap) }}
-          </Pill>
+          </AuChip>
         </div>
         <p v-if="coverage.overlapNights.length" class="text-xs text-ink-faint mt-2">
           <i class="mdi mdi-bed-double-outline" />

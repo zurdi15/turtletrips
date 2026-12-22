@@ -3,7 +3,6 @@ import { AuButton, AuChip, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import AttachmentList from '../AttachmentList.vue'
 import MemberChip from '../MemberChip.vue'
-import Pill from '../ui/Pill.vue'
 import RowActions from '../ui/RowActions.vue'
 import EntityLink from '../trip/EntityLink.vue'
 import type { Booking, Traveler, Trip } from '../../api/types'
@@ -175,9 +174,9 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
         <!-- envuelto: la clase hidden sobre el chip perdía contra su propio inline-flex -->
         <div class="mt-0.5 hidden sm:block">
           <AuTooltip v-if="booking.paid_by_common" :content="$t('bookings.card.paidFromCommon')" side="left">
-            <Pill color="warn" icon="pi pi-wallet">
+            <AuChip size="sm" tone="warning"><template #leading><i class="pi pi-wallet" /></template>
               {{ $t('bookings.card.commonFund') }}
-            </Pill>
+            </AuChip>
           </AuTooltip>
           <MemberChip v-else-if="payer" :member="payer" />
         </div>

@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuInput } from 'audhumla'
+import { AuField, AuInput } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import type { LinkGroup } from '../../api/types'
 import { LINK_GROUP_ICONS } from '../../constants'
 import { useLinkGroupsStore } from '../../stores/linkGroups'
@@ -40,15 +39,15 @@ const { saving, save } = useFormDialog<LinkGroup>({
     width="md"
     @save="save"
   >
-    <FormField :label="$t('links.groupDialog.name')" required>
+    <AuField :label="$t('links.groupDialog.name')" required>
       <AuInput
         v-model="name"
         autofocus
         :placeholder="$t('links.groupDialog.namePlaceholder')"
         @keyup.enter="save"
       />
-    </FormField>
-    <FormField :label="$t('links.groupDialog.icon')">
+    </AuField>
+    <AuField :label="$t('links.groupDialog.icon')">
       <!-- rejilla de iconos: el elegido lleva el anillo de selección -->
       <div class="grid grid-cols-8 gap-1.5">
         <button
@@ -66,6 +65,6 @@ const { saving, save } = useFormDialog<LinkGroup>({
           <i :class="`mdi mdi-${name}`" />
         </button>
       </div>
-    </FormField>
+    </AuField>
   </FormDialog>
 </template>

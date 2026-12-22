@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuCheckbox, AuInput, AuPasswordInput } from 'audhumla'
+import { AuCheckbox, AuField, AuInput, AuPasswordInput } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import type { Traveler } from '../../api/types'
 import { useFormDialog } from '../../composables/useFormDialog'
 import { useNotify } from '../../composables/useNotify'
@@ -62,15 +61,15 @@ const { saving, save } = useFormDialog({
     width="md"
     @save="save"
   >
-    <FormField :label="t('travelers.account.username')" required>
+    <AuField :label="t('travelers.account.username')" required>
       <AuInput v-model="username" autocomplete="off" autofocus />
-    </FormField>
-    <FormField :label="t('travelers.account.password')" required>
+    </AuField>
+    <AuField :label="t('travelers.account.password')" required>
       <AuPasswordInput v-model="password" class="w-full" />
-    </FormField>
-    <FormField :label="t('travelers.account.confirmPassword')" required>
+    </AuField>
+    <AuField :label="t('travelers.account.confirmPassword')" required>
       <AuPasswordInput v-model="confirm" class="w-full" />
-    </FormField>
+    </AuField>
     <label class="flex items-center gap-2 text-sm text-ink">
       <AuCheckbox v-model="isAdmin" />
       {{ t('travelers.account.isAdmin') }}

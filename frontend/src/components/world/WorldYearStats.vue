@@ -1,12 +1,11 @@
 <script setup lang="ts">
+import { AuChip, AuProgress } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Chart from '../ui/ChartCanvas.vue'
 import ClusterBtn from '../ui/ClusterBtn.vue'
 import EmptyState from '../EmptyState.vue'
 import TabSkeleton from '../TabSkeleton.vue'
-import ProgressMeter from '../ui/ProgressMeter.vue'
-import Pill from '../ui/Pill.vue'
 import { api } from '../../api/client'
 import type { YearStats } from '../../api/types'
 import { CONTINENT_KEYS, continentStats } from '../../continents'
@@ -188,7 +187,7 @@ const chartOptions = computed(() => {
               {{ continent.visited }}/{{ continent.total }}
             </span>
           </div>
-          <ProgressMeter :value="Math.round((continent.visited / continent.total) * 100)" size="xs" />
+          <AuProgress :value="Math.round((continent.visited / continent.total) * 100)" size="sm" />
         </div>
       </div>
     </div>
@@ -225,7 +224,7 @@ const chartOptions = computed(() => {
           </span>
         </div>
 
-        <ProgressMeter :value="Math.round((y.days / maxDays) * 100)" class="mt-2.5" />
+        <AuProgress :value="Math.round((y.days / maxDays) * 100)" class="mt-2.5" size="md" />
 
         <div v-if="y.countries.length" class="mt-3 flex flex-wrap items-center gap-1.5">
           <span
@@ -234,9 +233,9 @@ const chartOptions = computed(() => {
             class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs bg-surface-muted text-ink"
           >
             {{ flagEmoji(code) }} {{ countryName(code) }}
-            <Pill v-if="y.new_countries.includes(code)" color="brand">
+            <AuChip size="sm" tone="accent" v-if="y.new_countries.includes(code)">
               {{ t('world.years.newPill') }}
-            </Pill>
+            </AuChip>
           </span>
         </div>
       </div>

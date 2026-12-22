@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuButton, AuInput, AuTooltip } from 'audhumla'
+import { AuButton, AuChip, AuInput, AuTooltip } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '../components/ui/PageHeader.vue'
-import Pill from '../components/ui/Pill.vue'
 import ColorSwatchPopover from '../components/ui/ColorSwatchPopover.vue'
 import ImageFramer from '../components/ui/ImageFramer.vue'
 import UploadButton from '../components/ui/UploadButton.vue'
@@ -203,9 +202,9 @@ async function removeAvatar() {
             <dt class="text-ink-muted w-24">{{ t('profile.account.username') }}</dt>
             <dd class="text-ink font-medium flex items-center gap-2">
               {{ session.me.user.username }}
-              <Pill v-if="session.me.user.is_admin" color="brand" icon="pi pi-shield" pop-in>
+              <AuChip size="sm" tone="accent" v-if="session.me.user.is_admin" class="tt-pop-in"><template #leading><i class="pi pi-shield" /></template>
                 {{ t('profile.account.admin') }}
-              </Pill>
+              </AuChip>
             </dd>
           </div>
           <div class="flex items-center gap-3">

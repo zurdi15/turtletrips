@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { AuButton, AuSelect } from 'audhumla'
+import { AuButton, AuCollapse, AuIconButton, AuMenu, AuSelect, type AuMenuEntry } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import ClusterBtn from '../../components/ui/ClusterBtn.vue'
-import ActionMenu, { type ActionMenuItem } from '../../components/ui/ActionMenu.vue'
+import { fontIcon } from '../../utils/fontIcon'
 import ExpenseFormDialog from '../../components/expenses/ExpenseFormDialog.vue'
 import ExpenseImportDialog from '../../components/expenses/ExpenseImportDialog.vue'
 import EmptyState from '../../components/EmptyState.vue'
@@ -16,8 +16,6 @@ import ExpenseList from '../../components/expenses/ExpenseList.vue'
 import ExpenseChartsPanel from '../../components/expenses/ExpenseChartsPanel.vue'
 import BalancesPanel from '../../components/expenses/BalancesPanel.vue'
 import TabSkeleton from '../../components/TabSkeleton.vue'
-import CollapsePanel from '../../components/ui/CollapsePanel.vue'
-import FilterToggleButton from '../../components/ui/FilterToggleButton.vue'
 import CurrencyConverterDialog from '../../components/expenses/CurrencyConverterDialog.vue'
 import type { Expense, Trip } from '../../api/types'
 import { useExpensesStore } from '../../stores/expenses'
@@ -64,13 +62,13 @@ const showImport = ref(false)
 const showConverter = ref(false)
 
 // acciones secundarias de la barra: al menú, a la derecha de "Nuevo gasto"
-const actionItems = computed<ActionMenuItem[]>(() => [
-  { label: t('expenses.actions.importCsv'), icon: 'pi pi-file-import', command: () => (showImport.value = true) },
-  { label: t('expenses.actions.exportCsv'), icon: 'pi pi-file-export', href: store.exportUrl() },
+const actionItems = computed<AuMenuEntry[]>(() => [
+  { label: t('expenses.actions.importCsv'), icon: fontIcon('pi pi-file-import'), onSelect: () => (showImport.value = true) },
+  { label: t('expenses.actions.exportCsv'), icon: fontIcon('pi pi-file-export'), href: store.exportUrl(), download: true },
   {
     label: t('expenses.actions.converter'),
-    icon: 'pi pi-arrow-right-arrow-left',
-    command: () => (showConverter.value = true),
+    icon: fontIcon('pi pi-arrow-right-arrow-left'),
+    onSelect: () => (showConverter.value = true),
   },
 ])
 
@@ -284,11 +282,25 @@ const {
         <template #icon><i class="pi pi-plus" /></template>
         {{ $t('expenses.actions.newExpense') }}
       </AuButton>
-      <ActionMenu :items="actionItems" :label="$t('common.actions.more')" />
+      <AuMenu :items="actionItems" :title="$t('common.actions.more')">
+        <template #trigger>
+          <AuIconButton :label="$t('common.actions.more')" variant="secondary" tooltip tooltip-side="bottom" class="shrink-0">
+            <template #icon><i class="pi pi-ellipsis-h" /></template>
+          </AuIconButton>
+        </template>
+      </AuMenu>
       <span class="flex-1" />
       <ClusterBtn v-model="viewMode" :options="viewOptions" icon-only="mobile" :aria-label="$t('expenses.view.label')" />
       <div v-if="viewMode !== 'balances'" class="basis-full flex items-center gap-2">
-        <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
+        <AuButton
+          collapse-label
+          :pressed="showFilters"
+          :count="activeFilterCount || undefined"
+          @click="showFilters = !showFilters"
+        >
+          <template #icon><i class="pi pi-sliders-h" /></template>
+          {{ $t('common.actions.filters') }}
+        </AuButton>
         <AuSelect
           :items="tableGroupOptions"
           v-if="viewMode === 'table'"
@@ -297,11 +309,8 @@ const {
         />
       </div>
       <!-- -mt-2 anula el gap extra de la línea fantasma cerrada -->
-      <CollapsePanel
-        v-if="viewMode !== 'balances'"
-        :open="showFilters"
-        class="w-full -mt-2"
-      >
+      <div v-if="viewMode !== 'balances'" class="w-full -mt-2">
+        <AuCollapse :open="showFilters">
         <div class="pt-2">
           <ExpenseFilterPanel
             :filters="filters"
@@ -313,7 +322,7 @@ const {
             @clear="clearFilters"
           />
         </div>
-      </CollapsePanel>
+      </AuCollapse></div>
     </div>
 
     <EmptyState
@@ -338,7 +347,7 @@ const {
       <div v-else-if="renderedView === 'table'" class="tt-anim-rise">
         <!-- la barra de acciones en bloque despliega y recoge como el panel de
              filtros: la tabla se desplaza con ella en vez de dar un salto -->
-        <CollapsePanel :open="!!selected.length">
+        <AuCollapse :open="!!selected.length">
           <ExpenseBulkBar
             :count="bulkCount"
             :working="bulkWorking"
@@ -349,7 +358,7 @@ const {
             @delete="bulkDelete"
             @clear="selected = []"
           />
-        </CollapsePanel>
+        </AuCollapse>
 
         <component
           :is="isDesktop ? ExpenseTable : ExpenseList"

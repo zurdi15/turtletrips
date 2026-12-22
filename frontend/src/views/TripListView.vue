@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import { AuButton, AuSpinner } from 'audhumla'
+import { AuButton, AuCollapse, AuSpinner } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ClusterBtn from '../components/ui/ClusterBtn.vue'
 import TripFormDialog from '../components/trips/TripFormDialog.vue'
 import EmptyState from '../components/EmptyState.vue'
-import CollapsePanel from '../components/ui/CollapsePanel.vue'
-import FilterToggleButton from '../components/ui/FilterToggleButton.vue'
 import TripCard from '../components/trips/TripCard.vue'
 import TripFilterBar from '../components/trips/TripFilterBar.vue'
 import TripHeroCard from '../components/trips/TripHeroCard.vue'
@@ -110,7 +108,15 @@ function tripImage(trip: Trip): string | null {
       <!-- barra de acciones: nuevo viaje, agrupación y toggle de filtros -->
       <div class="flex flex-col gap-3">
         <div class="flex items-center gap-2">
-          <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
+          <AuButton
+            collapse-label
+            :pressed="showFilters"
+            :count="activeFilterCount || undefined"
+            @click="showFilters = !showFilters"
+          >
+            <template #icon><i class="pi pi-sliders-h" /></template>
+            {{ $t('common.actions.filters') }}
+          </AuButton>
           <ClusterBtn v-model="grouping" :options="groupingOptions" icon-only="mobile" :aria-label="t('trips.grouping.label')" />
           <AuButton
             variant="primary"
@@ -123,7 +129,8 @@ function tripImage(trip: Trip): string | null {
         </div>
 
         <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->
-        <CollapsePanel :open="showFilters" class="-mt-3">
+        <div class="-mt-3">
+        <AuCollapse :open="showFilters">
           <div class="pt-3">
             <TripFilterBar
               v-model:search="searchText"
@@ -135,7 +142,7 @@ function tripImage(trip: Trip): string | null {
               @clear="clearFilters"
             />
           </div>
-        </CollapsePanel>
+        </AuCollapse></div>
       </div>
 
       <!-- Grupos -->

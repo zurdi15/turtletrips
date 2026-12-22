@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuCheckbox, AuInput, AuPasswordInput, AuSelect } from 'audhumla'
+import { AuCheckbox, AuField, AuInput, AuPasswordInput, AuSelect } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import { CATEGORY_PALETTE } from '../../theme'
 import { useFormDialog } from '../../composables/useFormDialog'
 import { useNotify } from '../../composables/useNotify'
@@ -91,10 +90,10 @@ const { saving, save } = useFormDialog({
     width="md"
     @save="save"
   >
-    <FormField :label="t('travelers.form.name')" required>
+    <AuField :label="t('travelers.form.name')" required>
       <AuInput v-model="name" autofocus @keyup.enter="save" />
-    </FormField>
-    <FormField :label="t('travelers.form.color')">
+    </AuField>
+    <AuField :label="t('travelers.form.color')">
       <div class="flex flex-wrap gap-2 pt-1">
         <button
           v-for="swatch in CATEGORY_PALETTE"
@@ -106,13 +105,13 @@ const { saving, save } = useFormDialog({
           @click="color = swatch"
         />
       </div>
-    </FormField>
-    <FormField :label="t('travelers.form.family')">
+    </AuField>
+    <AuField :label="t('travelers.form.family')">
       <AuSelect
         :items="familyOptions.map((option) => ({ value: option.id, label: option.name }))"
         v-model="familyId"
       />
-    </FormField>
+    </AuField>
 
     <template v-if="session.isAdmin">
       <label class="flex items-center gap-2 text-sm text-ink">
@@ -122,16 +121,16 @@ const { saving, save } = useFormDialog({
       <!-- los campos de cuenta entran con un rise suave al marcar la casilla -->
       <Transition name="tt-rise">
         <div v-if="withAccount" class="flex flex-col gap-4">
-          <FormField :label="t('travelers.account.username')" required>
+          <AuField :label="t('travelers.account.username')" required>
             <AuInput v-model="username" autocomplete="off" />
-          </FormField>
+          </AuField>
           <div class="grid sm:grid-cols-2 gap-4">
-            <FormField :label="t('travelers.account.password')" required>
+            <AuField :label="t('travelers.account.password')" required>
               <AuPasswordInput v-model="password" class="w-full" />
-            </FormField>
-            <FormField :label="t('travelers.account.confirmPassword')" required>
+            </AuField>
+            <AuField :label="t('travelers.account.confirmPassword')" required>
               <AuPasswordInput v-model="confirm" class="w-full" />
-            </FormField>
+            </AuField>
           </div>
           <label class="flex items-center gap-2 text-sm text-ink">
             <AuCheckbox v-model="accountAdmin" />

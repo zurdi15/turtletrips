@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuAutoComplete, AuCheckbox, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
+import { AuAutoComplete, AuCheckbox, AuField, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import LocationPicker from './LocationPicker.vue'
 import type { GeocodeResult, Place, PlaceCategory } from '../../api/types'
 import { PLACE_CATEGORY_KEYS, toSelectOptions } from '../../constants'
@@ -93,7 +92,7 @@ function onGeocodeSelect(r: GeocodeResult) {
     :saveLabel="place ? t('common.actions.save') : t('places.form.addLabel')"
     @save="save"
   >
-    <FormField :label="t('places.form.location')">
+    <AuField :label="t('places.form.location')">
       <AuAutoComplete
         v-model="geocodeQuery"
         :suggestions="results"
@@ -108,41 +107,41 @@ function onGeocodeSelect(r: GeocodeResult) {
           <i class="pi pi-map-marker text-3xs" /> {{ lat.toFixed(5) }}, {{ lon.toFixed(5) }}
         </p>
       </template>
-    </FormField>
+    </AuField>
 
     <div class="grid grid-cols-2 gap-3">
-      <FormField :label="t('places.form.name')" required>
+      <AuField :label="t('places.form.name')" required>
         <AuInput v-model="name" :placeholder="t('places.form.namePlaceholder')" />
-      </FormField>
-      <FormField :label="t('places.form.category')">
+      </AuField>
+      <AuField :label="t('places.form.category')">
         <AuSelect :items="categoryOptions" v-model="category" />
-      </FormField>
+      </AuField>
     </div>
 
     <div class="grid grid-cols-2 gap-3">
-      <FormField :label="t('places.form.lat')">
+      <AuField :label="t('places.form.lat')">
         <AuNumberInput v-model="lat" :min-fraction-digits="0" :max-fraction-digits="6" locale="en-US" />
-      </FormField>
-      <FormField :label="t('places.form.lon')">
+      </AuField>
+      <AuField :label="t('places.form.lon')">
         <AuNumberInput v-model="lon" :min-fraction-digits="0" :max-fraction-digits="6" locale="en-US" />
-      </FormField>
+      </AuField>
     </div>
 
     <!-- el buscador no siempre da con el sitio: un toque en el mapa fija el
          punto (se monta con el diálogo abierto, así Leaflet mide bien) -->
-    <FormField v-if="visible" :label="t('places.form.pickOnMap')">
+    <AuField v-if="visible" :label="t('places.form.pickOnMap')">
       <LocationPicker :lat="lat" :lon="lon" :fallbackCenter="fallbackCenter" @pick="onPick" />
       <template #hint>
         <p class="text-xs text-ink-faint">{{ t('places.form.mapHint') }}</p>
       </template>
-    </FormField>
+    </AuField>
 
-    <FormField :label="t('places.form.link')">
+    <AuField :label="t('places.form.link')">
       <AuInput v-model="url" placeholder="https://…" />
-    </FormField>
-    <FormField :label="t('places.form.notes')">
+    </AuField>
+    <AuField :label="t('places.form.notes')">
       <AuTextarea v-model="notes" rows="2" />
-    </FormField>
+    </AuField>
     <div class="flex items-center gap-6">
       <label class="flex items-center gap-2 text-sm">
         <AuCheckbox v-model="mustSee" /> {{ t('places.mustSee') }}

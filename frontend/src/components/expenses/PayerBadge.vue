@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuTooltip } from 'audhumla'
+import { AuChip, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import MemberChip from '../MemberChip.vue'
-import Pill from '../ui/Pill.vue'
 import type { Expense, Traveler } from '../../api/types'
 
 // Quién pagó un gasto, igual en la tabla y en la lista móvil: chip del viajero
@@ -19,14 +18,14 @@ const member = computed(() =>
 
 <template>
   <AuTooltip v-if="!expense.paid" :content="$t('expenses.table.pendingTooltip')" side="top">
-    <Pill color="warn" icon="pi pi-clock">
+    <AuChip size="sm" tone="warning"><template #leading><i class="pi pi-clock" /></template>
     {{ $t('expenses.table.pendingPill') }}
-  </Pill>
+  </AuChip>
   </AuTooltip>
   <AuTooltip v-if="expense.paid_by_common" :content="$t('expenses.table.commonTooltip')" side="top">
-    <Pill color="warn" icon="pi pi-wallet">
+    <AuChip size="sm" tone="warning"><template #leading><i class="pi pi-wallet" /></template>
     {{ $t('expenses.table.commonPill') }}
-  </Pill>
+  </AuChip>
   </AuTooltip>
   <MemberChip v-else-if="member" :member="member" />
   <slot v-else />

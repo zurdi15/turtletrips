@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { AuButton, AuInput, AuSpinner } from 'audhumla'
+import { AuButton, AuField, AuInput, AuSpinner } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import AuthCard from '../components/auth/AuthCard.vue'
 import ResetPasswordForm from '../components/auth/ResetPasswordForm.vue'
-import FormField from '../components/ui/FormField.vue'
 import { useNotify } from '../composables/useNotify'
 import { useSessionStore } from '../stores/session'
 import { extractResetToken } from '../utils/auth'
@@ -107,9 +106,9 @@ function onSuccess() {
 
       <form v-else key="paste" class="tt-stagger flex flex-col gap-4" @submit.prevent="usePasted">
         <p class="text-sm text-ink-secondary">{{ t('auth.reset.paste.hint') }}</p>
-        <FormField :label="t('auth.reset.paste.label')" required>
+        <AuField :label="t('auth.reset.paste.label')" required>
           <AuInput v-model="pasted" autofocus />
-        </FormField>
+        </AuField>
         <AuButton
           variant="primary"
           type="submit"

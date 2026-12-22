@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuPasswordInput } from 'audhumla'
+import { AuField, AuPasswordInput } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import type { User } from '../../api/types'
 import { useFormDialog } from '../../composables/useFormDialog'
 import { useNotify } from '../../composables/useNotify'
@@ -44,11 +43,11 @@ const { saving, save } = useFormDialog({
     width="md"
     @save="save"
   >
-    <FormField :label="t('auth.password.new')" required>
+    <AuField :label="t('auth.password.new')" required>
       <AuPasswordInput v-model="password" class="w-full" autofocus />
-    </FormField>
-    <FormField :label="t('auth.password.confirm')" required>
+    </AuField>
+    <AuField :label="t('auth.password.confirm')" required>
       <AuPasswordInput v-model="confirm" class="w-full" />
-    </FormField>
+    </AuField>
   </FormDialog>
 </template>

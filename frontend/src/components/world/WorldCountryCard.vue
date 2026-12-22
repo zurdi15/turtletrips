@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuTooltip } from 'audhumla'
+import { AuButton, AuChip, AuIconButton, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import ImageZoom from '../ui/ImageZoom.vue'
-import Pill from '../ui/Pill.vue'
 import type { WorldPlace } from '../../api/types'
 import { countryName, flagEmoji } from '../../countries'
 import { visitedLabel } from '../../utils/worldGrouping'
@@ -77,9 +76,9 @@ const zoom = ref<InstanceType<typeof ImageZoom> | null>(null)
       <p v-if="place?.note" class="mt-2 text-xs text-ink-muted whitespace-pre-wrap">
         {{ place.note }}
       </p>
-      <Pill v-if="place?.origin" color="info" class="mt-2">
+      <AuChip size="sm" tone="info" v-if="place?.origin" class="mt-2">
         {{ $t('world.map.tripOrigin', { origin: place.origin }) }}
-      </Pill>
+      </AuChip>
 
       <div v-if="place" class="flex flex-wrap items-center gap-2 mt-3">
         <AuButton

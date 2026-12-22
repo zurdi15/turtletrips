@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { AuCheckbox, AuChip, AuIconButton, AuTooltip } from 'audhumla'
 import EmptyState from '../EmptyState.vue'
-import Pill from '../ui/Pill.vue'
 import type { WorldPlace } from '../../api/types'
 import { focusStyle } from '../../utils/imageFocus'
 import { KIND_COLORS, KIND_KEYS, visitedLabel, type CountryGroup } from '../../utils/worldGrouping'
@@ -79,9 +78,9 @@ function toggleGroup(group: CountryGroup) {
           <span class="font-semibold text-ink-heading">{{ group.title ?? $t('world.noCountry') }}</span>
           <AuChip tone="success" v-if="group.entry" class="text-xs">{{ $t('world.list.visited') }}</AuChip>
           <!-- cuándo se visitó el país (retroactivo o heredado del viaje) -->
-          <Pill v-if="group.entry && visitedLabel(group.entry)" color="info" icon="pi pi-calendar">
+          <AuChip size="sm" tone="info" v-if="group.entry && visitedLabel(group.entry)"><template #leading><i class="pi pi-calendar" /></template>
             {{ visitedLabel(group.entry) }}
-          </Pill>
+          </AuChip>
           <span v-if="group.entry?.origin" class="text-xs text-ink-faint">
             {{ $t('world.list.tripOrigin', { origin: group.entry.origin }) }}
           </span>

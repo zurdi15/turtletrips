@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { AuMedia } from 'audhumla'
+import { focusStyle } from '../../utils/imageFocus'
 import StatusTag from '../StatusTag.vue'
 import SettledPill from '../trip/SettledPill.vue'
-import CoverImage from '../ui/CoverImage.vue'
 import type { Trip } from '../../api/types'
 import { tripDateRange } from '../../utils/trips'
 import { flagEmoji } from '../../countries'
@@ -13,14 +14,12 @@ defineProps<{ trip: Trip; image: string | null }>()
   <router-link :to="`/trips/${trip.id}/overview`" class="no-underline">
     <div class="tt-lift bg-surface rounded-card border border-line overflow-hidden h-full group">
       <div class="relative h-32 bg-surface-strong overflow-hidden">
-        <CoverImage
+        <AuMedia
           v-if="image"
           :src="image"
-          lazy
           class="w-full h-full"
-          img-class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          :focus-x="trip.cover_url ? trip.cover_focus_x : null"
-          :focus-y="trip.cover_url ? trip.cover_focus_y : null"
+          image-class="w-full h-full object-cover group-hover:scale-105 transition-[opacity,transform] duration-500"
+          :image-style="{ objectPosition: focusStyle(trip.cover_url ? trip.cover_focus_x : null, trip.cover_url ? trip.cover_focus_y : null) }"
         />
         <div
           v-else

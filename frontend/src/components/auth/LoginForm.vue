@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuAlert, AuButton, AuInput, AuPasswordInput } from 'audhumla'
+import { AuAlert, AuButton, AuField, AuInput, AuPasswordInput } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import FormField from '../ui/FormField.vue'
 import { useNotify } from '../../composables/useNotify'
 import { useSessionStore } from '../../stores/session'
 
@@ -53,12 +52,12 @@ async function submit() {
     <AuAlert tone="danger" v-if="ssoError">{{ ssoError }}</AuAlert>
     <!-- los campos entran en cascada al montarse -->
     <form v-if="session.passwordLogin" class="tt-stagger flex flex-col gap-4" @submit.prevent="submit">
-      <FormField :label="t('auth.login.username')" required>
+      <AuField :label="t('auth.login.username')" required>
         <AuInput v-model="username" autocomplete="username" autofocus />
-      </FormField>
-      <FormField :label="t('auth.login.password')" required>
+      </AuField>
+      <AuField :label="t('auth.login.password')" required>
         <AuPasswordInput v-model="password" autocomplete="current-password" class="w-full" />
-      </FormField>
+      </AuField>
       <AuButton
         variant="primary"
         type="submit"

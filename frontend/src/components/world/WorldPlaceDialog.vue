@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { AuAutoComplete, AuButton, AuInput, AuSelect, AuTextarea } from 'audhumla'
+import { AuAutoComplete, AuButton, AuField, AuInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CountrySelect from '../ui/CountrySelect.vue'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import UploadButton from '../ui/UploadButton.vue'
 import type { WorldPlace, WorldPlaceKind } from '../../api/types'
 import { intlLocale } from '../../i18n'
@@ -174,7 +173,7 @@ const { saving, save } = useFormDialog({
     :saveLabel="place ? t('common.actions.save') : t('common.actions.add')"
     @save="save"
   >
-    <FormField :label="t('world.form.searchLocation')">
+    <AuField :label="t('world.form.searchLocation')">
       <AuAutoComplete
         v-model="searchValue"
         :suggestions="geoResults"
@@ -185,30 +184,30 @@ const { saving, save } = useFormDialog({
         @search="geoSearch"
         @select="onGeocodeSelect"
       />
-    </FormField>
-    <FormField :label="t('world.form.name')" required>
+    </AuField>
+    <AuField :label="t('world.form.name')" required>
       <AuInput v-model="formName" autofocus />
-    </FormField>
+    </AuField>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <FormField :label="t('world.form.kind')">
+      <AuField :label="t('world.form.kind')">
         <AuSelect :items="kindOptions" v-model="formKind" />
-      </FormField>
-      <FormField v-if="formKind !== 'country'" :label="t('world.form.country')">
+      </AuField>
+      <AuField v-if="formKind !== 'country'" :label="t('world.form.country')">
         <CountrySelect v-model="formCountry" :emptyOption="noCountryOption" />
-      </FormField>
+      </AuField>
     </div>
     <!-- cuándo se visitó (retroactivo): da sentido a las estadísticas anuales -->
     <div class="grid grid-cols-2 gap-3">
-      <FormField :label="t('world.form.visitedYear')">
+      <AuField :label="t('world.form.visitedYear')">
         <AuSelect :items="yearOptions" v-model="formYear" searchable />
-      </FormField>
-      <FormField :label="t('world.form.visitedMonth')">
+      </AuField>
+      <AuField :label="t('world.form.visitedMonth')">
         <AuSelect :items="monthOptions" v-model="formMonth" :disabled="formYear == null" />
-      </FormField>
+      </AuField>
     </div>
-    <FormField :label="t('world.form.note')">
+    <AuField :label="t('world.form.note')">
       <AuTextarea v-model="formNote" rows="3" :placeholder="t('world.form.notePlaceholder')" />
-    </FormField>
+    </AuField>
     <!-- postal del país: una foto que lo resuma (solo al editar) -->
     <div v-if="place && place.kind === 'country'" class="flex flex-col gap-2">
       <label class="text-sm font-medium">{{ t('world.form.photo') }}</label>

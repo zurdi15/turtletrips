@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuButton, AuInput, AuPasswordInput } from 'audhumla'
+import { AuButton, AuField, AuInput, AuPasswordInput } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import FormField from '../ui/FormField.vue'
 import type { UiLanguage } from '../../api/types'
 import { useNotify } from '../../composables/useNotify'
 import { useSessionStore } from '../../stores/session'
@@ -55,23 +54,23 @@ async function submit() {
   <!-- los campos entran en cascada al montarse -->
   <form class="tt-stagger flex flex-col gap-4" @submit.prevent="submit">
     <p class="text-sm text-ink-secondary">{{ t('auth.bootstrap.hint') }}</p>
-    <FormField :label="t('auth.login.username')" required>
+    <AuField :label="t('auth.login.username')" required>
       <AuInput v-model="username" autocomplete="username" autofocus />
-    </FormField>
-    <FormField :label="t('auth.bootstrap.travelerName')" required>
+    </AuField>
+    <AuField :label="t('auth.bootstrap.travelerName')" required>
       <AuInput v-model="travelerName" />
-    </FormField>
-    <FormField :label="t('auth.login.password')" required>
+    </AuField>
+    <AuField :label="t('auth.login.password')" required>
       <AuPasswordInput v-model="password" autocomplete="new-password" class="w-full" />
-    </FormField>
-    <FormField :label="t('auth.bootstrap.confirmPassword')" required>
+    </AuField>
+    <AuField :label="t('auth.bootstrap.confirmPassword')" required>
       <AuPasswordInput v-model="confirm" autocomplete="new-password" class="w-full" />
       <template #hint>
         <small v-if="passwordError" class="text-red-600">
           {{ t(`auth.password.${passwordError}`) }}
         </small>
       </template>
-    </FormField>
+    </AuField>
     <AuButton
       variant="primary"
       type="submit"

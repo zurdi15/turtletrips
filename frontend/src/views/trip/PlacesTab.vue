@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { AuButton, AuInput, AuSelect } from 'audhumla'
+import { AuButton, AuCollapse, AuInput, AuSelect } from 'audhumla'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ClusterBtn from '../../components/ui/ClusterBtn.vue'
-import CollapsePanel from '../../components/ui/CollapsePanel.vue'
-import FilterToggleButton from '../../components/ui/FilterToggleButton.vue'
 import PlaceMap from '../../components/PlaceMap.vue'
 import PlaceFormDialog from '../../components/places/PlaceFormDialog.vue'
 import PlaceCard from '../../components/places/PlaceCard.vue'
@@ -162,10 +160,19 @@ const {
         </span>
         <span class="flex-1" />
         <ClusterBtn v-model="panel" :options="panelOptions" icon-only="mobile" :aria-label="t('places.view.label')" />
-        <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
+        <AuButton
+          collapse-label
+          :pressed="showFilters"
+          :count="activeFilterCount || undefined"
+          @click="showFilters = !showFilters"
+        >
+          <template #icon><i class="pi pi-sliders-h" /></template>
+          {{ $t('common.actions.filters') }}
+        </AuButton>
       </div>
       <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->
-      <CollapsePanel :open="showFilters" class="-mt-3">
+      <div class="-mt-3">
+      <AuCollapse :open="showFilters">
         <div class="pt-3 flex flex-wrap items-center gap-2">
           <AuInput
             v-model="searchText"
@@ -175,7 +182,7 @@ const {
           <AuSelect :items="categoryOptions" v-model="filterCategory" class="flex-1 min-w-40 sm:max-w-56" />
           <ClusterBtn v-model="filterVisited" :options="visitedOptions" block="mobile" class="sm:w-auto" />
         </div>
-      </CollapsePanel>
+      </AuCollapse></div>
     </div>
 
     <div class="grid grid-cols-1 gap-6" :class="panel === 'both' ? 'lg:grid-cols-2' : ''">

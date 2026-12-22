@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { AuAutoComplete, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
+import { AuAutoComplete, AuField, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TimeField from '../ui/TimeField.vue'
 import DateRangePicker from '../DateRangePicker.vue'
 import PayerSelect, { type PayerValue } from '../PayerSelect.vue'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import LocationPicker from '../places/LocationPicker.vue'
 import BookingSegmentsEditor, {
   emptySegmentRow,
@@ -233,13 +232,13 @@ const { saving, save } = useFormDialog({
     :saveLabel="booking ? $t('common.actions.save') : $t('bookings.form.addBooking')"
     @save="save"
   >
-    <FormField :label="$t('bookings.form.type')">
+    <AuField :label="$t('bookings.form.type')">
       <AuSelect :items="typeOptions" v-model="type" />
-    </FormField>
+    </AuField>
 
     <!-- lo primero es el lugar, como en Sitios: la selección autorellena el título
          (los transportes llevan su ruta en los tramos, más abajo) -->
-    <FormField v-if="!isTransport" :label="$t('bookings.form.address')">
+    <AuField v-if="!isTransport" :label="$t('bookings.form.address')">
       <AuAutoComplete
         v-model="address"
         :suggestions="geoResults"
@@ -254,35 +253,35 @@ const { saving, save } = useFormDialog({
           <i class="pi pi-map-marker text-3xs" /> {{ lat.toFixed(5) }}, {{ lon.toFixed(5) }}
         </p>
       </template>
-    </FormField>
+    </AuField>
     <!-- el buscador no siempre da con el sitio exacto: un toque en el mapa
          fija el punto y la dirección se rellena con el lugar más cercano
          (se monta con el diálogo abierto, así Leaflet mide bien) -->
-    <FormField v-if="!isTransport && visible" :label="$t('bookings.form.pickOnMap')">
+    <AuField v-if="!isTransport && visible" :label="$t('bookings.form.pickOnMap')">
       <LocationPicker :lat="lat" :lon="lon" :fallbackCenter="fallbackCenter" @pick="onPick" />
       <template #hint>
         <p class="text-xs text-ink-faint">{{ $t('bookings.form.mapHint') }}</p>
       </template>
-    </FormField>
+    </AuField>
 
     <div class="grid grid-cols-2 gap-3">
-      <FormField :label="$t('bookings.form.title')" required>
+      <AuField :label="$t('bookings.form.title')" required>
         <AuInput v-model="title" :placeholder="$t('bookings.form.titlePlaceholder')" />
-      </FormField>
-      <FormField :label="$t('bookings.form.provider')">
+      </AuField>
+      <AuField :label="$t('bookings.form.provider')">
         <AuInput v-model="provider" :placeholder="$t('bookings.form.providerPlaceholder')" />
-      </FormField>
+      </AuField>
     </div>
     <!-- en vuelos el localizador es de la reserva entera; el número de cada
          vuelo va en su tramo -->
-    <FormField
+    <AuField
       :label="isFlight ? $t('bookings.form.bookingCode') : $t('bookings.form.confirmationCode')"
     >
       <AuInput
         v-model="confirmationCode"
         :placeholder="isFlight ? $t('bookings.form.bookingCodePlaceholder') : undefined"
       />
-    </FormField>
+    </AuField>
     <!-- transportes: ruta, fechas y horas por tramo (con sus escalas) -->
     <BookingSegmentsEditor
       v-if="isTransport"
@@ -301,16 +300,16 @@ const { saving, save } = useFormDialog({
         clearable
       />
       <div class="grid grid-cols-2 gap-3">
-        <FormField :label="dateLabels.startTime">
+        <AuField :label="dateLabels.startTime">
           <TimeField v-model="startTime" placeholder="—" />
-        </FormField>
-        <FormField :label="dateLabels.endTime">
+        </AuField>
+        <AuField :label="dateLabels.endTime">
           <TimeField v-model="endTime" placeholder="—" />
-        </FormField>
+        </AuField>
       </div>
     </template>
     <div class="grid grid-cols-2 gap-3">
-      <FormField :label="$t('bookings.form.cost')">
+      <AuField :label="$t('bookings.form.cost')">
         <AuNumberInput
           v-model="costAmount"
           :min-fraction-digits="0"
@@ -319,27 +318,27 @@ const { saving, save } = useFormDialog({
           :min="0"
           :placeholder="$t('bookings.form.costPlaceholder')"
         />
-      </FormField>
-      <FormField :label="$t('bookings.form.currency')">
+      </AuField>
+      <AuField :label="$t('bookings.form.currency')">
         <AuSelect
           :items="CURRENCIES.map((option) => ({ value: option, label: option }))"
           v-model="costCurrency"
           searchable
         />
-      </FormField>
+      </AuField>
       <div class="col-span-2">
-        <FormField :label="$t('bookings.form.paidBy')">
+        <AuField :label="$t('bookings.form.paidBy')">
           <PayerSelect v-model="paidById" :travelers="trip.travelers" />
           <template #hint>
             <p class="text-xs text-ink-faint">
               {{ $t('bookings.form.payerHint') }}
             </p>
           </template>
-        </FormField>
+        </AuField>
       </div>
     </div>
-    <FormField :label="$t('bookings.form.notes')">
+    <AuField :label="$t('bookings.form.notes')">
       <AuTextarea v-model="notes" rows="2" />
-    </FormField>
+    </AuField>
   </FormDialog>
 </template>

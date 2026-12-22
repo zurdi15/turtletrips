@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { AuInput, AuTextarea } from 'audhumla'
+import { AuField, AuInput, AuTextarea } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TripDatePicker from '../ui/TripDatePicker.vue'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import type { ChecklistItem } from '../../api/types'
 import { useChecklistStore } from '../../stores/checklist'
 import { useTripsStore } from '../../stores/trips'
@@ -53,10 +52,10 @@ const { saving, save } = useFormDialog<ChecklistItem>({
     width="md"
     @save="save"
   >
-    <FormField :label="$t('checklist.dialog.title')" required>
+    <AuField :label="$t('checklist.dialog.title')" required>
       <AuInput v-model="title" autofocus @keyup.enter="save" />
-    </FormField>
-    <FormField :label="$t('checklist.dialog.due')">
+    </AuField>
+    <AuField :label="$t('checklist.dialog.due')">
       <TripDatePicker
         v-model="due"
         :tripStart="trip?.start_date"
@@ -65,12 +64,12 @@ const { saving, save } = useFormDialog<ChecklistItem>({
         dateFormat="dd/mm/yy"
         showButtonBar
       />
-    </FormField>
-    <FormField :label="$t('checklist.dialog.url')">
+    </AuField>
+    <AuField :label="$t('checklist.dialog.url')">
       <AuInput v-model="url" type="url" placeholder="https://…" />
-    </FormField>
-    <FormField :label="$t('checklist.dialog.notes')">
+    </AuField>
+    <AuField :label="$t('checklist.dialog.notes')">
       <AuTextarea v-model="notes" rows="2" />
-    </FormField>
+    </AuField>
   </FormDialog>
 </template>

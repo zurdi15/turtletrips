@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { AuIconButton, AuInput, AuTooltip } from 'audhumla'
+import { AuIconButton, AuInput, AuStepper, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
-import QuantityStepper from '../ui/QuantityStepper.vue'
 import RowActions from '../ui/RowActions.vue'
 import PackingCategorySelect from './PackingCategorySelect.vue'
 import PackingQuantity from './PackingQuantity.vue'
@@ -53,7 +52,7 @@ function save() {
   >
     <template v-if="editing">
       <AuInput v-model="editName" size="sm" class="flex-1 min-w-32" @keyup.enter="save" />
-      <QuantityStepper v-model="editQuantity" :label="$t('packing.quantity')" size="small" />
+      <AuStepper v-model="editQuantity" :label="$t('packing.quantity')" :min="1" :max="99" size="compact" editable :precision="0" disable-at-limits class="w-32" />
       <PackingCategorySelect v-model="editCategory" size="small" class="w-36" />
       <AuInput v-model="editUrl" size="sm" placeholder="https://…" class="w-32" />
       <AuIconButton

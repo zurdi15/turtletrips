@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuTooltip } from 'audhumla'
+import { AuButton, AuCollapse, AuProgress, AuTooltip } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { TripSummary } from '../../api/types'
@@ -7,8 +7,6 @@ import type { ExpenseStats } from '../../utils/expenses'
 import { formatMoney } from '../../composables/useMoney'
 import { useAnimatedNumber } from '../../composables/useAnimatedNumber'
 import { useMediaQuery } from '../../composables/useMediaQuery'
-import CollapsePanel from '../ui/CollapsePanel.vue'
-import ProgressMeter from '../ui/ProgressMeter.vue'
 
 const props = defineProps<{
   stats: ExpenseStats
@@ -97,7 +95,7 @@ const extraCards = computed(() => [
           }}
         </p>
         <div v-if="budgetPct != null" class="mt-1.5">
-          <ProgressMeter :value="budgetPct" thresholds size="xs" />
+          <AuProgress :value="budgetPct" thresholds size="sm" />
           <p class="text-xs text-ink-faint mt-0.5">{{ $t('expenses.stats.budgetUsed', { pct: budgetPct }) }}</p>
         </div>
       </div>
@@ -125,7 +123,7 @@ const extraCards = computed(() => [
     </p>
 
     <template v-if="!isDesktop">
-      <CollapsePanel :open="showMore">
+      <AuCollapse :open="showMore">
         <div class="pt-1 pb-1">
           <div class="grid grid-cols-2 gap-3">
             <div v-for="card in extraCards" :key="card.key" class="bg-surface rounded-card border border-line p-3.5">
@@ -145,7 +143,7 @@ const extraCards = computed(() => [
             </span>
           </p>
         </div>
-      </CollapsePanel>
+      </AuCollapse>
       <AuButton
         variant="ghost"
         size="sm"

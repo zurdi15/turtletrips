@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuButton, AuPasswordInput } from 'audhumla'
+import { AuButton, AuField, AuPasswordInput } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import FormField from '../ui/FormField.vue'
 import { useNotify } from '../../composables/useNotify'
 import { useSessionStore } from '../../stores/session'
 import { validatePassword } from '../../utils/auth'
@@ -47,17 +46,17 @@ async function submit() {
     </p>
     <!-- el gestor de contraseñas necesita saber a qué cuenta pertenece la nueva -->
     <input type="text" autocomplete="username" :value="username" hidden readonly />
-    <FormField :label="t('auth.password.new')" required>
+    <AuField :label="t('auth.password.new')" required>
       <AuPasswordInput v-model="password" autocomplete="new-password" class="w-full" autofocus />
-    </FormField>
-    <FormField :label="t('auth.password.confirm')" required>
+    </AuField>
+    <AuField :label="t('auth.password.confirm')" required>
       <AuPasswordInput v-model="confirm" autocomplete="new-password" class="w-full" />
       <template #hint>
         <small v-if="passwordError" class="text-red-600">
           {{ t(`auth.password.${passwordError}`) }}
         </small>
       </template>
-    </FormField>
+    </AuField>
     <AuButton
       variant="primary"
       type="submit"

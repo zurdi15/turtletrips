@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuTooltip } from 'audhumla'
+import { AuButton, AuCollapse, AuIconButton, AuTooltip } from 'audhumla'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ClusterBtn from '../components/ui/ClusterBtn.vue'
 import PageHeader from '../components/ui/PageHeader.vue'
-import CollapsePanel from '../components/ui/CollapsePanel.vue'
-import FilterToggleButton from '../components/ui/FilterToggleButton.vue'
 import WorldAddBar from '../components/world/WorldAddBar.vue'
 import WorldFilterPanel from '../components/world/WorldFilterPanel.vue'
 import WorldMapPanel from '../components/world/WorldMapPanel.vue'
@@ -295,13 +293,22 @@ function bulkDelete() {
           <template #icon><i :class="sortDesc ? 'pi pi-sort-amount-down' : 'pi pi-sort-amount-up'" /></template>
         </AuIconButton>
       </AuTooltip>
-      <FilterToggleButton v-model="showFilters" :count="activeFilterCount" />
+      <AuButton
+        collapse-label
+        :pressed="showFilters"
+        :count="activeFilterCount || undefined"
+        @click="showFilters = !showFilters"
+      >
+        <template #icon><i class="pi pi-sliders-h" /></template>
+        {{ $t('common.actions.filters') }}
+      </AuButton>
     </WorldAddBar>
     <!-- vista y, plegados debajo, los filtros -->
     <div class="flex flex-col gap-3 mb-4">
       <ClusterBtn v-model="viewMode" :options="viewOptions" icon-only="mobile" block="mobile" :aria-label="t('world.view.label')" />
       <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->
-      <CollapsePanel :open="showFilters" class="-mt-3">
+      <div class="-mt-3">
+      <AuCollapse :open="showFilters">
         <div class="pt-3">
           <WorldFilterPanel
             :filters="filters"
@@ -313,7 +320,7 @@ function bulkDelete() {
             @update:countriesOnly="countriesOnly = $event"
           />
         </div>
-      </CollapsePanel>
+      </AuCollapse></div>
     </div>
 
     <WorldMapPanel

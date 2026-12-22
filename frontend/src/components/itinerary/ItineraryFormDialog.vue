@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { AuAutoComplete, AuInput, AuSelect, AuTextarea } from 'audhumla'
+import { AuAutoComplete, AuField, AuInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TimeField from '../ui/TimeField.vue'
 import DateRangePicker from '../DateRangePicker.vue'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import type { GeocodeResult, ItineraryItem, Place } from '../../api/types'
 import { useItineraryStore } from '../../stores/itinerary'
 import { useTripsStore } from '../../stores/trips'
@@ -178,7 +177,7 @@ const { saving, save } = useFormDialog({
     :saveLabel="item ? t('common.actions.save') : t('common.actions.add')"
     @save="save"
   >
-    <FormField :label="t('itinerary.form.place')">
+    <AuField :label="t('itinerary.form.place')">
       <AuAutoComplete
         v-model="placeText"
         :suggestions="placeSuggestions"
@@ -203,11 +202,11 @@ const { saving, save } = useFormDialog({
           {{ t('itinerary.form.placeHint') }}
         </p>
       </template>
-    </FormField>
-    <FormField :label="t('itinerary.form.title')" required>
+    </AuField>
+    <AuField :label="t('itinerary.form.title')" required>
       <AuInput v-model="title" :placeholder="t('itinerary.form.titlePlaceholder')" />
-    </FormField>
-    <FormField :label="t('itinerary.form.days')" required>
+    </AuField>
+    <AuField :label="t('itinerary.form.days')" required>
       <DateRangePicker
         v-model:start="day"
         v-model:end="endDay"
@@ -216,23 +215,23 @@ const { saving, save } = useFormDialog({
         :tripStart="trip?.start_date"
         :tripEnd="trip?.end_date"
       />
-    </FormField>
+    </AuField>
     <div class="grid grid-cols-2 gap-3">
-      <FormField :label="t('itinerary.form.startTime')">
+      <AuField :label="t('itinerary.form.startTime')">
         <TimeField v-model="startTime" />
-      </FormField>
-      <FormField :label="t('itinerary.form.endTime')">
+      </AuField>
+      <AuField :label="t('itinerary.form.endTime')">
         <TimeField v-model="endTime" />
-      </FormField>
+      </AuField>
     </div>
     <p class="text-xs text-ink-faint -mt-2">
       {{ t('itinerary.form.rangeHint') }}
     </p>
-    <FormField :label="t('itinerary.form.linkedBooking')">
+    <AuField :label="t('itinerary.form.linkedBooking')">
       <AuSelect :items="bookingOptions" v-model="bookingId" searchable />
-    </FormField>
-    <FormField :label="t('itinerary.form.notes')">
+    </AuField>
+    <AuField :label="t('itinerary.form.notes')">
       <AuTextarea v-model="notes" rows="2" />
-    </FormField>
+    </AuField>
   </FormDialog>
 </template>

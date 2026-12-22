@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuInput, AuMultiSelect, AuNumberInput, AuSelect } from 'audhumla'
+import { AuButton, AuField, AuIconButton, AuInput, AuMultiSelect, AuNumberInput, AuSelect } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DateRangePicker from '../DateRangePicker.vue'
 import MemberChip from '../MemberChip.vue'
 import CountrySelect from '../ui/CountrySelect.vue'
-import FormField from '../ui/FormField.vue'
 import ImageFramer from '../ui/ImageFramer.vue'
 import TravelerAvatar from '../ui/TravelerAvatar.vue'
 import type { Focus } from '../../utils/imageFocus'
@@ -186,17 +185,17 @@ defineExpose({ validate, submit })
 
 <template>
   <div class="flex flex-col gap-4">
-    <FormField :label="t('trips.form.name')" required>
+    <AuField :label="t('trips.form.name')" required>
       <AuInput v-model="name" :placeholder="t('trips.form.namePlaceholder')" :autofocus="autofocus" />
-    </FormField>
-    <FormField :label="t('trips.form.countries')">
+    </AuField>
+    <AuField :label="t('trips.form.countries')">
       <CountrySelect
         v-model="countries"
         multiple
         :placeholder="t('trips.form.countriesPlaceholder')"
       />
-    </FormField>
-    <FormField :label="t('trips.form.travelers')">
+    </AuField>
+    <AuField :label="t('trips.form.travelers')">
       <AuMultiSelect
         v-model="travelerIds"
         :items="travelersStore.items.map((trav) => ({ ...trav, value: trav.id, label: trav.name }))"
@@ -230,19 +229,19 @@ defineExpose({ validate, submit })
           {{ t('trips.form.travelersHint') }}
         </span>
       </template>
-    </FormField>
-    <FormField :label="t('trips.form.dates')">
+    </AuField>
+    <AuField :label="t('trips.form.dates')">
       <DateRangePicker v-model:start="startDate" v-model:end="endDate" clearable />
-    </FormField>
+    </AuField>
     <div class="grid grid-cols-2 gap-3">
-      <FormField :label="t('trips.form.baseCurrency')">
+      <AuField :label="t('trips.form.baseCurrency')">
         <AuSelect
           :items="CURRENCIES.map((option) => ({ value: option, label: option }))"
           v-model="baseCurrency"
           searchable
         />
-      </FormField>
-      <FormField :label="t('trips.form.secondaryCurrency')">
+      </AuField>
+      <AuField :label="t('trips.form.secondaryCurrency')">
         <AuSelect
           :items="secondaryOptions.map((option) => ({ value: option, label: option }))"
           v-model="secondaryCurrency"
@@ -252,9 +251,9 @@ defineExpose({ validate, submit })
         <template #hint>
           <p class="text-xs text-ink-faint">{{ t('trips.form.secondaryCurrencyHint') }}</p>
         </template>
-      </FormField>
+      </AuField>
     </div>
-    <FormField :label="t('trips.form.budget')">
+    <AuField :label="t('trips.form.budget')">
       <AuNumberInput
         v-model="budget"
         :currency="baseCurrency"
@@ -262,10 +261,10 @@ defineExpose({ validate, submit })
         :min="0"
         :placeholder="t('trips.form.budgetPlaceholder')"
       />
-    </FormField>
-    <FormField :label="t('trips.form.status')">
+    </AuField>
+    <AuField :label="t('trips.form.status')">
       <AuSelect :items="statusOptions" v-model="statusOverride" />
-    </FormField>
+    </AuField>
     <div v-if="trip" class="flex flex-col gap-1">
       <label class="text-sm font-medium">{{ t('trips.form.cover') }}</label>
       <div class="flex flex-wrap items-center gap-2">
@@ -350,13 +349,13 @@ defineExpose({ validate, submit })
         <p class="text-xs text-ink-faint">{{ t('trips.form.photoCredit') }}</p>
       </div>
     </div>
-    <FormField :label="t('trips.form.album')">
+    <AuField :label="t('trips.form.album')">
       <AuInput v-model="albumUrl" type="url" placeholder="https://photos.app.goo.gl/…" />
       <template #hint>
         <span class="text-xs text-ink-faint">
           {{ t('trips.form.albumHint') }}
         </span>
       </template>
-    </FormField>
+    </AuField>
   </div>
 </template>

@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuIconButton, AuTooltip } from 'audhumla'
+import { AuChip, AuIconButton, AuTooltip } from 'audhumla'
 import { computed, ref } from 'vue'
 import Popover from '../ui/AnchoredPopover.vue'
-import Pill from '../ui/Pill.vue'
 import ForecastChip from './ForecastChip.vue'
 import type { DayForecast } from '../../api/types'
 
@@ -58,24 +57,21 @@ const issuesPopover = ref<InstanceType<typeof Popover> | null>(null)
         aria-haspopup="true"
         @click="issuesPopover?.toggle($event)"
       >
-        <Pill color="warn" icon="mdi mdi-alert-outline">
+        <AuChip size="sm" tone="warning"><template #leading><i class="mdi mdi-alert-outline" /></template>
           {{ $t('itinerary.transfers.tight') }}
           <i class="pi pi-chevron-down text-3xs opacity-60" />
-        </Pill>
+        </AuChip>
       </button>
       <AuTooltip v-if="lodgingGap" :content="$t('trips.lodging.nightGapTooltip')" side="top">
-        <Pill color="warn" icon="mdi mdi-bed-empty">
+        <AuChip size="sm" tone="warning"><template #leading><i class="mdi mdi-bed-empty" /></template>
         {{ $t('trips.lodging.nightGap') }}
-      </Pill>
+      </AuChip>
       </AuTooltip>
       <!-- kilómetros y tiempo de los traslados del día (estimación) -->
       <AuTooltip v-if="transfers" :content="$t('itinerary.transfers.estimate')" side="top">
-        <Pill
-          icon="mdi mdi-map-marker-distance"
-          class="bg-surface!"
-        >
+        <AuChip size="sm" tone="neutral"><template #leading><i class="mdi mdi-map-marker-distance" /></template>
         <span class="tabular-nums">{{ transfers }}</span>
-      </Pill>
+      </AuChip>
       </AuTooltip>
     </div>
     <AuTooltip v-if="!readonly" :content="$t('itinerary.agenda.addToDay')" side="left">

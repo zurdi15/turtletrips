@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuInput, AuTooltip } from 'audhumla'
+import { AuButton, AuIconButton, AuInput, AuStepper, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import QuantityStepper from '../ui/QuantityStepper.vue'
 import PackingCategorySelect from './PackingCategorySelect.vue'
 
 export interface PackingAddPayload {
@@ -63,7 +62,7 @@ async function add() {
       {{ t('common.actions.add') }}
     </AuButton>
     <span class="basis-full sm:hidden" />
-    <QuantityStepper v-model="quantity" :label="t('packing.quantity')" size="small" class="shrink-0 sm:order-2" />
+    <AuStepper v-model="quantity" :label="t('packing.quantity')" :min="1" :max="99" size="compact" editable :precision="0" disable-at-limits class="w-32 shrink-0 sm:order-2" />
     <PackingCategorySelect v-model="category" class="flex-1 min-w-0 sm:order-3 sm:flex-none sm:w-44" />
     <AuTooltip :content="t('packing.addBar.linkTooltip')" side="top">
       <AuIconButton

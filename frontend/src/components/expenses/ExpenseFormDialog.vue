@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuAlert, AuAutoComplete, AuIconButton, AuInput, AuNumberInput, AuSelect, AuTooltip } from 'audhumla'
+import { AuAlert, AuAutoComplete, AuField, AuIconButton, AuInput, AuNumberInput, AuSelect, AuSwitch, AuTooltip } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TripDatePicker from '../ui/TripDatePicker.vue'
@@ -7,10 +7,8 @@ import AttachmentList from '../AttachmentList.vue'
 import ExpenseSplitEditor, { type SplitState } from '../ExpenseSplitEditor.vue'
 import PayerSelect from '../PayerSelect.vue'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import ClusterBtn from '../ui/ClusterBtn.vue'
 import UploadButton from '../ui/UploadButton.vue'
-import ToggleField from '../ui/ToggleField.vue'
 import { api } from '../../api/client'
 import type { Expense, Place, RateRead, Trip } from '../../api/types'
 import { CURRENCIES } from '../../constants'
@@ -238,22 +236,22 @@ const { saving, save } = useFormDialog({
     @save="save"
   >
     <div class="grid grid-cols-2 gap-3">
-      <FormField :label="$t('expenses.fields.date')" required>
+      <AuField :label="$t('expenses.fields.date')" required>
         <TripDatePicker
           v-model="day"
           :tripStart="trip.start_date"
           :tripEnd="trip.end_date"
         />
-      </FormField>
-      <FormField :label="$t('expenses.fields.category')">
+      </AuField>
+      <AuField :label="$t('expenses.fields.category')">
         <AuSelect :items="categoryOptions" v-model="category" />
-      </FormField>
+      </AuField>
     </div>
-    <FormField :label="$t('expenses.fields.description')" required>
+    <AuField :label="$t('expenses.fields.description')" required>
       <AuInput v-model="description" :placeholder="$t('expenses.form.descriptionPlaceholder')" autofocus />
-    </FormField>
+    </AuField>
     <div class="grid grid-cols-2 gap-3">
-      <FormField :label="$t('expenses.fields.amount')" required>
+      <AuField :label="$t('expenses.fields.amount')" required>
         <AuNumberInput
           v-model="amount"
           :min-fraction-digits="0"
@@ -261,8 +259,8 @@ const { saving, save } = useFormDialog({
           :locale="numberLocale"
           :min="0"
         />
-      </FormField>
-      <FormField :label="$t('expenses.fields.currency')">
+      </AuField>
+      <AuField :label="$t('expenses.fields.currency')">
         <ClusterBtn
           v-if="trip.secondary_currency"
           v-model="currencyPick"
@@ -275,7 +273,7 @@ const { saving, save } = useFormDialog({
           searchable
           :class="trip.secondary_currency ? 'mt-2' : ''"
         />
-      </FormField>
+      </AuField>
     </div>
 
     <div v-if="isForeign" class="rounded-lg bg-surface-soft border border-line p-3">
@@ -319,10 +317,10 @@ const { saving, save } = useFormDialog({
     <!-- en móvil cada uno en su línea: en dos columnas el select de pagador y
          el buscador de sitio se quedan sin sitio para su contenido -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <FormField :label="$t('expenses.fields.paidBy')">
+      <AuField :label="$t('expenses.fields.paidBy')">
         <PayerSelect v-model="paidById" :travelers="trip.travelers" />
-      </FormField>
-      <FormField :label="$t('expenses.fields.place')">
+      </AuField>
+      <AuField :label="$t('expenses.fields.place')">
         <AuAutoComplete
           v-model="placeText"
           :suggestions="placeSuggestions"
@@ -332,19 +330,18 @@ const { saving, save } = useFormDialog({
           @search="searchPlaces"
           @select="(place) => (placeValue = place)"
         />
-      </FormField>
+      </AuField>
     </div>
     <!-- pendiente de pago (reserva que se paga in situ): cuenta en el total
          y el presupuesto, pero no en los saldos hasta que alguien lo pague.
          Fuera de estadísticas (un vuelo): sí en presupuesto y saldos, pero no
          en las tarjetas ni en las gráficas -->
     <div class="flex flex-col gap-3">
-      <ToggleField v-model="paid" :label="$t('expenses.form.paid')" />
-      <ToggleField v-model="inStats" :label="$t('expenses.form.inStats')">
-        <template #hint>
-          <span class="block text-xs text-ink-faint">{{ $t('expenses.form.inStatsHint') }}</span>
-        </template>
-      </ToggleField>
+      <AuSwitch v-model="paid" class="text-sm">{{ $t('expenses.form.paid') }}</AuSwitch>
+      <AuSwitch v-model="inStats" class="text-sm">
+        {{ $t('expenses.form.inStats') }}
+        <span class="block text-xs text-ink-faint">{{ $t('expenses.form.inStatsHint') }}</span>
+      </AuSwitch>
     </div>
     <ExpenseSplitEditor
       v-if="paidById !== 'common'"
@@ -357,9 +354,9 @@ const { saving, save } = useFormDialog({
       <i class="pi pi-wallet mr-1" />{{ $t('expenses.form.commonNote') }}
     </p>
 
-    <FormField :label="$t('expenses.fields.notes')">
+    <AuField :label="$t('expenses.fields.notes')">
       <AuInput v-model="notes" :placeholder="$t('expenses.form.notesPlaceholder')" />
-    </FormField>
+    </AuField>
 
     <!-- recibo (foto o PDF): al editar gestiona los adjuntos del gasto; al
          crear se deja elegido y se sube nada más guardar -->

@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { AuButton, AuPasswordInput } from 'audhumla'
+import { AuButton, AuField, AuPasswordInput } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import FormField from '../ui/FormField.vue'
 import { useNotify } from '../../composables/useNotify'
 import { useSessionStore } from '../../stores/session'
 import { validatePassword } from '../../utils/auth'
@@ -43,20 +42,20 @@ async function submit() {
 
 <template>
   <form class="flex flex-col gap-4 max-w-sm" @submit.prevent="submit">
-    <FormField :label="t('auth.password.current')" required>
+    <AuField :label="t('auth.password.current')" required>
       <AuPasswordInput v-model="current" autocomplete="current-password" class="w-full" />
-    </FormField>
-    <FormField :label="t('auth.password.new')" required>
+    </AuField>
+    <AuField :label="t('auth.password.new')" required>
       <AuPasswordInput v-model="password" autocomplete="new-password" class="w-full" />
-    </FormField>
-    <FormField :label="t('auth.password.confirm')" required>
+    </AuField>
+    <AuField :label="t('auth.password.confirm')" required>
       <AuPasswordInput v-model="confirm" autocomplete="new-password" class="w-full" />
       <template #hint>
         <small v-if="passwordError" class="text-red-600">
           {{ t(`auth.password.${passwordError}`) }}
         </small>
       </template>
-    </FormField>
+    </AuField>
     <div>
       <AuButton
         variant="primary"

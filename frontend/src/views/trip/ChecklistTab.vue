@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { AuButton, AuCheckbox, AuTooltip } from 'audhumla'
+import { AuButton, AuCheckbox, AuProgress, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import EmptyState from '../../components/EmptyState.vue'
 import TabSkeleton from '../../components/TabSkeleton.vue'
-import ProgressMeter from '../../components/ui/ProgressMeter.vue'
 import RowActions from '../../components/ui/RowActions.vue'
 import ChecklistItemDialog from '../../components/checklist/ChecklistItemDialog.vue'
 import type { ChecklistItem, Trip } from '../../api/types'
@@ -60,7 +59,7 @@ const { showForm, editing, openNew, openEdit, removeItem } = useCrudView<Checkli
         {{ $t('checklist.newTask') }}
       </AuButton>
       <div v-if="!initialLoading && store.items.length" class="flex-1 min-w-0">
-        <ProgressMeter :value="progressPct" />
+        <AuProgress :value="progressPct" size="md" />
         <p class="text-xs text-ink-faint mt-1">
           {{ t('checklist.progress', { done: doneCount, total: store.items.length }) }}
         </p>

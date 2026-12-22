@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Pill from './ui/Pill.vue'
+import { AuChip } from 'audhumla'
 import TravelerAvatar from './ui/TravelerAvatar.vue'
 
 // Etiqueta de pagador compartida por los selects (form, filtros, edición en
@@ -16,7 +16,7 @@ defineProps<{
 </script>
 
 <template>
-  <Pill v-if="value === 'common'" color="warn" icon="pi pi-wallet">{{ label }}</Pill>
+  <AuChip size="sm" tone="warning" v-if="value === 'common'"><template #leading><i class="pi pi-wallet" /></template>{{ label }}</AuChip>
   <span v-else-if="typeof value === 'number'" class="inline-flex items-center gap-1.5">
     <!-- caja fija: el dot (8px) y la foto (16px) ocupan lo mismo, así las
          opciones no bailan según quién tenga avatar -->

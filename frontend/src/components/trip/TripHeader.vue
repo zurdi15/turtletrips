@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { AuIconButton, AuTooltip } from 'audhumla'
+import { AuIconButton, AuMedia, AuTooltip } from 'audhumla'
+import { focusStyle } from '../../utils/imageFocus'
 import StatusTag from '../StatusTag.vue'
 import MemberChip from '../MemberChip.vue'
 import SettledPill from './SettledPill.vue'
-import CoverImage from '../ui/CoverImage.vue'
 import type { Trip } from '../../api/types'
 import { formatDate } from '../../composables/useMoney'
 import { countryName, flagEmoji } from '../../countries'
@@ -18,12 +18,11 @@ defineProps<{ trip: Trip; bannerImage: string | null }>()
       v-if="bannerImage"
       class="relative h-44 sm:h-60 -mt-6 sm:mt-0 -mx-4 sm:mx-0 -mb-16 sm:-mb-20 overflow-hidden sm:rounded-t-2xl"
     >
-      <CoverImage
+      <AuMedia
         :src="bannerImage"
         class="absolute inset-0"
-        img-class="w-full h-full object-cover banner-fade-y"
-        :focus-x="trip.cover_url ? trip.cover_focus_x : null"
-        :focus-y="trip.cover_url ? trip.cover_focus_y : null"
+        image-class="w-full h-full object-cover banner-fade-y"
+        :image-style="{ objectPosition: focusStyle(trip.cover_url ? trip.cover_focus_x : null, trip.cover_url ? trip.cover_focus_y : null) }"
       />
     </div>
 

@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { AuButton, AuInput, AuSelect, AuTextarea } from 'audhumla'
+import { AuButton, AuField, AuInput, AuMedia, AuSelect, AuTextarea } from 'audhumla'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import CoverImage from '../ui/CoverImage.vue'
 import FormDialog from '../ui/FormDialog.vue'
-import FormField from '../ui/FormField.vue'
 import UploadButton from '../ui/UploadButton.vue'
 import type { TripLink } from '../../api/types'
 import { useLinksStore } from '../../stores/links'
@@ -161,13 +159,13 @@ async function removeImage() {
     width="md"
     @save="save"
   >
-    <FormField :label="$t('links.dialog.title')" required>
+    <AuField :label="$t('links.dialog.title')" required>
       <AuInput v-model="title" autofocus @keyup.enter="save" />
-    </FormField>
-    <FormField :label="$t('links.dialog.url')" required>
+    </AuField>
+    <AuField :label="$t('links.dialog.url')" required>
       <AuInput v-model="url" type="url" placeholder="https://…" @keyup.enter="save" />
-    </FormField>
-    <FormField :label="$t('links.dialog.group')">
+    </AuField>
+    <AuField :label="$t('links.dialog.group')">
       <AuSelect
         :items="groupOptions"
         v-model="groupId"
@@ -188,18 +186,18 @@ async function removeImage() {
         class="mt-1"
         @keyup.enter="save"
       />
-    </FormField>
-    <FormField :label="$t('links.dialog.notes')">
+    </AuField>
+    <AuField :label="$t('links.dialog.notes')">
       <AuTextarea v-model="notes" rows="2" />
-    </FormField>
+    </AuField>
 
     <div class="pt-3 border-t border-line-subtle flex flex-col gap-2">
       <p class="text-sm font-medium">{{ $t('links.dialog.image') }}</p>
-      <CoverImage
+      <AuMedia
         v-if="imageUrl || pendingPreview"
         :src="(pendingPreview ?? imageUrl)!"
         :alt="title"
-        imgClass="w-full h-full object-cover"
+        image-class="w-full h-full object-cover"
         class="w-full h-40 rounded-lg bg-surface-muted"
       />
       <p v-else class="text-xs text-ink-faint">{{ $t('links.dialog.imageHint') }}</p>
