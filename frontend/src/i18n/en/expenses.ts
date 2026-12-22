@@ -156,6 +156,7 @@ export default {
   },
   split: {
     title: 'Split:',
+    modeLabel: 'Split mode',
     summaryAllEqual: 'everyone, equal parts',
     summaryEqual: '{n} people, equal parts',
     summaryCustom: 'custom ({n} participants)',

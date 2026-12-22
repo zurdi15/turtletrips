@@ -31,6 +31,7 @@ export default {
     pending: 'Pendientes',
     all: 'Todos',
     visited: 'Visitados',
+    visitedLabel: 'Estado',
   },
   view: {
     label: 'Ver como',

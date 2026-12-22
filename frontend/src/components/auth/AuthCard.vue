@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { AuSegmented } from 'audhumla'
 import { computed, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ClusterBtn from '../ui/ClusterBtn.vue'
 import { applyVisitorLocale, setLocale, type AppLocale } from '../../i18n'
 import { useSessionStore } from '../../stores/session'
 
@@ -45,12 +45,12 @@ const languageOptions = [
     </div>
     <!-- con SSO como única entrada la pantalla es la misma que en el resto de
          apps: sin selector de idioma -->
-    <ClusterBtn
+    <AuSegmented
       v-if="session.passwordLogin"
       v-model="language"
-      :options="languageOptions"
-      size="small"
-      :aria-label="t('settings.language.title')"
+      :items="languageOptions"
+      size="sm"
+      :label="t('settings.language.title')"
     />
   </div>
 </template>

@@ -14,8 +14,8 @@ const { items, activeIndex, pendingTo } = useNavItems()
       class="relative mx-auto grid max-w-sm grid-flow-col auto-cols-fr items-stretch rounded-2xl border border-line bg-surface p-1.5 shadow-lift"
     >
       <!-- el verde viaja hasta la sección activa: como los segmentos son
-           iguales, se mueve por índice sin medir nada (igual que ClusterBtn;
-           el guion de la cabecera sí mide porque allí los anchos varían) -->
+           iguales, se mueve por índice sin medir nada (el guion de la
+           cabecera sí mide porque allí los anchos varían) -->
       <span
         v-if="activeIndex >= 0"
         aria-hidden="true"

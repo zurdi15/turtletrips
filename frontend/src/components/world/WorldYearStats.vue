@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { CalendarIcon, ChartColumnIcon, CompassIcon, GlobeIcon, WalletIcon } from '@lucide/vue'
-import { AuBarChart, AuChip, AuProgress } from 'audhumla'
+import { AuBarChart, AuChip, AuProgress, AuSegmented } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ClusterBtn from '../ui/ClusterBtn.vue'
 import EmptyState from '../EmptyState.vue'
 import TabSkeleton from '../TabSkeleton.vue'
 import { api } from '../../api/client'
@@ -156,7 +155,7 @@ const metricLabel = computed(() => metricOptions.value.find((o) => o.value === m
     </div>
     <!-- gráfico por métrica -->
     <div v-if="visibleYears.length" class="bg-surface rounded-card border border-line p-4 sm:p-5">
-      <ClusterBtn v-model="metric" :options="metricOptions" size="small" icon-only="mobile" block="mobile" :aria-label="t('world.years.metric')" class="mb-4" />
+      <AuSegmented v-model="metric" :items="metricOptions" size="sm" collapse-labels block="sm" :label="t('world.years.metric')" class="mb-4" />
       <AuBarChart :key="metric" v-bind="chartProps" :label="metricLabel" plot-class="h-52 sm:h-60" />
     </div>
 

@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { CalendarIcon, CompassIcon, FlagIcon, PlusIcon, SlidersHorizontalIcon } from '@lucide/vue'
-import { AuButton, AuCollapse, AuSpinner } from 'audhumla'
+import { AuButton, AuCollapse, AuSegmented, AuSpinner } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ClusterBtn from '../components/ui/ClusterBtn.vue'
 import TripFormDialog from '../components/trips/TripFormDialog.vue'
 import EmptyState from '../components/EmptyState.vue'
 import TripCard from '../components/trips/TripCard.vue'
@@ -114,7 +113,7 @@ function tripImage(trip: Trip): string | null {
             @click="showFilters = !showFilters" :icon="SlidersHorizontalIcon">
             {{ $t('common.actions.filters') }}
           </AuButton>
-          <ClusterBtn v-model="grouping" :options="groupingOptions" icon-only="mobile" :aria-label="t('trips.grouping.label')" />
+          <AuSegmented v-model="grouping" :items="groupingOptions" collapse-labels :label="t('trips.grouping.label')" />
           <AuButton
             variant="primary"
             class="ml-auto"

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { CircleXIcon, PaperclipIcon, RefreshCwIcon, WalletIcon } from '@lucide/vue'
-import { AuAlert, AuAutoComplete, AuField, AuIcon, AuIconButton, AuInput, AuNumberInput, AuSelect, AuSwitch, AuTooltip } from 'audhumla'
+import { AuAlert, AuAutoComplete, AuField, AuIcon, AuIconButton, AuInput, AuNumberInput, AuSegmented, AuSelect, AuSwitch, AuTooltip } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TripDatePicker from '../ui/TripDatePicker.vue'
@@ -8,7 +8,6 @@ import AttachmentList from '../AttachmentList.vue'
 import ExpenseSplitEditor, { type SplitState } from '../ExpenseSplitEditor.vue'
 import PayerSelect from '../PayerSelect.vue'
 import FormDialog from '../ui/FormDialog.vue'
-import ClusterBtn from '../ui/ClusterBtn.vue'
 import UploadButton from '../ui/UploadButton.vue'
 import { api } from '../../api/client'
 import type { Expense, Place, RateRead, Trip } from '../../api/types'
@@ -262,10 +261,11 @@ const { saving, save } = useFormDialog({
         />
       </AuField>
       <AuField :label="$t('expenses.fields.currency')">
-        <ClusterBtn
+        <AuSegmented
           v-if="trip.secondary_currency"
           v-model="currencyPick"
-          :options="currencyPickOptions"
+          :items="currencyPickOptions"
+          :label="$t('expenses.fields.currency')"
         />
         <AuSelect
           :items="CURRENCIES.map((option) => ({ value: option, label: option }))"

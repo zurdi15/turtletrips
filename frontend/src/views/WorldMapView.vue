@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { ArrowDownWideNarrowIcon, ArrowUpNarrowWideIcon, BuildingIcon, ChartColumnIcon, EarthIcon, HistoryIcon, ListIcon, MapIcon, MapPinIcon, SlidersHorizontalIcon, Trash2Icon, XIcon } from '@lucide/vue'
-import { AuButton, AuCollapse, AuIcon, AuIconButton, AuTooltip } from 'audhumla'
+import { AuButton, AuCollapse, AuIcon, AuIconButton, AuSegmented, AuTooltip } from 'audhumla'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ClusterBtn from '../components/ui/ClusterBtn.vue'
 import PageHeader from '../components/ui/PageHeader.vue'
 import WorldAddBar from '../components/world/WorldAddBar.vue'
 import WorldFilterPanel from '../components/world/WorldFilterPanel.vue'
@@ -302,7 +301,7 @@ function bulkDelete() {
     </WorldAddBar>
     <!-- vista y, plegados debajo, los filtros -->
     <div class="flex flex-col gap-3 mb-4">
-      <ClusterBtn v-model="viewMode" :options="viewOptions" icon-only="mobile" block="mobile" :aria-label="t('world.view.label')" />
+      <AuSegmented v-model="viewMode" :items="viewOptions" collapse-labels block="sm" :label="t('world.view.label')" />
       <!-- -mt-3 anula el gap del padre con el panel cerrado; el pt-3 interno lo repone animado -->
       <div class="-mt-3">
       <AuCollapse :open="showFilters">

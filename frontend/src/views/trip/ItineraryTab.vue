@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { ArrowDownRightIcon, BedIcon, CalendarIcon, CalendarPlusIcon, CalendarSyncIcon, EllipsisIcon, ListIcon, PlusIcon, TicketIcon, TramFrontIcon } from '@lucide/vue'
-import { AuButton, AuIcon, AuIconButton, AuMenu, type AuMenuEntry } from 'audhumla'
+import { AuButton, AuIcon, AuIconButton, AuMenu, AuSegmented, type AuMenuEntry } from 'audhumla'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ClusterBtn from '../../components/ui/ClusterBtn.vue'
 import draggable from 'vuedraggable'
 import ItineraryFormDialog from '../../components/itinerary/ItineraryFormDialog.vue'
 import CalendarSubscribeDialog from '../../components/itinerary/CalendarSubscribeDialog.vue'
@@ -274,16 +273,15 @@ function openNew(day?: string) {
         </template>
       </AuMenu>
         <span class="flex-1" />
-        <ClusterBtn v-model="view" :options="viewOptions" icon-only="mobile" :aria-label="t('itinerary.view.label')" />
+        <AuSegmented v-model="view" :items="viewOptions" collapse-labels :label="t('itinerary.view.label')" />
       </div>
       <div v-if="view === 'agenda'" class="flex items-center justify-end gap-2">
         <span class="text-xs text-ink-faint">{{ t('itinerary.transfers.label') }}</span>
-        <ClusterBtn
+        <AuSegmented
           v-model="transferMode"
-          :options="transferModeOptions"
-          size="small"
-          icon-only
-          :aria-label="t('itinerary.transfers.label')"
+          :items="transferModeOptions"
+          size="sm"
+          :label="t('itinerary.transfers.label')"
         />
       </div>
     </div>

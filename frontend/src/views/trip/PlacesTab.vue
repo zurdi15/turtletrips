@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { AsteriskIcon, CircleCheckIcon, ClockIcon, LayoutGridIcon, ListIcon, MapIcon, MapPinIcon, PlusIcon, SlidersHorizontalIcon } from '@lucide/vue'
-import { AuButton, AuCollapse, AuInput, AuSelect } from 'audhumla'
+import { AuButton, AuCollapse, AuInput, AuSegmented, AuSelect } from 'audhumla'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import ClusterBtn from '../../components/ui/ClusterBtn.vue'
 import PlaceMap from '../../components/PlaceMap.vue'
 import PlaceFormDialog from '../../components/places/PlaceFormDialog.vue'
 import PlaceCard from '../../components/places/PlaceCard.vue'
@@ -159,7 +158,7 @@ const {
           }}
         </span>
         <span class="flex-1" />
-        <ClusterBtn v-model="panel" :options="panelOptions" icon-only="mobile" :aria-label="t('places.view.label')" />
+        <AuSegmented v-model="panel" :items="panelOptions" collapse-labels :label="t('places.view.label')" />
         <AuButton
           collapse-label
           :pressed="showFilters"
@@ -178,7 +177,7 @@ const {
             class="flex-1 min-w-48"
           />
           <AuSelect :items="categoryOptions" v-model="filterCategory" class="flex-1 min-w-40 sm:max-w-56" />
-          <ClusterBtn v-model="filterVisited" :options="visitedOptions" block="mobile" class="sm:w-auto" />
+          <AuSegmented v-model="filterVisited" :items="visitedOptions" :label="t('places.filters.visitedLabel')" block="sm" />
         </div>
       </AuCollapse></div>
     </div>

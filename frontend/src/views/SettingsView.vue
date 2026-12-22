@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { DownloadIcon, MonitorIcon, MoonIcon, PlusIcon, SunIcon, UploadIcon } from '@lucide/vue'
-import { AuButton, AuInput } from 'audhumla'
+import { AuButton, AuInput, AuSegmented } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
-import ClusterBtn from '../components/ui/ClusterBtn.vue'
 import PageHeader from '../components/ui/PageHeader.vue'
 import EditableListItem from '../components/ui/EditableListItem.vue'
 import ColorSwatchPopover from '../components/ui/ColorSwatchPopover.vue'
@@ -168,11 +167,11 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
       <section class="bg-surface rounded-card border border-line divide-y divide-line-subtle">
         <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4">
           <h2 class="font-semibold text-ink">{{ t('settings.appearance.title') }}</h2>
-          <ClusterBtn v-model="theme" :options="themeOptions" icon-only="mobile" :aria-label="t('settings.appearance.title')" />
+          <AuSegmented v-model="theme" :items="themeOptions" collapse-labels :label="t('settings.appearance.title')" />
         </div>
         <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4">
           <h2 class="font-semibold text-ink">{{ t('settings.language.title') }}</h2>
-          <ClusterBtn v-model="language" :options="languageOptions" :aria-label="t('settings.language.title')" />
+          <AuSegmented v-model="language" :items="languageOptions" :label="t('settings.language.title')" />
         </div>
       </section>
 

@@ -38,17 +38,18 @@ export function useExpenseCharts(ctx: {
   const typeOptions = computed(() =>
     chartDim.value === 'day'
       ? ([
-          { value: 'bar', label: t('expenses.charts.type.bar'), icon: ChartColumnIcon },
-          { value: 'line', label: t('expenses.charts.type.line'), icon: ChartLineIcon },
+          { value: 'bar', label: t('expenses.charts.type.bar'), icon: ChartColumnIcon, iconOnly: true },
+          { value: 'line', label: t('expenses.charts.type.line'), icon: ChartLineIcon, iconOnly: true },
           {
             value: 'cumulative',
             label: t('expenses.charts.type.cumulative'),
             icon: ArrowUpRightIcon,
+            iconOnly: true,
           },
         ] as const).filter((o) => o.value === 'bar' || dayCount.value > 1)
       : ([
-          { value: 'pie', label: t('expenses.charts.type.pie'), icon: ChartPieIcon },
-          { value: 'bar', label: t('expenses.charts.type.bar'), icon: ChartColumnIcon },
+          { value: 'pie', label: t('expenses.charts.type.pie'), icon: ChartPieIcon, iconOnly: true },
+          { value: 'bar', label: t('expenses.charts.type.bar'), icon: ChartColumnIcon, iconOnly: true },
         ] as const),
   )
 

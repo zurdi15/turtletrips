@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { BanknoteIcon, EqualIcon, PercentIcon, UsersIcon } from '@lucide/vue'
-import { AuButton, AuCheckbox, AuIcon, AuNumberInput } from 'audhumla'
+import { AuButton, AuCheckbox, AuIcon, AuNumberInput, AuSegmented } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ClusterBtn from './ui/ClusterBtn.vue'
 import type { SplitMode, Traveler } from '../api/types'
 import { equalSplit, splitRemaining, sumValues } from '../composables/useSplit'
 import { formatMoney } from '../composables/useMoney'
@@ -152,7 +151,7 @@ function fmt(v: number): string {
     </p>
 
     <div v-if="expanded" class="mt-3 flex flex-col gap-3">
-      <ClusterBtn v-model="mode" :options="modeOptions" size="small" block="mobile" />
+      <AuSegmented v-model="mode" :items="modeOptions" :label="t('expenses.split.modeLabel')" size="sm" block="sm" />
       <div class="flex flex-col gap-1.5">
         <div v-for="t in travelers" :key="t.id" class="flex items-center gap-2.5">
           <AuCheckbox :modelValue="isChecked(t.id)" :id="`split-${t.id}`" @update:modelValue="toggle(t.id)" />

@@ -48,6 +48,7 @@ export function useDayInsights(input: {
       value: mode,
       label: t(TRANSFER_MODE_KEYS[mode]),
       icon: TRANSFER_MODE_ICONS[mode],
+      iconOnly: true,
     })),
   )
 

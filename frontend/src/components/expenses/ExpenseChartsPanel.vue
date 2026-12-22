@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { AuBarChart, AuDonutChart, AuTimeSeries } from 'audhumla'
-import ClusterBtn from '../ui/ClusterBtn.vue'
+import { AuBarChart, AuDonutChart, AuSegmented, AuTimeSeries } from 'audhumla'
 import type { Expense, Trip } from '../../api/types'
 import { useExpenseCharts } from '../../composables/useExpenseCharts'
 import { formatMoney } from '../../composables/useMoney'
@@ -44,17 +43,17 @@ const chartLabel = computed(() => dimOptions.value.find((o) => o.value === chart
 <template>
   <div class="bg-surface rounded-card border border-line p-4 sm:p-5">
     <div class="flex items-center gap-2 mb-4">
-      <ClusterBtn
+      <AuSegmented
         v-model="chartDim"
-        :options="dimOptions"
-        size="small"
-        icon-only="mobile"
-        block="mobile"
-        :aria-label="$t('expenses.charts.groupBy')"
+        :items="dimOptions"
+        size="sm"
+        collapse-labels
+        block="sm"
+        :label="$t('expenses.charts.groupBy')"
         class="max-sm:flex-1"
       />
       <span class="hidden sm:block flex-1" />
-      <ClusterBtn v-model="chartType" :options="typeOptions" size="small" iconOnly :aria-label="$t('expenses.charts.typeLabel')" />
+      <AuSegmented v-model="chartType" :items="typeOptions" size="sm" :label="$t('expenses.charts.typeLabel')" />
     </div>
     <p v-if="!chartSeries.length" class="text-sm text-ink-faint text-center py-10">
       {{ $t('expenses.charts.empty') }}

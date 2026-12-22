@@ -156,6 +156,7 @@ export default {
   },
   split: {
     title: 'Reparto:',
+    modeLabel: 'Modo de reparto',
     summaryAllEqual: 'entre todos a partes iguales',
     summaryEqual: 'entre {n} a partes iguales',
     summaryCustom: 'personalizado ({n} participantes)',

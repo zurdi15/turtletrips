@@ -27,8 +27,8 @@ onMounted(async () => {
 })
 
 // --- guion viajero bajo la sección activa ---
-// A diferencia de la pill de ClusterBtn (segmentos iguales, se mueve por
-// índice), aquí los ítems tienen anchos variables: se mide el centro del
+// A diferencia de la pill de la barra inferior (segmentos iguales, se mueve
+// por índice), aquí los ítems tienen anchos variables: se mide el centro del
 // activo y el guion VIAJA hasta él con el muelle del sistema.
 
 const itemEls: (HTMLElement | null)[] = []

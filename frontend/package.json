@@ -21,7 +21,7 @@
     "@fullcalendar/vue3": "^6.1.15",
     "@lucide/vue": "^1.95.0",
     "@vue-leaflet/vue-leaflet": "^0.10.1",
-    "audhumla": "^0.36.0",
+    "audhumla": "^0.37.1",
     "leaflet": "^1.9.4",
     "pinia": "^3.0.1",
     "uplot": "^1.6.32",

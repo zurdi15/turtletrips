@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { ArrowLeftRightIcon, ChartPieIcon, EllipsisIcon, FileInputIcon, FileOutputIcon, PlusIcon, SlidersHorizontalIcon, TableIcon, UsersIcon, WalletIcon } from '@lucide/vue'
-import { AuButton, AuCollapse, AuIcon, AuIconButton, AuMenu, AuSelect, type AuMenuEntry } from 'audhumla'
+import { AuButton, AuCollapse, AuIcon, AuIconButton, AuMenu, AuSegmented, AuSelect, type AuMenuEntry } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import ClusterBtn from '../../components/ui/ClusterBtn.vue'
 import ExpenseFormDialog from '../../components/expenses/ExpenseFormDialog.vue'
 import ExpenseImportDialog from '../../components/expenses/ExpenseImportDialog.vue'
 import EmptyState from '../../components/EmptyState.vue'
@@ -288,7 +287,7 @@ const {
         </template>
       </AuMenu>
       <span class="flex-1" />
-      <ClusterBtn v-model="viewMode" :options="viewOptions" icon-only="mobile" :aria-label="$t('expenses.view.label')" />
+      <AuSegmented v-model="viewMode" :items="viewOptions" collapse-labels :label="$t('expenses.view.label')" />
       <div v-if="viewMode !== 'balances'" class="basis-full flex items-center gap-2">
         <AuButton
           collapse-label
