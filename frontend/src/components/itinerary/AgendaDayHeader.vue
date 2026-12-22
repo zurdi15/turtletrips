@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { AuChip, AuIconButton, AuTooltip } from 'audhumla'
-import { computed, ref } from 'vue'
-import Popover from '../ui/AnchoredPopover.vue'
+import { AuChip, AuIconButton, AuPopover, AuTooltip } from 'audhumla'
+import { computed } from 'vue'
 import ForecastChip from './ForecastChip.vue'
 import type { DayForecast } from '../../api/types'
 
@@ -29,7 +28,6 @@ const hasInfo = computed(
 )
 
 // los motivos del "día apretado" en un popover: un tooltip no se abre en táctil
-const issuesPopover = ref<InstanceType<typeof Popover> | null>(null)
 </script>
 
 <template>
@@ -49,19 +47,26 @@ const issuesPopover = ref<InstanceType<typeof Popover> | null>(null)
       <AuTooltip v-if="forecast" :content="$t('itinerary.agenda.forecastTooltip')" side="top">
         <ForecastChip :forecast="forecast" class="text-ink-muted" />
       </AuTooltip>
-      <button
-        v-if="issues.length"
-        type="button"
-        class="cursor-pointer"
-        :aria-label="$t('itinerary.transfers.tight')"
-        aria-haspopup="true"
-        @click="issuesPopover?.toggle($event)"
-      >
-        <AuChip size="sm" tone="warning"><template #leading><i class="mdi mdi-alert-outline" /></template>
-          {{ $t('itinerary.transfers.tight') }}
-          <i class="pi pi-chevron-down text-3xs opacity-60" />
-        </AuChip>
-      </button>
+      <AuPopover v-if="issues.length" :label="$t('itinerary.transfers.tight')" class="w-auto">
+        <template #trigger>
+          <button
+            type="button"
+            class="cursor-pointer"
+            :aria-label="$t('itinerary.transfers.tight')"
+          >
+            <AuChip size="sm" tone="warning"><template #leading><i class="mdi mdi-alert-outline" /></template>
+              {{ $t('itinerary.transfers.tight') }}
+              <i class="pi pi-chevron-down text-3xs opacity-60" />
+            </AuChip>
+          </button>
+        </template>
+        <ul class="flex flex-col gap-2 max-w-xs text-sm text-ink-secondary">
+          <li v-for="issue in issues" :key="issue" class="flex items-start gap-2">
+            <i class="mdi mdi-alert-outline text-warn-strong mt-0.5" />
+            {{ $t(`itinerary.transfers.issues.${issue}`) }}
+          </li>
+        </ul>
+      </AuPopover>
       <AuTooltip v-if="lodgingGap" :content="$t('trips.lodging.nightGapTooltip')" side="top">
         <AuChip size="sm" tone="warning"><template #leading><i class="mdi mdi-bed-empty" /></template>
         {{ $t('trips.lodging.nightGap') }}
@@ -85,13 +90,5 @@ const issuesPopover = ref<InstanceType<typeof Popover> | null>(null)
       <template #icon><i class="pi pi-plus" /></template>
     </AuIconButton>
     </AuTooltip>
-    <Popover ref="issuesPopover">
-      <ul class="flex flex-col gap-2 max-w-xs text-sm text-ink-secondary">
-        <li v-for="issue in issues" :key="issue" class="flex items-start gap-2">
-          <i class="mdi mdi-alert-outline text-warn-strong mt-0.5" />
-          {{ $t(`itinerary.transfers.issues.${issue}`) }}
-        </li>
-      </ul>
-    </Popover>
   </div>
 </template>

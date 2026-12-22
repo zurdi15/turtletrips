@@ -18,6 +18,7 @@ export default {
     download: 'Download',
     more: 'More actions',
     changeColor: 'Change color',
+    colorSwatch: 'Color {n}',
     backToTop: 'Back to top',
   },
   nav: {

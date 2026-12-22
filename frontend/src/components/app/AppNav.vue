@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { AuMenu, type AuMenuEntry } from 'audhumla'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import Popover from '../ui/AnchoredPopover.vue'
+import { fontIcon } from '../../utils/fontIcon'
 import BrandMark from '../BrandMark.vue'
 import TravelerAvatar from '../ui/TravelerAvatar.vue'
 import { useMediaQuery } from '../../composables/useMediaQuery'
@@ -88,24 +89,21 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 
 // --- menú de usuario ---
 
-const menu = ref<InstanceType<typeof Popover> | null>(null)
-
-const menuItems = computed(() => [
-  { to: '/profile', label: t('common.userMenu.profile'), icon: 'pi pi-user' },
+// menú de usuario: AuMenu (desplegable con ratón, hoja de acciones en táctil);
+// el nombre del viajero lo titula y el usuario va como cabecera
+const menuItems = computed<AuMenuEntry[]>(() => [
+  { type: 'label', label: session.me?.user.username ?? '' },
+  { label: t('common.userMenu.profile'), icon: fontIcon('pi pi-user'), onSelect: () => router.push('/profile') },
   // el panel de administración (usuarios, viajeros, familias): solo admin
   ...(session.isAdmin
-    ? [{ to: '/admin', label: t('common.userMenu.admin'), icon: 'pi pi-shield' }]
+    ? [{ label: t('common.userMenu.admin'), icon: fontIcon('pi pi-shield'), onSelect: () => router.push('/admin') }]
     : []),
-  { to: '/settings', label: t('common.userMenu.settings'), icon: 'pi pi-cog' },
+  { label: t('common.userMenu.settings'), icon: fontIcon('pi pi-cog'), onSelect: () => router.push('/settings') },
+  { type: 'separator' },
+  { label: t('common.userMenu.logout'), icon: fontIcon('pi pi-sign-out'), onSelect: logout },
 ])
 
-function go(to: string) {
-  menu.value?.hide()
-  router.push(to)
-}
-
 async function logout() {
-  menu.value?.hide()
   if (!(await session.logout())) router.push({ name: 'login' })
 }
 </script>
@@ -156,51 +154,24 @@ async function logout() {
         </Transition>
       </nav>
       <span class="flex-1" />
-      <button
-        v-if="session.me"
-        type="button"
-        class="rounded-full transition-shadow hover:shadow-lift shrink-0"
-        :title="session.me.user.username"
-        @click="menu?.toggle($event)"
-      >
-        <TravelerAvatar
-          :name="session.me.traveler.name"
-          :color="session.me.traveler.color"
-          :avatar-url="session.me.traveler.avatar_url"
-          :focus-x="session.me.traveler.avatar_focus_x"
-          :focus-y="session.me.traveler.avatar_focus_y"
-          size="md"
-        />
-      </button>
-      <Popover ref="menu">
-        <!-- cascada de entradas al abrir el menú -->
-        <div class="tt-stagger flex flex-col min-w-44">
-          <div class="px-3 py-2 border-b border-line-subtle">
-            <div class="text-sm font-semibold text-ink-strong">{{ session.me?.traveler.name }}</div>
-            <div class="text-2xs text-ink-muted">{{ session.me?.user.username }}</div>
-          </div>
+      <AuMenu v-if="session.me" :items="menuItems" :title="session.me.traveler.name">
+        <template #trigger>
           <button
-            v-for="item in menuItems"
-            :key="item.to"
             type="button"
-            class="flex items-center gap-2 px-3 py-2 text-sm text-left rounded-lg text-ink-secondary hover:bg-surface-hover hover:text-ink transition-colors"
-            @click="go(item.to)"
+            class="rounded-full transition-shadow hover:shadow-lift shrink-0"
+            :aria-label="session.me.traveler.name"
           >
-            <i :class="item.icon" class="text-sm" />
-            {{ item.label }}
+            <TravelerAvatar
+              :name="session.me.traveler.name"
+              :color="session.me.traveler.color"
+              :avatar-url="session.me.traveler.avatar_url"
+              :focus-x="session.me.traveler.avatar_focus_x"
+              :focus-y="session.me.traveler.avatar_focus_y"
+              size="md"
+            />
           </button>
-          <div class="border-t border-line-subtle mt-1 pt-1">
-            <button
-              type="button"
-              class="w-full flex items-center gap-2 px-3 py-2 text-sm text-left rounded-lg text-ink-secondary hover:bg-surface-hover hover:text-ink transition-colors"
-              @click="logout"
-            >
-              <i class="pi pi-sign-out text-sm" />
-              {{ t('common.userMenu.logout') }}
-            </button>
-          </div>
-        </div>
-      </Popover>
+        </template>
+      </AuMenu>
     </div>
   </header>
 </template>

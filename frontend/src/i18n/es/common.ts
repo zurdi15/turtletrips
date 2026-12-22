@@ -19,6 +19,7 @@ export default {
     download: 'Descargar',
     more: 'Más acciones',
     changeColor: 'Cambiar color',
+    colorSwatch: 'Color {n}',
     backToTop: 'Volver arriba',
   },
   // navegación principal (AppNav)
