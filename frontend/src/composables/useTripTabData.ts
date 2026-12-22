@@ -11,11 +11,17 @@ interface TripTabDataOptions {
 
 /**
  * Preámbulo de datos común a todas las pestañas de un viaje: cargar al
- * montarse y recargar si cambia el viaje (misma vista, otro trip.id).
+ * entrar y recargar si cambia el viaje (misma vista, otro trip.id).
+ *
+ * La carga arranca en el setup, no en onMounted: así `loading` ya es true en
+ * el primer render y sale el skeleton. Desde onMounted se pintaba antes la
+ * pestaña vacía, y en el Resumen eso montaba un mapa que se tiraba al
+ * instante ("Map container not found").
  */
 export function useTripTabData(trip: () => Trip, opts: TripTabDataOptions): void {
+  const firstLoad = opts.load(trip().id)
   onMounted(async () => {
-    await opts.load(trip().id)
+    await firstLoad
     await opts.afterFirstLoad?.()
   })
   watch(
