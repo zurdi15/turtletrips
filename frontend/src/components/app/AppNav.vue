@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { LogOutIcon, SettingsIcon, ShieldIcon, UserIcon } from '@lucide/vue'
-import { AuIcon, AuMenu, type AuMenuEntry } from 'audhumla'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { AuMenu, AuTopNav, type AuMenuEntry } from 'audhumla'
+import { computed } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import BrandMark from '../BrandMark.vue'
 import TravelerAvatar from '../ui/TravelerAvatar.vue'
@@ -11,54 +11,14 @@ import { useNavItems } from '../../composables/useNavItems'
 import { useSessionStore } from '../../stores/session'
 
 const router = useRouter()
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const session = useSessionStore()
 
 // en móvil las secciones se van a la barra flotante inferior (AppBottomNav):
 // aquí solo quedan el logo y el menú de usuario
 const isDesktop = useMediaQuery('(min-width: 640px)')
 
-const { items: navItems, activeIndex, pendingTo } = useNavItems()
-
-onMounted(async () => {
-  await nextTick()
-  placeDash(true)
-  window.addEventListener('resize', onResize)
-})
-
-// --- guion viajero bajo la sección activa ---
-// A diferencia de la pill de la barra inferior (segmentos iguales, se mueve
-// por índice), aquí los ítems tienen anchos variables: se mide el centro del
-// activo y el guion VIAJA hasta él con el muelle del sistema.
-
-const itemEls: (HTMLElement | null)[] = []
-function setItemEl(comp: unknown, index: number) {
-  itemEls[index] = (comp as { $el?: HTMLElement } | null)?.$el ?? null
-}
-
-const dashX = ref<number | null>(null)
-const dashSnap = ref(false)
-
-function placeDash(snap = false) {
-  const el = itemEls[activeIndex.value]
-  if (!el) {
-    dashX.value = null
-    return
-  }
-  // al (re)aparecer o recolocarse por resize/idioma no debe "volar": snap
-  if (snap || dashX.value === null) {
-    dashSnap.value = true
-    requestAnimationFrame(() => requestAnimationFrame(() => (dashSnap.value = false)))
-  }
-  dashX.value = el.offsetLeft + el.offsetWidth / 2
-}
-
-watch(activeIndex, () => nextTick(() => placeDash()))
-watch(locale, () => nextTick(() => placeDash(true)))
-function onResize() {
-  placeDash(true)
-}
-onBeforeUnmount(() => window.removeEventListener('resize', onResize))
+const { items: navItems, active, pendingTo } = useNavItems()
 
 // --- menú de usuario ---
 
@@ -92,34 +52,15 @@ async function logout() {
           >turtle<span class="text-emerald-500">trips</span></span
         >
       </router-link>
-      <nav v-if="isDesktop" class="absolute left-1/2 -translate-x-1/2">
-        <div class="relative flex items-center gap-1">
-          <router-link
-            v-for="(item, index) in navItems"
-            :key="item.to"
-            :ref="(comp) => setItemEl(comp, index)"
-            :to="item.to"
-            class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-sm font-medium no-underline transition-colors whitespace-nowrap"
-            :class="
-              index === activeIndex
-                ? 'text-ink-strong'
-                : 'text-ink-muted hover:text-ink hover:bg-surface-hover'
-            "
-            @click="pendingTo = item.to"
-          >
-            <AuIcon :icon="item.icon" class="mr-1.5" />
-            <span>{{ item.label }}</span>
-          </router-link>
-          <!-- el guion viaja hasta el centro del ítem activo (translateX -50% lo centra) -->
-          <span
-            v-show="activeIndex >= 0 && dashX !== null"
-            class="tt-nav-dash absolute -bottom-1 left-0 h-0.5 w-8 rounded-full bg-primary"
-            :class="dashSnap ? 'tt-nav-dash-snap' : ''"
-            :style="{ transform: `translateX(calc(${dashX ?? 0}px - 50%))` }"
-            aria-hidden="true"
-          />
-        </div>
-      </nav>
+      <!-- el guion bajo la sección activa viaja de una a otra -->
+      <AuTopNav
+        v-if="isDesktop"
+        class="absolute left-1/2 -translate-x-1/2"
+        :items="navItems"
+        :active="active"
+        :as="RouterLink"
+        @select="(to) => (pendingTo = to)"
+      />
       <span class="flex-1" />
       <AuMenu v-if="session.me" :items="menuItems" :title="session.me.traveler.name">
         <template #trigger>
@@ -142,13 +83,3 @@ async function logout() {
     </div>
   </header>
 </template>
-
-<style scoped>
-/* reduced-motion lo cubre el guard global de style.css */
-.tt-nav-dash {
-  transition: transform var(--tt-dur-300) var(--tt-ease-bounce);
-}
-.tt-nav-dash-snap {
-  transition: none;
-}
-</style>
