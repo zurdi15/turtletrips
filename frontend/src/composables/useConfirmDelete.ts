@@ -1,6 +1,7 @@
+import { TriangleAlertIcon } from '@lucide/vue'
 import { confirm } from 'audhumla'
+import type { Component } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { fontIcon } from '../utils/fontIcon'
 
 interface ConfirmActionOptions {
   message: string
@@ -8,8 +9,8 @@ interface ConfirmActionOptions {
   /** por defecto "Eliminar" con tono danger */
   acceptLabel?: string
   acceptSeverity?: 'danger' | undefined
-  /** clases de icono de fuente (`pi pi-sync`); por defecto el triángulo de aviso */
-  icon?: string
+  /** icono Lucide; por defecto el triángulo de aviso */
+  icon?: Component
   accept: () => void | Promise<void>
 }
 
@@ -29,7 +30,7 @@ export function useConfirmDelete() {
       confirmLabel: acceptLabel,
       cancelLabel: t('common.actions.cancel'),
       tone,
-      icon: fontIcon(opts.icon ?? 'pi pi-exclamation-triangle'),
+      icon: opts.icon ?? TriangleAlertIcon,
     })
     if (confirmed) await opts.accept()
   }

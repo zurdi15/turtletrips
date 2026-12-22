@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { DownloadIcon, MonitorIcon, MoonIcon, PlusIcon, SunIcon, UploadIcon } from '@lucide/vue'
 import { AuButton, AuInput } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import ClusterBtn from '../components/ui/ClusterBtn.vue'
@@ -59,9 +60,9 @@ const theme = computed<ThemePref>({
 const themeOptions = computed(
   () =>
     [
-      { value: 'light', label: t('settings.appearance.light'), icon: 'pi pi-sun' },
-      { value: 'dark', label: t('settings.appearance.dark'), icon: 'pi pi-moon' },
-      { value: 'system', label: t('settings.appearance.system'), icon: 'pi pi-desktop' },
+      { value: 'light', label: t('settings.appearance.light'), icon: SunIcon },
+      { value: 'dark', label: t('settings.appearance.dark'), icon: MoonIcon },
+      { value: 'system', label: t('settings.appearance.system'), icon: MonitorIcon },
     ] as const,
 )
 
@@ -204,9 +205,7 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
           <AuButton
             collapse-label
             variant="primary" class="shrink-0"
-            @click="addCategory(section.kind)"
-          >
-            <template #icon><i class="pi pi-plus" /></template>
+            @click="addCategory(section.kind)" :icon="PlusIcon">
       {{ t('common.actions.add') }}
     </AuButton>
         </div>
@@ -222,14 +221,12 @@ const sections = computed<{ kind: 'expense' | 'packing'; title: string; hint: st
               as="a"
               :href="backupExportUrl"
               download
-              variant="secondary"
-            >
-              <template #icon><i class="pi pi-download" /></template>
+              variant="secondary" :icon="DownloadIcon">
               {{ t('settings.backup.download') }}
             </AuButton>
           <UploadButton
             :label="t('settings.backup.restore')"
-            icon="pi pi-upload"
+            :icon="UploadIcon"
             severity="danger"
             outlined
             accept=".zip,application/zip"

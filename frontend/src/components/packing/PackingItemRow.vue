@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuCheckbox, AuTooltip } from 'audhumla'
+import { MenuIcon, ShoppingCartIcon } from '@lucide/vue'
+import { AuCheckbox, AuIcon, AuTooltip } from 'audhumla'
 import RowActions from '../ui/RowActions.vue'
 import PackingQuantity from './PackingQuantity.vue'
 import type { PackingItem } from '../../api/types'
@@ -20,9 +21,7 @@ defineEmits<{ toggle: []; edit: []; remove: [] }>()
     class="flex items-center gap-3 px-4 py-2 border-b border-line-faint last:border-b-0 hover:bg-surface-hover group/item"
   >
     <AuTooltip v-if="reorderable" :content="$t('packing.dragHint')" side="top">
-      <i
-        class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0"
-      />
+      <AuIcon :icon="MenuIcon" class="text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0" />
     </AuTooltip>
     <AuCheckbox :modelValue="item.checked" :disabled="!editable" @update:modelValue="$emit('toggle')" />
     <span
@@ -39,7 +38,7 @@ defineEmits<{ toggle: []; edit: []; remove: [] }>()
           class="ml-1 text-info hover:underline text-xs"
           @click.stop
         >
-        <i class="pi pi-shopping-cart" />
+        <AuIcon :icon="ShoppingCartIcon" />
       </a>
       </AuTooltip>
     </span>

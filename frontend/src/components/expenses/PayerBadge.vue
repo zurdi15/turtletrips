@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuChip, AuTooltip } from 'audhumla'
+import { ClockIcon, WalletIcon } from '@lucide/vue'
+import { AuChip, AuIcon, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import MemberChip from '../MemberChip.vue'
 import type { Expense, Traveler } from '../../api/types'
@@ -18,12 +19,12 @@ const member = computed(() =>
 
 <template>
   <AuTooltip v-if="!expense.paid" :content="$t('expenses.table.pendingTooltip')" side="top">
-    <AuChip size="sm" tone="warning"><template #leading><i class="pi pi-clock" /></template>
+    <AuChip size="sm" tone="warning"><template #leading><AuIcon :icon="ClockIcon" /></template>
     {{ $t('expenses.table.pendingPill') }}
   </AuChip>
   </AuTooltip>
   <AuTooltip v-if="expense.paid_by_common" :content="$t('expenses.table.commonTooltip')" side="top">
-    <AuChip size="sm" tone="warning"><template #leading><i class="pi pi-wallet" /></template>
+    <AuChip size="sm" tone="warning"><template #leading><AuIcon :icon="WalletIcon" /></template>
     {{ $t('expenses.table.commonPill') }}
   </AuChip>
   </AuTooltip>

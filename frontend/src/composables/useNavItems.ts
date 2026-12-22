@@ -1,11 +1,12 @@
-import { computed, ref, watch } from 'vue'
+import { BriefcaseIcon, CompassIcon, GlobeIcon, UsersIcon } from '@lucide/vue'
+import { computed, ref, watch, type Component } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
 export interface NavItem {
   to: string
   label: string
-  icon: string
+  icon: Component
   match: (path: string) => boolean
 }
 
@@ -21,12 +22,12 @@ export function useNavItems() {
   const items = computed<NavItem[]>(() => [
     // solo la lista: dentro del detalle de un viaje (/trips/:id) ninguna
     // sección de la nav queda marcada como activa
-    { to: '/', label: t('common.nav.trips'), icon: 'pi pi-compass', match: (p) => p === '/' },
-    { to: '/map', label: t('common.nav.map'), icon: 'pi pi-globe', match: (p) => p.startsWith('/map') },
+    { to: '/', label: t('common.nav.trips'), icon: CompassIcon, match: (p) => p === '/' },
+    { to: '/map', label: t('common.nav.map'), icon: GlobeIcon, match: (p) => p.startsWith('/map') },
     {
       to: '/packing',
       label: t('common.nav.packing'),
-      icon: 'pi pi-briefcase',
+      icon: BriefcaseIcon,
       match: (p) => p.startsWith('/packing'),
     },
     // tu familia y los permisos que le das (el panel de administración vive
@@ -34,7 +35,7 @@ export function useNavItems() {
     {
       to: '/family',
       label: t('common.nav.family'),
-      icon: 'pi pi-users',
+      icon: UsersIcon,
       match: (p) => p.startsWith('/family'),
     },
   ])

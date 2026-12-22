@@ -1,3 +1,4 @@
+import { ArrowUpRightIcon, CalendarIcon, ChartColumnIcon, ChartLineIcon, ChartPieIcon, MapPinIcon, TagIcon, UserIcon } from '@lucide/vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Expense, Trip } from '../api/types'
@@ -26,27 +27,27 @@ export function useExpenseCharts(ctx: {
   const dimOptions = computed(
     () =>
       [
-        { value: 'category', label: t('expenses.charts.dim.category'), icon: 'pi pi-tag' },
-        { value: 'payer', label: t('expenses.charts.dim.payer'), icon: 'pi pi-user' },
-        { value: 'place', label: t('expenses.charts.dim.place'), icon: 'pi pi-map-marker' },
-        { value: 'day', label: t('expenses.charts.dim.day'), icon: 'pi pi-calendar' },
+        { value: 'category', label: t('expenses.charts.dim.category'), icon: TagIcon },
+        { value: 'payer', label: t('expenses.charts.dim.payer'), icon: UserIcon },
+        { value: 'place', label: t('expenses.charts.dim.place'), icon: MapPinIcon },
+        { value: 'day', label: t('expenses.charts.dim.day'), icon: CalendarIcon },
       ] as const,
   )
 
   const typeOptions = computed(() =>
     chartDim.value === 'day'
       ? ([
-          { value: 'bar', label: t('expenses.charts.type.bar'), icon: 'pi pi-chart-bar' },
-          { value: 'line', label: t('expenses.charts.type.line'), icon: 'pi pi-chart-line' },
+          { value: 'bar', label: t('expenses.charts.type.bar'), icon: ChartColumnIcon },
+          { value: 'line', label: t('expenses.charts.type.line'), icon: ChartLineIcon },
           {
             value: 'cumulative',
             label: t('expenses.charts.type.cumulative'),
-            icon: 'pi pi-arrow-up-right',
+            icon: ArrowUpRightIcon,
           },
         ] as const)
       : ([
-          { value: 'pie', label: t('expenses.charts.type.pie'), icon: 'pi pi-chart-pie' },
-          { value: 'bar', label: t('expenses.charts.type.bar'), icon: 'pi pi-chart-bar' },
+          { value: 'pie', label: t('expenses.charts.type.pie'), icon: ChartPieIcon },
+          { value: 'bar', label: t('expenses.charts.type.bar'), icon: ChartColumnIcon },
         ] as const),
   )
 

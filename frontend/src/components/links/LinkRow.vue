@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuMedia, AuTooltip } from 'audhumla'
+import { ExternalLinkIcon, MenuIcon } from '@lucide/vue'
+import { AuIcon, AuMedia, AuTooltip } from 'audhumla'
 import RowActions from '../ui/RowActions.vue'
 import type { TripLink } from '../../api/types'
 import { linkHost } from '../../utils/links'
@@ -16,9 +17,7 @@ defineEmits<{ edit: []; remove: [] }>()
   <!-- fila single-root: vive dentro del <draggable> del bloque -->
   <div class="flex items-start gap-3 px-3 py-2.5 group/item hover:bg-surface-hover">
     <AuTooltip v-if="reorderable" :content="$t('links.dragHint')" side="top">
-      <i
-        class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0"
-      />
+      <AuIcon :icon="MenuIcon" class="text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0" />
     </AuTooltip>
     <AuTooltip :content="$t('links.openLink')" side="top">
       <a
@@ -39,7 +38,7 @@ defineEmits<{ edit: []; remove: [] }>()
           <span
             class="inline-flex items-center gap-1 text-2xs text-ink-faint truncate max-w-full sm:max-w-56"
           >
-            <i class="mdi mdi-open-in-new" />
+            <AuIcon :icon="ExternalLinkIcon" />
             {{ linkHost(link.url) }}
           </span>
         </div>

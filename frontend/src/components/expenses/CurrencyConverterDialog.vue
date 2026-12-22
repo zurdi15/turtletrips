@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuDialog, AuIconButton, AuNumberInput, AuSelect, AuTooltip } from 'audhumla'
+import { ArrowLeftRightIcon } from '@lucide/vue'
+import { AuDialog, AuIcon, AuIconButton, AuNumberInput, AuSelect, AuTooltip } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { api } from '../../api/client'
@@ -111,9 +112,7 @@ function swap() {
           <AuIconButton
             :label="t('expenses.converter.swap')"
             variant="secondary"
-            @click="swap"
-          >
-          <template #icon><i class="pi pi-arrow-right-arrow-left" /></template>
+            @click="swap" :icon="ArrowLeftRightIcon">
         </AuIconButton>
         </AuTooltip>
         <span class="flex-1 border-t border-line-subtle" />

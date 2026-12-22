@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { iconElement } from '../../utils/iconHtml'
+import { computed, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import FullCalendar from '@fullcalendar/vue3'
@@ -119,17 +120,13 @@ const calendarOptions = computed<CalendarOptions>(() => ({
       }]
     }),
   ],
-  // icono (mdi/pi) delante del título — los eventos de reservas lo declaran
+  // icono (Lucide) delante del título — los eventos de reservas lo declaran
   // en extendedProps.icon; los de itinerario se renderizan igual pero sin él
   eventContent: (arg) => {
-    const icon = arg.event.extendedProps.icon as string | undefined
+    const icon = arg.event.extendedProps.icon as Component | undefined
     const wrap = document.createElement('div')
     wrap.className = 'flex items-center gap-1 overflow-hidden px-0.5'
-    if (icon) {
-      const i = document.createElement('i')
-      i.className = `${icon} text-2xs shrink-0`
-      wrap.append(i)
-    }
+    if (icon) wrap.append(iconElement(icon, { size: 12, class: 'shrink-0' }))
     const text = document.createElement('span')
     text.className = 'truncate'
     text.textContent = arg.timeText ? `${arg.timeText} ${arg.event.title}` : arg.event.title

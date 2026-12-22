@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuChip, AuIconButton, AuPopover, AuTooltip } from 'audhumla'
+import { BedSingleIcon, ChevronDownIcon, PlusIcon, RouteIcon, TriangleAlertIcon } from '@lucide/vue'
+import { AuChip, AuIcon, AuIconButton, AuPopover, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import ForecastChip from './ForecastChip.vue'
 import type { DayForecast } from '../../api/types'
@@ -54,27 +55,27 @@ const hasInfo = computed(
             class="cursor-pointer"
             :aria-label="$t('itinerary.transfers.tight')"
           >
-            <AuChip size="sm" tone="warning"><template #leading><i class="mdi mdi-alert-outline" /></template>
+            <AuChip size="sm" tone="warning"><template #leading><AuIcon :icon="TriangleAlertIcon" /></template>
               {{ $t('itinerary.transfers.tight') }}
-              <i class="pi pi-chevron-down text-3xs opacity-60" />
+              <AuIcon :icon="ChevronDownIcon" class="opacity-60" />
             </AuChip>
           </button>
         </template>
         <ul class="flex flex-col gap-2 max-w-xs text-sm text-ink-secondary">
           <li v-for="issue in issues" :key="issue" class="flex items-start gap-2">
-            <i class="mdi mdi-alert-outline text-warn-strong mt-0.5" />
+            <AuIcon :icon="TriangleAlertIcon" class="text-warn-strong mt-0.5" />
             {{ $t(`itinerary.transfers.issues.${issue}`) }}
           </li>
         </ul>
       </AuPopover>
       <AuTooltip v-if="lodgingGap" :content="$t('trips.lodging.nightGapTooltip')" side="top">
-        <AuChip size="sm" tone="warning"><template #leading><i class="mdi mdi-bed-empty" /></template>
+        <AuChip size="sm" tone="warning"><template #leading><AuIcon :icon="BedSingleIcon" /></template>
         {{ $t('trips.lodging.nightGap') }}
       </AuChip>
       </AuTooltip>
       <!-- kilómetros y tiempo de los traslados del día (estimación) -->
       <AuTooltip v-if="transfers" :content="$t('itinerary.transfers.estimate')" side="top">
-        <AuChip size="sm" tone="neutral"><template #leading><i class="mdi mdi-map-marker-distance" /></template>
+        <AuChip size="sm" tone="neutral"><template #leading><AuIcon :icon="RouteIcon" /></template>
         <span class="tabular-nums">{{ transfers }}</span>
       </AuChip>
       </AuTooltip>
@@ -85,9 +86,7 @@ const hasInfo = computed(
         variant="ghost"
         size="sm"
         class="shrink-0"
-        @click="$emit('add')"
-      >
-      <template #icon><i class="pi pi-plus" /></template>
+        @click="$emit('add')" :icon="PlusIcon">
     </AuIconButton>
     </AuTooltip>
   </div>

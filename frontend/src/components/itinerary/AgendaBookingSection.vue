@@ -22,8 +22,9 @@ export interface AgendaRow {
 </script>
 
 <script setup lang="ts">
-import { AuTooltip } from 'audhumla'
-import { computed } from 'vue'
+import { TriangleAlertIcon } from '@lucide/vue'
+import { AuIcon, AuTooltip } from 'audhumla'
+import { computed, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import EntityLink from '../trip/EntityLink.vue'
 
@@ -33,7 +34,7 @@ const props = withDefaults(
   defineProps<{
     tone: 'info' | 'warn' | 'lodging'
     title: string
-    icon: string
+    icon: Component
     tripId: number
     rows: AgendaRow[]
     /** posición dentro de la tarjeta del día: arriba (border-b) o al pie (border-t) */
@@ -85,7 +86,7 @@ const TONE_CLASSES: Record<string, { band: string; header: string; row: string }
       :class="TONE_CLASSES[tone].header"
     >
       <p class="text-2xs font-semibold uppercase tracking-wide flex items-center gap-1.5">
-        <i :class="icon" /> {{ title }}
+        <AuIcon :icon="icon" /> {{ title }}
       </p>
       <!-- chips de cada reserva, con aire: separados del título y entre sí,
            y un filete entre reservas si la banda lleva varias -->
@@ -164,7 +165,7 @@ const TONE_CLASSES: Record<string, { band: string; header: string; row: string }
           ]"
         >
           <AuTooltip v-if="row.transport.shortLayover" :content="$t('itinerary.agenda.shortLayover')" side="top">
-            <i class="mdi mdi-alert-outline text-2xs" />
+            <AuIcon :icon="TriangleAlertIcon" size="xs" />
           </AuTooltip>
           {{ row.transport.route }}
         </component>

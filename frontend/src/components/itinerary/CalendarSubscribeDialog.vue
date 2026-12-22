@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuAlert, AuButton, AuDialog, AuIconButton, AuInput, AuTooltip } from 'audhumla'
+import { CopyIcon, LinkIcon, RefreshCwIcon } from '@lucide/vue'
+import { AuAlert, AuButton, AuDialog, AuIcon, AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { api } from '../../api/client'
@@ -61,9 +62,7 @@ function copy() {
             <AuIconButton
               :label="t('itinerary.subscribe.copyTooltip')"
               variant="secondary"
-              @click="copy"
-            >
-            <template #icon><i class="pi pi-copy" /></template>
+              @click="copy" :icon="CopyIcon">
           </AuIconButton>
           </AuTooltip>
         </div>
@@ -73,9 +72,7 @@ function copy() {
             size="sm"
             class="w-fit"
             :loading="working"
-            @click="rotate"
-          >
-          <template #icon><i class="pi pi-refresh" /></template>
+            @click="rotate" :icon="RefreshCwIcon">
           {{ t('itinerary.subscribe.regenerate') }}
         </AuButton>
         </AuTooltip>
@@ -85,9 +82,7 @@ function copy() {
         v-else
         class="w-fit"
         :loading="working"
-        @click="rotate"
-      >
-        <template #icon><i class="pi pi-link" /></template>
+        @click="rotate" :icon="LinkIcon">
         {{ t('itinerary.subscribe.generate') }}
       </AuButton>
 

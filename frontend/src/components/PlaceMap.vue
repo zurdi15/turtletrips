@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { iconHtml } from '../utils/iconHtml'
+import { BedIcon, CarIcon, MapPinIcon, TicketIcon } from '@lucide/vue'
+import { computed, ref, watch, type Component } from 'vue'
 import { LMap, LTileLayer, LCircleMarker, LMarker, LPolyline, LPopup, LTooltip } from '@vue-leaflet/vue-leaflet'
 import { divIcon, type Icon, type Map as LeafletMap } from 'leaflet'
 import type { Booking, BookingType, Place } from '../api/types'
@@ -33,21 +35,21 @@ const locatedBookings = computed(
 )
 const countryCenter = computed(() => centerFor(props.countryCode))
 
-const BOOKING_MARKERS: Partial<Record<BookingType, { icon: string; color: string }>> = {
-  hotel: { icon: 'mdi mdi-bed', color: BOOKING_MARKER_COLORS.hotel! },
-  activity: { icon: 'mdi mdi-ticket-outline', color: BOOKING_MARKER_COLORS.activity! },
-  car_rental: { icon: 'mdi mdi-car', color: BOOKING_MARKER_COLORS.car_rental! },
+const BOOKING_MARKERS: Partial<Record<BookingType, { icon: Component; color: string }>> = {
+  hotel: { icon: BedIcon, color: BOOKING_MARKER_COLORS.hotel! },
+  activity: { icon: TicketIcon, color: BOOKING_MARKER_COLORS.activity! },
+  car_rental: { icon: CarIcon, color: BOOKING_MARKER_COLORS.car_rental! },
 }
 
 function bookingIcon(booking: Booking): Icon {
   const marker =
-    BOOKING_MARKERS[booking.type] ?? { icon: 'mdi mdi-map-marker', color: BOOKING_MARKER_COLORS.fallback }
+    BOOKING_MARKERS[booking.type] ?? { icon: MapPinIcon, color: BOOKING_MARKER_COLORS.fallback }
   return divIcon({
     html:
       `<span style="display:flex;align-items:center;justify-content:center;` +
       `width:26px;height:26px;border-radius:9999px;background:${marker.color};` +
       `color:${WHITE};box-shadow:var(--tt-shadow-marker)">` +
-      `<i class="${marker.icon}" style="font-size:15px"></i></span>`,
+      `${iconHtml(marker.icon, { size: 15 })}</span>`,
     className: 'tt-booking-marker',
     iconSize: [26, 26],
     iconAnchor: [13, 13],

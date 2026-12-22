@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { AuIconButton } from 'audhumla'
+import { DownloadIcon, PaperclipIcon, XIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import UploadButton from './ui/UploadButton.vue'
 import { useAttachmentsStore } from '../stores/attachments'
 import { useConfirmDelete } from '../composables/useConfirmDelete'
 import { useNotify } from '../composables/useNotify'
-import { fileIcon, formatSize } from '../utils/files'
+import { fileIcon, fileIconTone, formatSize } from '../utils/files'
 
 const props = withDefaults(
   defineProps<{
@@ -61,7 +62,7 @@ function remove(id: number, name: string) {
           :key="att.id"
           class="flex items-center gap-2 w-full bg-surface-soft border border-line rounded-lg px-2.5 py-1.5 text-sm"
         >
-          <i :class="fileIcon(att.content_type)" class="shrink-0" />
+          <AuIcon :icon="fileIcon(att.content_type)" :class="fileIconTone(att.content_type)" class="shrink-0" />
           <a
             :href="store.downloadUrl(att.id, true)"
             target="_blank"
@@ -79,9 +80,7 @@ function remove(id: number, name: string) {
               class="shrink-0"
               :label="$t('common.actions.download')"
               variant="ghost"
-              size="sm"
-            >
-              <template #icon><i class="pi pi-download" /></template>
+              size="sm" :icon="DownloadIcon">
             </AuIconButton>
           <AuIconButton
             :label="$t('common.actions.cancel')"
@@ -89,15 +88,13 @@ function remove(id: number, name: string) {
             tone="danger"
             size="sm"
             class="shrink-0"
-            @click="remove(att.id, att.original_name)"
-          >
-            <template #icon><i class="pi pi-times" /></template>
+            @click="remove(att.id, att.original_name)" :icon="XIcon">
           </AuIconButton>
         </div>
       </template>
       <UploadButton
         :label="label ?? $t('common.attachments.attach')"
-        icon="pi pi-paperclip"
+        :icon="PaperclipIcon"
         :outlined="!prominent"
         :size="prominent ? undefined : 'small'"
         accept="application/pdf,image/*"

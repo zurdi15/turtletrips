@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuIcon } from 'audhumla'
 import PlaceMap from '../PlaceMap.vue'
 import type { Booking, Place, TripSummary } from '../../api/types'
 import type { RouteStop } from '../../utils/itinerary'
@@ -119,7 +120,7 @@ function has(sections: PrintSection[], section: PrintSection) {
             :class="TONE_CLASSES[row.tone]"
           >
             <span class="w-4 shrink-0 mt-0.5 text-xs grid place-items-center">
-              <i v-if="row.icon" :class="row.icon" />
+              <AuIcon :icon="row.icon" v-if="row.icon" />
             </span>
             <span class="w-32 shrink-0 text-xs opacity-80 tabular-nums">
               <!-- transporte: tipo y horas (salida–llegada) en dos líneas -->
@@ -180,7 +181,7 @@ function has(sections: PrintSection[], section: PrintSection) {
           :key="booking.id"
           class="tt-print-avoid-break flex items-start gap-2 border border-line rounded-card px-3 py-1.5"
         >
-          <i :class="BOOKING_TYPE_ICONS[booking.type]" class="text-ink-faint mt-0.5" />
+          <AuIcon :icon="BOOKING_TYPE_ICONS[booking.type]" class="text-ink-faint mt-0.5" />
           <div class="min-w-0">
             <span class="font-medium">{{ booking.title }}</span>
             <span class="block text-xs text-ink-faint">

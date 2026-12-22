@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { AuIconButton, AuTooltip } from 'audhumla'
+import { iconHtml } from '../../utils/iconHtml'
+import { EyeIcon, EyeOffIcon, MapPinIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton, AuTooltip } from 'audhumla'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { LMap, LTileLayer, LCircleMarker, LMarker, LPopup } from '@vue-leaflet/vue-leaflet'
 import { divIcon, type Icon, type Map as LeafletMap } from 'leaflet'
@@ -323,7 +325,7 @@ function flagIcon(place: WorldPlace, selected: boolean): Icon {
   const code = place.country_code
   const flag = code
     ? `<span style="font-size:${selected ? 30 : 24}px; filter:var(--tt-shadow-flag)">${flagEmoji(code)}</span>`
-    : `<i class="mdi mdi-map-marker" style="font-size:${selected ? 30 : 24}px;color:${KIND_COLORS.place};filter:var(--tt-shadow-flag)"></i>`
+    : iconHtml(MapPinIcon, { size: selected ? 30 : 24, color: KIND_COLORS.place, style: 'filter:var(--tt-shadow-flag)' })
   // el año de visita acompaña a la bandera (tokens: sigue el tema claro/oscuro)
   const year =
     place.visited_year != null
@@ -440,9 +442,7 @@ defineExpose({ flyTo, fitAll })
         :label="$t(showDetailMarkers ? 'world.map.hideDetails' : 'world.map.showDetails')"
         variant="secondary"
         class="absolute top-2 right-2 z-map-overlay"
-        @click="showDetailMarkers = !showDetailMarkers"
-      >
-      <template #icon><i :class="showDetailMarkers ? 'pi pi-eye-slash' : 'pi pi-eye'" /></template>
+        @click="showDetailMarkers = !showDetailMarkers" :icon="showDetailMarkers ? EyeOffIcon : EyeIcon">
     </AuIconButton>
     </AuTooltip>
     <!-- países con regiones a la vista: arriba a la derecha porque el control

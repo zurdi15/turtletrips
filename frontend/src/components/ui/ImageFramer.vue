@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuTooltip } from 'audhumla'
+import { CheckIcon, CropIcon } from '@lucide/vue'
+import { AuIcon, AuTooltip } from 'audhumla'
 // Primitiva TONTA: la imagen dentro de su marco real, arrastrable para elegir
 // qué parte se ve. No guarda nada — emite el encuadre y ya decide el
 // consumidor cuándo persistirlo.
@@ -185,7 +186,7 @@ function onKeydown(event: KeyboardEvent) {
           :aria-label="framing ? $t('common.image.frameDone') : $t('common.image.frame')"
           @click="toggleFraming"
         >
-        <i :class="framing ? 'pi pi-check' : 'mdi mdi-crop'" />
+        <AuIcon :icon="framing ? CheckIcon : CropIcon" />
         <span v-if="!circle">{{ framing ? $t('common.image.frameDone') : $t('common.image.frame') }}</span>
       </button>
       </AuTooltip>

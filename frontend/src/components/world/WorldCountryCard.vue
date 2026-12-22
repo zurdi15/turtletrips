@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuChip, AuIconButton, AuTooltip } from 'audhumla'
+import { CalendarIcon, PencilIcon, Trash2Icon, XIcon } from '@lucide/vue'
+import { AuButton, AuChip, AuIcon, AuIconButton, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import ImageZoom from '../ui/ImageZoom.vue'
 import type { WorldPlace } from '../../api/types'
@@ -38,7 +39,7 @@ const zoom = ref<InstanceType<typeof ImageZoom> | null>(null)
           <div class="font-semibold text-ink truncate">{{ countryName(code) }}</div>
           <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0.5 text-xs text-ink-muted">
             <span v-if="place && visitedLabel(place)">
-              <i class="pi pi-calendar text-2xs" /> {{ visitedLabel(place) }}
+              <AuIcon :icon="CalendarIcon" /> {{ visitedLabel(place) }}
             </span>
             <span v-if="state.regions">
               {{ $t('world.map.regionCount', { n: state.regions }, state.regions) }}
@@ -53,9 +54,7 @@ const zoom = ref<InstanceType<typeof ImageZoom> | null>(null)
           variant="ghost"
           size="sm"
           class="-mr-1.5 -mt-1.5"
-          @click="$emit('close')"
-        >
-          <template #icon><i class="pi pi-times" /></template>
+          @click="$emit('close')" :icon="XIcon">
         </AuIconButton>
       </div>
 
@@ -84,9 +83,7 @@ const zoom = ref<InstanceType<typeof ImageZoom> | null>(null)
         <AuButton
           variant="secondary"
           size="sm"
-          @click="$emit('edit')"
-        >
-          <template #icon><i class="pi pi-pencil" /></template>
+          @click="$emit('edit')" :icon="PencilIcon">
           {{ $t('common.actions.edit') }}
         </AuButton>
         <AuTooltip :content="locked ? $t('world.list.countryLocked') : undefined" side="top">
@@ -95,9 +92,7 @@ const zoom = ref<InstanceType<typeof ImageZoom> | null>(null)
             tone="danger"
             size="sm"
             :disabled="locked"
-            @click="$emit('remove')"
-          >
-          <template #icon><i class="pi pi-trash" /></template>
+            @click="$emit('remove')" :icon="Trash2Icon">
           {{ $t('world.confirmRemove.accept') }}
         </AuButton>
         </AuTooltip>

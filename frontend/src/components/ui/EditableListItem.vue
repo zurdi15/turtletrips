@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuIconButton, AuInput, AuTooltip } from 'audhumla'
+import { CheckIcon, XIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import RowActions from './RowActions.vue'
 
@@ -58,17 +59,13 @@ function confirmEdit() {
         :label="$t('common.actions.save')"
         variant="ghost"
         size="sm"
-        @click="confirmEdit"
-      >
-        <template #icon><i class="pi pi-check" /></template>
+        @click="confirmEdit" :icon="CheckIcon">
       </AuIconButton>
       <AuIconButton
         :label="$t('common.actions.cancel')"
         variant="ghost"
         size="sm"
-        @click="editing = false"
-      >
-        <template #icon><i class="pi pi-times" /></template>
+        @click="editing = false" :icon="XIcon">
       </AuIconButton>
     </template>
     <template v-else>

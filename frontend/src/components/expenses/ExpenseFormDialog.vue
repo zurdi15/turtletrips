@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuAlert, AuAutoComplete, AuField, AuIconButton, AuInput, AuNumberInput, AuSelect, AuSwitch, AuTooltip } from 'audhumla'
+import { CircleXIcon, PaperclipIcon, RefreshCwIcon, WalletIcon } from '@lucide/vue'
+import { AuAlert, AuAutoComplete, AuField, AuIcon, AuIconButton, AuInput, AuNumberInput, AuSelect, AuSwitch, AuTooltip } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TripDatePicker from '../ui/TripDatePicker.vue'
@@ -294,9 +295,7 @@ const { saving, save } = useFormDialog({
             :label="$t('expenses.form.fetchRate')"
             variant="secondary"
             :loading="fetchingRate"
-            @click="fetchRate"
-          >
-          <template #icon><i class="pi pi-refresh" /></template>
+            @click="fetchRate" :icon="RefreshCwIcon">
         </AuIconButton>
         </AuTooltip>
       </div>
@@ -351,7 +350,7 @@ const { saving, save } = useFormDialog({
       :currency="currency"
     />
     <p v-else class="text-xs text-ink-faint rounded-lg bg-surface-soft border border-line p-3">
-      <i class="pi pi-wallet mr-1" />{{ $t('expenses.form.commonNote') }}
+      <AuIcon :icon="WalletIcon" class="mr-1" />{{ $t('expenses.form.commonNote') }}
     </p>
 
     <AuField :label="$t('expenses.fields.notes')">
@@ -368,19 +367,19 @@ const { saving, save } = useFormDialog({
           v-if="pendingReceipt"
           class="flex items-center gap-2 bg-surface-soft border border-line rounded-lg px-2.5 py-1.5 text-sm mb-2"
         >
-          <i class="pi pi-paperclip shrink-0" />
+          <AuIcon :icon="PaperclipIcon" class="shrink-0" />
           <span class="flex-1 min-w-0 truncate">{{ pendingReceipt.name }}</span>
           <button
             type="button"
             class="flex items-center text-ink-faint hover:text-ink cursor-pointer"
             @click="pendingReceipt = null"
           >
-            <i class="pi pi-times-circle text-xs" />
+            <AuIcon :icon="CircleXIcon" />
           </button>
         </div>
         <UploadButton
           :label="$t('common.attachments.attach')"
-          icon="pi pi-paperclip"
+          :icon="PaperclipIcon"
           severity="secondary"
           outlined
           accept="application/pdf,image/*"

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuIconButton, AuMedia, AuTooltip } from 'audhumla'
+import { CalendarIcon, PrinterIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton, AuMedia, AuTooltip } from 'audhumla'
 import { focusStyle } from '../../utils/imageFocus'
 import MemberChip from '../MemberChip.vue'
 import StatusTag from '../StatusTag.vue'
@@ -51,7 +52,7 @@ defineProps<{ trip: PublicTrip; printTo: string }>()
             </template>
           </span>
           <span v-if="trip.start_date" class="flex items-center gap-1">
-            <i class="pi pi-calendar text-xs" />
+            <AuIcon :icon="CalendarIcon" />
             {{ formatDate(trip.start_date) }}
             <template v-if="trip.end_date">→ {{ formatDate(trip.end_date) }}</template>
           </span>
@@ -72,9 +73,7 @@ defineProps<{ trip: PublicTrip; printTo: string }>()
               :label="$t('print.open')"
               variant="secondary"
               size="sm"
-              class="tt-banner-btn"
-            >
-            <template #icon><i class="pi pi-print" /></template>
+              class="tt-banner-btn" :icon="PrinterIcon">
           </AuIconButton>
           </AuTooltip>
         </router-link>

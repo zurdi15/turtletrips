@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuIconButton, AuInput, AuStepper, AuTooltip } from 'audhumla'
+import { CheckIcon, MenuIcon, ShoppingCartIcon, XIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton, AuInput, AuStepper, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import RowActions from '../ui/RowActions.vue'
 import PackingCategorySelect from './PackingCategorySelect.vue'
@@ -59,24 +60,18 @@ function save() {
         :label="$t('common.actions.save')"
         variant="ghost"
         size="sm"
-        @click="save"
-      >
-        <template #icon><i class="pi pi-check" /></template>
+        @click="save" :icon="CheckIcon">
       </AuIconButton>
       <AuIconButton
         :label="$t('common.actions.cancel')"
         variant="ghost"
         size="sm"
-        @click="editing = false"
-      >
-        <template #icon><i class="pi pi-times" /></template>
+        @click="editing = false" :icon="XIcon">
       </AuIconButton>
     </template>
     <template v-else>
       <AuTooltip v-if="reorderable" :content="$t('packing.dragHint')" side="top">
-        <i
-          class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0"
-        />
+        <AuIcon :icon="MenuIcon" class="text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing shrink-0" />
       </AuTooltip>
       <span class="flex-1 text-ink">
         {{ item.name }}
@@ -88,7 +83,7 @@ function save() {
             rel="noopener"
             class="ml-1 text-info hover:underline text-xs"
           >
-          <i class="pi pi-shopping-cart" />
+          <AuIcon :icon="ShoppingCartIcon" />
         </a>
         </AuTooltip>
       </span>

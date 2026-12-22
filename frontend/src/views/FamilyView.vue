@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuSwitch, AuTooltip } from 'audhumla'
+import { BriefcaseIcon, UsersIcon } from '@lucide/vue'
+import { AuIcon, AuSwitch, AuTooltip } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '../components/ui/PageHeader.vue'
@@ -104,14 +105,14 @@ async function setBagAllowed(traveler: Traveler, allowed: boolean) {
 
     <EmptyState
       v-if="myFamilyId == null"
-      icon="pi pi-users"
+      :icon="UsersIcon"
       :title="t('family.empty.title')"
       :subtitle="t('family.empty.subtitle')"
     />
 
     <section v-else class="tt-anim-rise bg-surface rounded-card border border-line p-4">
       <div class="flex items-center gap-2 mb-2 px-3">
-        <i class="text-sm pi pi-users" />
+        <AuIcon :icon="UsersIcon" />
         <h2 class="flex-1 font-semibold text-ink truncate">{{ familyName }}</h2>
         <span class="text-2xs text-ink-faint">{{ members.length }}</span>
       </div>
@@ -144,7 +145,7 @@ async function setBagAllowed(traveler: Traveler, allowed: boolean) {
         v-if="members.some((m) => m.has_user && m.id !== session.travelerId)"
         class="text-xs text-ink-faint px-3 pt-3"
       >
-        <i class="pi pi-briefcase text-3xs" /> {{ t('family.bagPermissionHint') }}
+        <AuIcon :icon="BriefcaseIcon" /> {{ t('family.bagPermissionHint') }}
       </p>
     </section>
 

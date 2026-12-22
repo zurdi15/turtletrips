@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { BriefcaseIcon } from '@lucide/vue'
+import { AuIcon } from 'audhumla'
 import TravelerAvatar from '../ui/TravelerAvatar.vue'
 
 export interface BagOption {
@@ -42,7 +44,7 @@ const active = defineModel<number | null>('active', { required: true })
           :avatar-url="bag.avatarUrl"
           size="xs"
         />
-        <i v-else class="pi pi-briefcase text-xs text-ink-faint" />
+        <AuIcon :icon="BriefcaseIcon" v-else class="text-ink-faint" />
       </span>
       <span class="font-medium whitespace-nowrap">{{ bag.label }}</span>
       <span

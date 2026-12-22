@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuCheckbox, AuChip, AuIconButton, AuTooltip } from 'audhumla'
+import { CalendarIcon, GlobeIcon, MapPinIcon, PencilIcon, Trash2Icon } from '@lucide/vue'
+import { AuCheckbox, AuChip, AuIcon, AuIconButton, AuTooltip } from 'audhumla'
 import EmptyState from '../EmptyState.vue'
 import type { WorldPlace } from '../../api/types'
 import { focusStyle } from '../../utils/imageFocus'
@@ -47,7 +48,7 @@ function toggleGroup(group: CountryGroup) {
   <div class="tt-stagger flex flex-col gap-4">
     <EmptyState
       v-if="empty"
-      icon="pi pi-globe"
+      :icon="GlobeIcon"
       :title="$t('world.empty.title')"
       :subtitle="$t('world.empty.listHint')"
     />
@@ -78,7 +79,7 @@ function toggleGroup(group: CountryGroup) {
           <span class="font-semibold text-ink-heading">{{ group.title ?? $t('world.noCountry') }}</span>
           <AuChip tone="success" v-if="group.entry" class="text-xs">{{ $t('world.list.visited') }}</AuChip>
           <!-- cuándo se visitó el país (retroactivo o heredado del viaje) -->
-          <AuChip size="sm" tone="info" v-if="group.entry && visitedLabel(group.entry)"><template #leading><i class="pi pi-calendar" /></template>
+          <AuChip size="sm" tone="info" v-if="group.entry && visitedLabel(group.entry)"><template #leading><AuIcon :icon="CalendarIcon" /></template>
             {{ visitedLabel(group.entry) }}
           </AuChip>
           <span v-if="group.entry?.origin" class="text-xs text-ink-faint">
@@ -94,18 +95,14 @@ function toggleGroup(group: CountryGroup) {
                 :label="$t('world.list.viewOnMap')"
                 variant="ghost"
                 size="sm"
-                @click="$emit('fly-to', group.entry)"
-              >
-              <template #icon><i class="pi pi-map-marker" /></template>
+                @click="$emit('fly-to', group.entry)" :icon="MapPinIcon">
             </AuIconButton>
             </AuTooltip>
             <AuIconButton
               :label="$t('common.actions.edit')"
               variant="ghost"
               size="sm"
-              @click="$emit('edit', group.entry)"
-            >
-              <template #icon><i class="pi pi-pencil" /></template>
+              @click="$emit('edit', group.entry)" :icon="PencilIcon">
             </AuIconButton>
             <!-- el span intermedio recibe el ratón cuando el botón está
                  deshabilitado: el tooltip del porqué sigue saliendo -->
@@ -121,9 +118,7 @@ function toggleGroup(group: CountryGroup) {
                 tone="danger"
                 size="sm"
                 :disabled="!!group.code && lockedCodes.has(group.code)"
-                @click="$emit('remove', group.entry)"
-              >
-                <template #icon><i class="pi pi-trash" /></template>
+                @click="$emit('remove', group.entry)" :icon="Trash2Icon">
               </AuIconButton>
               </span>
             </AuTooltip>
@@ -155,7 +150,7 @@ function toggleGroup(group: CountryGroup) {
             </AuTooltip>
             <span class="font-medium text-ink">{{ place.name }}</span>
             <span v-if="visitedLabel(place)" class="text-xs text-ink-faint whitespace-nowrap">
-              <i class="pi pi-calendar text-2xs" /> {{ visitedLabel(place) }}
+              <AuIcon :icon="CalendarIcon" /> {{ visitedLabel(place) }}
             </span>
             <span v-if="place.origin" class="text-xs text-ink-faint">
               {{ $t('world.list.tripOrigin', { origin: place.origin }) }}
@@ -166,18 +161,14 @@ function toggleGroup(group: CountryGroup) {
                 :label="$t('common.actions.edit')"
                 variant="ghost"
                 size="sm"
-                @click.stop="$emit('edit', place)"
-              >
-                <template #icon><i class="pi pi-pencil" /></template>
+                @click.stop="$emit('edit', place)" :icon="PencilIcon">
               </AuIconButton>
               <AuIconButton
                 :label="$t('common.actions.delete')"
                 variant="ghost"
                 tone="danger"
                 size="sm"
-                @click.stop="$emit('remove', place)"
-              >
-                <template #icon><i class="pi pi-trash" /></template>
+                @click.stop="$emit('remove', place)" :icon="Trash2Icon">
               </AuIconButton>
             </div>
           </div>

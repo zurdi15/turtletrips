@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuChip } from 'audhumla'
+import { WalletIcon } from '@lucide/vue'
+import { AuChip, AuIcon } from 'audhumla'
 import TravelerAvatar from './ui/TravelerAvatar.vue'
 
 // Etiqueta de pagador compartida por los selects (form, filtros, edición en
@@ -16,7 +17,7 @@ defineProps<{
 </script>
 
 <template>
-  <AuChip size="sm" tone="warning" v-if="value === 'common'"><template #leading><i class="pi pi-wallet" /></template>{{ label }}</AuChip>
+  <AuChip size="sm" tone="warning" v-if="value === 'common'"><template #leading><AuIcon :icon="WalletIcon" /></template>{{ label }}</AuChip>
   <span v-else-if="typeof value === 'number'" class="inline-flex items-center gap-1.5">
     <!-- caja fija: el dot (8px) y la foto (16px) ocupan lo mismo, así las
          opciones no bailan según quién tenga avatar -->

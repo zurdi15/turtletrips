@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuChip, AuIconButton, AuInput, AuTooltip } from 'audhumla'
+import { CheckIcon, EllipsisVerticalIcon, PencilIcon, UserIcon, XIcon } from '@lucide/vue'
+import { AuChip, AuIcon, AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { inject, ref, watch } from 'vue'
 import RowActions from '../ui/RowActions.vue'
 import type { Traveler } from '../../api/types'
@@ -89,17 +90,13 @@ function confirmEdit() {
         :label="$t('common.actions.save')"
         variant="ghost"
         size="sm"
-        @click="confirmEdit"
-      >
-        <template #icon><i class="pi pi-check" /></template>
+        @click="confirmEdit" :icon="CheckIcon">
       </AuIconButton>
       <AuIconButton
         :label="$t('common.actions.cancel')"
         variant="ghost"
         size="sm"
-        @click="editing = false"
-      >
-        <template #icon><i class="pi pi-times" /></template>
+        @click="editing = false" :icon="XIcon">
       </AuIconButton>
     </template>
     <template v-else>
@@ -111,7 +108,7 @@ function confirmEdit() {
       </span>
       <AuChip size="sm" tone="info" v-if="isSelf" class="tt-pop-in">{{ $t('travelers.badges.you') }}</AuChip>
       <AuTooltip v-else-if="traveler.has_user" :content="$t('travelers.badges.accountTooltip')" side="top">
-        <AuChip size="sm" tone="accent" class="tt-pop-in"><template #leading><i class="pi pi-user" /></template>
+        <AuChip size="sm" tone="accent" class="tt-pop-in"><template #leading><AuIcon :icon="UserIcon" /></template>
         {{ $t('travelers.badges.account') }}
       </AuChip>
       </AuTooltip>
@@ -123,9 +120,7 @@ function confirmEdit() {
         :label="$t('common.actions.more')"
         variant="ghost"
         size="sm"
-        @click="$emit('open-menu', $event)"
-      >
-        <template #icon><i class="pi pi-ellipsis-v" /></template>
+        @click="$emit('open-menu', $event)" :icon="EllipsisVerticalIcon">
       </AuIconButton>
       <RowActions
         v-else-if="canEdit && canRemove"
@@ -138,9 +133,7 @@ function confirmEdit() {
         :label="$t('common.actions.edit')"
         variant="ghost"
         size="sm"
-        @click="startEdit"
-      >
-        <template #icon><i class="pi pi-pencil" /></template>
+        @click="startEdit" :icon="PencilIcon">
       </AuIconButton>
     </template>
   </li>

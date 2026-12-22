@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuInput, AuProgress, AuSelect, AuTooltip } from 'audhumla'
+import { ArrowUpDownIcon, BriefcaseIcon, CheckIcon, CircleXIcon, DownloadIcon, LockIcon, RefreshCwIcon, SaveIcon } from '@lucide/vue'
+import { AuButton, AuIcon, AuIconButton, AuInput, AuProgress, AuSelect, AuTooltip } from 'audhumla'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
@@ -272,7 +273,7 @@ function syncTemplate() {
       bag: activeBagLabel.value,
     }),
     header: t('packing.syncDialog.header'),
-    icon: 'pi pi-sync',
+    icon: RefreshCwIcon,
     acceptLabel: t('packing.syncDialog.accept'),
     acceptSeverity: undefined,
     accept: async () => {
@@ -316,21 +317,21 @@ async function saveTemplate() {
           <span
             class="tt-pop-in inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-surface-muted text-ink-muted"
           >
-          <i class="pi pi-lock text-3xs" /> {{ $t('packing.readOnly') }}
+          <AuIcon :icon="LockIcon" /> {{ $t('packing.readOnly') }}
         </span>
         </AuTooltip>
         <span
           v-if="activeTemplateName"
           class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-info-tint text-info-strong"
         >
-          <i class="pi pi-briefcase text-3xs" /> {{ $t('packing.templateBadge', { name: activeTemplateName }) }}
+          <AuIcon :icon="BriefcaseIcon" /> {{ $t('packing.templateBadge', { name: activeTemplateName }) }}
           <AuTooltip v-if="canEditActive" :content="$t('packing.unlinkTemplate')" side="bottom">
             <button
               type="button"
               class="flex items-center opacity-70 hover:opacity-100 cursor-pointer"
               @click="unlinkTemplate"
             >
-            <i class="pi pi-times-circle text-xs" />
+            <AuIcon :icon="CircleXIcon" />
           </button>
           </AuTooltip>
         </span>
@@ -339,14 +340,14 @@ async function saveTemplate() {
           v-else-if="foreignSelection"
           class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-surface-muted text-ink-muted"
         >
-          <i class="pi pi-briefcase text-3xs" /> {{ $t('packing.templateForeign') }}
+          <AuIcon :icon="BriefcaseIcon" /> {{ $t('packing.templateForeign') }}
           <AuTooltip v-if="canEditActive" :content="$t('packing.unlinkTemplate')" side="bottom">
             <button
               type="button"
               class="flex items-center opacity-70 hover:opacity-100 cursor-pointer"
               @click="unlinkTemplate"
             >
-            <i class="pi pi-times-circle text-xs" />
+            <AuIcon :icon="CircleXIcon" />
           </button>
           </AuTooltip>
         </span>
@@ -399,9 +400,7 @@ async function saveTemplate() {
             <AuButton
               variant="secondary"
               collapse-label
-              @click="applyTemplate"
-            >
-            <template #icon><i class="pi pi-download" /></template>
+              @click="applyTemplate" :icon="DownloadIcon">
             {{ $t('packing.apply') }}
           </AuButton>
           </AuTooltip>
@@ -410,18 +409,14 @@ async function saveTemplate() {
             <AuIconButton
               :label="$t('packing.syncTooltip')"
               variant="secondary"
-              @click="syncTemplate"
-            >
-            <template #icon><i class="pi pi-sync" /></template>
+              @click="syncTemplate" :icon="RefreshCwIcon">
           </AuIconButton>
           </AuTooltip>
           <AuTooltip v-if="activeItems.length && canTemplateActive" :content="$t('packing.newTemplateTooltip')" side="bottom">
             <AuButton
               variant="secondary"
               collapse-label
-              @click="showSaveTemplate = true"
-            >
-            <template #icon><i class="pi pi-save" /></template>
+              @click="showSaveTemplate = true" :icon="SaveIcon">
             {{ $t('packing.newTemplate') }}
           </AuButton>
           </AuTooltip>
@@ -453,9 +448,7 @@ async function saveTemplate() {
           :label="reordering ? $t('packing.reorderDone') : $t('packing.reorder')"
                     size="sm"
           :aria-pressed="reordering"
-          @click="reordering = !reordering"
-        >
-        <template #icon><i :class="reordering ? 'pi pi-check' : 'pi pi-sort-alt'" /></template>
+          @click="reordering = !reordering" :icon="reordering ? CheckIcon : ArrowUpDownIcon">
       </AuIconButton>
       </AuTooltip>
     </div>
@@ -464,7 +457,7 @@ async function saveTemplate() {
 
     <EmptyState
       v-else-if="!store.loading && !activeItems.length"
-      icon="pi pi-briefcase"
+      :icon="BriefcaseIcon"
       :title="$t('packing.empty.title', { bag: activeBagLabel })"
       :subtitle="$t('packing.empty.subtitle')"
     />
@@ -537,9 +530,7 @@ async function saveTemplate() {
         </AuButton>
         <AuButton
           variant="primary"
-          @click="saveTemplate"
-        >
-          <template #icon><i class="pi pi-save" /></template>
+          @click="saveTemplate" :icon="SaveIcon">
           {{ $t('packing.saveTemplateDialog.save') }}
         </AuButton>
       </template>

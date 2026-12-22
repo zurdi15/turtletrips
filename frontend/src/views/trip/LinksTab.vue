@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuTooltip } from 'audhumla'
+import { ArrowUpDownIcon, CheckIcon, LinkIcon, PlusIcon } from '@lucide/vue'
+import { AuButton, AuIcon, AuIconButton, AuTooltip } from 'audhumla'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
@@ -130,8 +131,7 @@ function removeGroup(group: LinkGroup) {
     <!-- los bloques se crean desde el propio enlace ("Nuevo bloque" en su
          selector); Ordenar queda de icono a la derecha, en la misma fila -->
     <div class="flex items-center gap-2 mb-4">
-      <AuButton variant="primary" @click="openNewIn(null)">
-        <template #icon><i class="pi pi-plus" /></template>
+      <AuButton variant="primary" @click="openNewIn(null)" :icon="PlusIcon">
         {{ $t('links.newLink') }}
       </AuButton>
       <AuTooltip v-if="!isEmpty" :content="reordering ? $t('links.reorderDone') : $t('links.reorder')" side="bottom">
@@ -139,9 +139,7 @@ function removeGroup(group: LinkGroup) {
           :label="reordering ? $t('links.reorderDone') : $t('links.reorder')"
           :aria-pressed="reordering"
           class="ml-auto shrink-0"
-          @click="reordering = !reordering"
-        >
-        <template #icon><i :class="reordering ? 'pi pi-check' : 'pi pi-sort-alt'" /></template>
+          @click="reordering = !reordering" :icon="reordering ? CheckIcon : ArrowUpDownIcon">
       </AuIconButton>
       </AuTooltip>
     </div>
@@ -153,7 +151,7 @@ function removeGroup(group: LinkGroup) {
 
     <EmptyState
       v-else-if="isEmpty"
-      icon="pi pi-link"
+      :icon="LinkIcon"
       :title="t('links.empty.title')"
       :subtitle="t('links.empty.subtitle')"
     />

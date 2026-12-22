@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuAlert, AuButton, AuDataTable, AuIconButton, AuNumberInput, AuTooltip } from 'audhumla'
+import { ArrowRightIcon, CheckIcon, CircleCheckIcon, ClockIcon, WalletIcon, XIcon } from '@lucide/vue'
+import { AuAlert, AuButton, AuDataTable, AuIcon, AuIconButton, AuNumberInput, AuTooltip } from 'audhumla'
 import { computed, onMounted, ref, watch, TransitionGroup } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MemberChip from '../MemberChip.vue'
@@ -110,7 +111,7 @@ async function undo(settlementId: number) {
       }}
     </AuAlert>
     <p v-if="data.common_count > 0" class="text-xs text-ink-faint flex items-center gap-1.5">
-      <i class="pi pi-wallet" />
+      <AuIcon :icon="WalletIcon" />
       {{
         $t(
           'expenses.balances.commonInfo',
@@ -120,7 +121,7 @@ async function undo(settlementId: number) {
       }}
     </p>
     <p v-if="data.pending_count > 0" class="text-xs text-ink-faint flex items-center gap-1.5">
-      <i class="pi pi-clock" />
+      <AuIcon :icon="ClockIcon" />
       {{
         $t(
           'expenses.balances.pendingInfo',
@@ -181,14 +182,14 @@ async function undo(settlementId: number) {
         v-if="data.debts_settled"
         class="tt-pop-in rounded-card border border-emerald-200 bg-brand-tint p-4 flex items-center gap-2 text-brand-strong font-medium"
       >
-        <i class="pi pi-check-circle" />
+        <AuIcon :icon="CircleCheckIcon" />
         {{ $t('expenses.balances.settled') }}
       </div>
 
       <div v-else class="bg-surface rounded-card border border-line p-4">
         <h3 class="text-sm font-semibold text-ink mb-3">{{ $t('expenses.balances.suggestedTitle') }}</h3>
         <p v-if="!data.settlements.length" class="text-sm text-ink-faint flex items-center gap-1.5">
-          <i class="pi pi-check-circle text-emerald-500" /> {{ $t('expenses.balances.allSquare') }}
+          <AuIcon :icon="CircleCheckIcon" class="text-emerald-500" /> {{ $t('expenses.balances.allSquare') }}
         </p>
         <TransitionGroup v-else tag="ul" name="tt-list" class="relative flex flex-col gap-2">
           <!-- flex-wrap: en móvil el botón baja a su propia línea en vez de
@@ -199,7 +200,7 @@ async function undo(settlementId: number) {
             class="flex flex-wrap items-center gap-2 text-sm text-ink"
           >
             <MemberChip :member="chipOf(t.from_id, t.from_name)" />
-            <i class="pi pi-arrow-right text-xs text-ink-faint" />
+            <AuIcon :icon="ArrowRightIcon" class="text-ink-faint" />
             <MemberChip :member="chipOf(t.to_id, t.to_name)" />
             <span class="ml-auto font-semibold tabular-nums">{{ money(t.amount_base) }}</span>
             <!-- acción ligera: la sección son chips y cifras, un botón sólido
@@ -211,9 +212,7 @@ async function undo(settlementId: number) {
                 size="sm"
                 collapse-label
                 :loading="settling"
-                @click="openPayment(t)"
-              >
-                <template #icon><i class="pi pi-check" /></template>
+                @click="openPayment(t)" :icon="CheckIcon">
                 {{ $t('expenses.balances.settle') }}
               </AuButton>
             </AuTooltip>
@@ -229,9 +228,9 @@ async function undo(settlementId: number) {
             :key="s.id"
             class="flex flex-wrap items-center gap-2 text-sm text-ink-secondary"
           >
-            <i class="pi pi-check-circle text-emerald-500 text-xs" />
+            <AuIcon :icon="CircleCheckIcon" class="text-emerald-500" />
             <MemberChip :member="chipOf(s.from_id, s.from_name)" />
-            <i class="pi pi-arrow-right text-xs text-ink-faint" />
+            <AuIcon :icon="ArrowRightIcon" class="text-ink-faint" />
             <MemberChip :member="chipOf(s.to_id, s.to_name)" />
             <span class="text-xs text-ink-faint">{{ formatDate(s.created_at) }}</span>
             <span class="ml-auto font-medium tabular-nums">{{ money(s.amount_base) }}</span>
@@ -241,9 +240,7 @@ async function undo(settlementId: number) {
                 variant="ghost"
                 size="sm"
                 :loading="settling"
-                @click="undo(s.id)"
-                >
-                <template #icon><i class="pi pi-times" /></template>
+                @click="undo(s.id)" :icon="XIcon">
               </AuIconButton>
             </AuTooltip>
           </li>

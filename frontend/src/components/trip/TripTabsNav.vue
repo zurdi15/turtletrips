@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { BriefcaseIcon, CalendarIcon, ChevronLeftIcon, ChevronRightIcon, HouseIcon, LinkIcon, MapPinIcon, PaperclipIcon, SettingsIcon, Share2Icon, SquareCheckIcon, TicketIcon, WalletIcon } from '@lucide/vue'
+import { AuIcon } from 'audhumla'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
@@ -10,17 +12,17 @@ const route = useRoute()
 const { t } = useI18n()
 
 const tabs = computed(() => [
-  { name: 'trip-overview', label: t('trips.tabs.overview'), icon: 'pi pi-home' },
-  { name: 'trip-places', label: t('trips.tabs.places'), icon: 'pi pi-map-marker' },
-  { name: 'trip-itinerary', label: t('trips.tabs.itinerary'), icon: 'pi pi-calendar' },
-  { name: 'trip-bookings', label: t('trips.tabs.bookings'), icon: 'pi pi-ticket' },
-  { name: 'trip-expenses', label: t('trips.tabs.expenses'), icon: 'pi pi-wallet' },
-  { name: 'trip-packing', label: t('trips.tabs.packing'), icon: 'pi pi-briefcase' },
-  { name: 'trip-checklist', label: t('trips.tabs.checklist'), icon: 'pi pi-check-square' },
-  { name: 'trip-links', label: t('trips.tabs.links'), icon: 'pi pi-link' },
-  { name: 'trip-files', label: t('trips.tabs.files'), icon: 'pi pi-paperclip' },
-  { name: 'trip-share', label: t('trips.tabs.share'), icon: 'pi pi-share-alt' },
-  { name: 'trip-settings', label: t('trips.tabs.settings'), icon: 'pi pi-cog' },
+  { name: 'trip-overview', label: t('trips.tabs.overview'), icon: HouseIcon },
+  { name: 'trip-places', label: t('trips.tabs.places'), icon: MapPinIcon },
+  { name: 'trip-itinerary', label: t('trips.tabs.itinerary'), icon: CalendarIcon },
+  { name: 'trip-bookings', label: t('trips.tabs.bookings'), icon: TicketIcon },
+  { name: 'trip-expenses', label: t('trips.tabs.expenses'), icon: WalletIcon },
+  { name: 'trip-packing', label: t('trips.tabs.packing'), icon: BriefcaseIcon },
+  { name: 'trip-checklist', label: t('trips.tabs.checklist'), icon: SquareCheckIcon },
+  { name: 'trip-links', label: t('trips.tabs.links'), icon: LinkIcon },
+  { name: 'trip-files', label: t('trips.tabs.files'), icon: PaperclipIcon },
+  { name: 'trip-share', label: t('trips.tabs.share'), icon: Share2Icon },
+  { name: 'trip-settings', label: t('trips.tabs.settings'), icon: SettingsIcon },
 ])
 
 // la tab clicada se marca activa al momento (optimista), sin esperar al router
@@ -142,7 +144,7 @@ onBeforeUnmount(() => {
         "
         @click="pendingTab = tab.name"
       >
-        <i :class="tab.icon" class="mr-1.5 text-xs" />{{ tab.label }}
+        <AuIcon :icon="tab.icon" class="mr-1.5" />{{ tab.label }}
       </router-link>
     </nav>
     <!-- atajos solo de puntero: con teclado se llega a cada tab y el foco
@@ -156,7 +158,7 @@ onBeforeUnmount(() => {
       @mousedown.prevent
       @click="scrollPage(-1)"
     >
-      <i class="pi pi-chevron-left" />
+      <AuIcon :icon="ChevronLeftIcon" />
     </button>
     <button
       v-if="overflowEnd"
@@ -167,7 +169,7 @@ onBeforeUnmount(() => {
       @mousedown.prevent
       @click="scrollPage(1)"
     >
-      <i class="pi pi-chevron-right" />
+      <AuIcon :icon="ChevronRightIcon" />
     </button>
   </div>
 </template>

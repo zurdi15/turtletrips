@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuIconButton, AuInput, AuSelect, AuTooltip } from 'audhumla'
+import { CheckIcon, CirclePlusIcon, XIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton, AuInput, AuSelect, AuTooltip } from 'audhumla'
 import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FALLBACK_CATEGORY_COLOR, useCategoriesStore } from '../../stores/categories'
@@ -93,18 +94,14 @@ async function create() {
           size="sm"
           :loading="saving"
           :disabled="!newName.trim()"
-          @click="create"
-        >
-        <template #icon><i class="pi pi-check" /></template>
+          @click="create" :icon="CheckIcon">
       </AuIconButton>
       </AuTooltip>
       <AuIconButton
         :label="t('common.actions.cancel')"
         variant="ghost"
         size="sm"
-        @click="creating = false"
-      >
-        <template #icon><i class="pi pi-times" /></template>
+        @click="creating = false" :icon="XIcon">
       </AuIconButton>
     </span>
   </div>
@@ -116,7 +113,7 @@ async function create() {
   >
     <template #item="{ item }">
       <span class="flex items-center gap-2 min-w-0">
-        <i v-if="item.value === NEW_CATEGORY" class="pi pi-plus-circle text-accent" />
+        <AuIcon :icon="CirclePlusIcon" v-if="item.value === NEW_CATEGORY" class="text-accent" />
         <span v-else class="w-2.5 h-2.5 rounded-full shrink-0" :style="{ background: item.color ?? undefined }" />
         <span class="truncate">{{ item.label }}</span>
       </span>

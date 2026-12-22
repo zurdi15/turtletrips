@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuAutoComplete, AuField, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
+import { MapPinIcon } from '@lucide/vue'
+import { AuAutoComplete, AuField, AuIcon, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TimeField from '../ui/TimeField.vue'
@@ -250,7 +251,7 @@ const { saving, save } = useFormDialog({
       />
       <template #hint>
         <p v-if="lat != null && lon != null" class="text-xs text-ink-faint">
-          <i class="pi pi-map-marker text-3xs" /> {{ lat.toFixed(5) }}, {{ lon.toFixed(5) }}
+          <AuIcon :icon="MapPinIcon" /> {{ lat.toFixed(5) }}, {{ lon.toFixed(5) }}
         </p>
       </template>
     </AuField>

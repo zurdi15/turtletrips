@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Booking, ItineraryItem, Place } from '../api/types'
+import { CloudIcon, CloudLightningIcon, CloudRainIcon, CloudSnowIcon, SunIcon } from '@lucide/vue'
 import { coordKey, itemCoord, pickDayCoords, sameForecast, weatherIcon } from './weather'
 
 function makePlace(id: number, lat: number | null, lon: number | null): Place {
@@ -63,11 +64,11 @@ describe('pickDayCoords', () => {
 
 describe('weatherIcon / coordKey', () => {
   it('mapea familias de códigos WMO', () => {
-    expect(weatherIcon(0)).toContain('sunny')
-    expect(weatherIcon(3)).toContain('cloudy')
-    expect(weatherIcon(63)).toContain('rainy')
-    expect(weatherIcon(75)).toContain('snowy')
-    expect(weatherIcon(95)).toContain('lightning')
+    expect(weatherIcon(0)).toBe(SunIcon)
+    expect(weatherIcon(3)).toBe(CloudIcon)
+    expect(weatherIcon(63)).toBe(CloudRainIcon)
+    expect(weatherIcon(75)).toBe(CloudSnowIcon)
+    expect(weatherIcon(95)).toBe(CloudLightningIcon)
   })
 
   it('coordKey agrupa a ~11 km', () => {

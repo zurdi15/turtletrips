@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CalendarIcon, CompassIcon, FlagIcon, PlusIcon, SlidersHorizontalIcon } from '@lucide/vue'
 import { AuButton, AuCollapse, AuSpinner } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -52,8 +53,8 @@ const countryCodes = computed(() => [...new Set(store.trips.flatMap((t) => t.cou
 const groupingOptions = computed(
   () =>
     [
-      { value: 'year', label: t('trips.grouping.byYear'), icon: 'pi pi-calendar' },
-      { value: 'status', label: t('trips.grouping.byStatus'), icon: 'pi pi-flag' },
+      { value: 'year', label: t('trips.grouping.byYear'), icon: CalendarIcon },
+      { value: 'status', label: t('trips.grouping.byStatus'), icon: FlagIcon },
     ] as const,
 )
 
@@ -88,15 +89,13 @@ function tripImage(trip: Trip): string | null {
 
     <EmptyState
       v-else-if="!store.trips.length"
-      icon="pi pi-compass"
+      :icon="CompassIcon"
       :title="t('trips.empty.title')"
       :subtitle="t('trips.empty.subtitle')"
     >
       <AuButton
         variant="primary"
-        @click="showForm = true"
-      >
-        <template #icon><i class="pi pi-plus" /></template>
+        @click="showForm = true" :icon="PlusIcon">
         {{ t('trips.actions.createTrip') }}
       </AuButton>
     </EmptyState>
@@ -112,18 +111,14 @@ function tripImage(trip: Trip): string | null {
             collapse-label
             :pressed="showFilters"
             :count="activeFilterCount || undefined"
-            @click="showFilters = !showFilters"
-          >
-            <template #icon><i class="pi pi-sliders-h" /></template>
+            @click="showFilters = !showFilters" :icon="SlidersHorizontalIcon">
             {{ $t('common.actions.filters') }}
           </AuButton>
           <ClusterBtn v-model="grouping" :options="groupingOptions" icon-only="mobile" :aria-label="t('trips.grouping.label')" />
           <AuButton
             variant="primary"
             class="ml-auto"
-            @click="showForm = true"
-          >
-            <template #icon><i class="pi pi-plus" /></template>
+            @click="showForm = true" :icon="PlusIcon">
             {{ t('trips.actions.newTrip') }}
           </AuButton>
         </div>

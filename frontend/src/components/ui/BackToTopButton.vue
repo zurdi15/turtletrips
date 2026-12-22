@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuIconButton, AuTooltip } from 'audhumla'
+import { ArrowUpIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton, AuTooltip } from 'audhumla'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 // Solo aparece al subir: mientras se lee hacia abajo taparía justo lo que se
@@ -38,9 +39,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', update))
           :label="$t('common.actions.backToTop')"
           variant="secondary"
           class="pointer-events-auto shadow-lift"
-          @click="goToTop"
-        >
-        <template #icon><i class="pi pi-arrow-up" /></template>
+          @click="goToTop" :icon="ArrowUpIcon">
       </AuIconButton>
       </AuTooltip>
     </div>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ArrowDownRightIcon, BedIcon, TicketIcon, TramFrontIcon } from '@lucide/vue'
+import { AuIcon } from 'audhumla'
 import AgendaBookingSection, { type AgendaRow } from '../itinerary/AgendaBookingSection.vue'
 import AgendaDayHeader from '../itinerary/AgendaDayHeader.vue'
 import AgendaItemRow from '../itinerary/AgendaItemRow.vue'
@@ -45,7 +47,7 @@ defineProps<{
     <AgendaBookingSection
       v-if="transportRows.length"
       tone="info"
-      icon="mdi mdi-plane-train"
+      :icon="TramFrontIcon"
       :title="$t('itinerary.agenda.transport')"
       :tripId="0"
       :rows="transportRows"
@@ -54,7 +56,7 @@ defineProps<{
     <AgendaBookingSection
       v-if="otherRows.length"
       tone="warn"
-      icon="pi pi-ticket"
+      :icon="TicketIcon"
       :title="$t('itinerary.agenda.bookings')"
       :tripId="0"
       :rows="otherRows"
@@ -81,7 +83,7 @@ defineProps<{
       :key="`cont-${cont.id}`"
       class="flex items-center gap-3 px-4 py-1.5 border-b border-line-faint last:border-b-0 text-sm text-nature-strong opacity-70"
     >
-      <i class="pi pi-arrow-down-right text-xs w-4 text-center" />
+      <AuIcon :icon="ArrowDownRightIcon" class="w-4 text-center" />
       <span class="w-24 shrink-0 text-xs">{{ $t('itinerary.agenda.continues') }}</span>
       <span class="italic">{{ cont.title }}</span>
     </div>
@@ -89,7 +91,7 @@ defineProps<{
     <AgendaBookingSection
       v-if="lodgingRows.length"
       tone="lodging"
-      icon="mdi mdi-bed"
+      :icon="BedIcon"
       :title="$t('itinerary.agenda.lodging')"
       :tripId="0"
       :rows="lodgingRows"

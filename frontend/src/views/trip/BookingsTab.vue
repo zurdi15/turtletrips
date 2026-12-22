@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { PlusIcon, TicketIcon } from '@lucide/vue'
+import { AuButton, AuIcon } from 'audhumla'
 import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
@@ -121,8 +122,7 @@ function copyCode(code: string) {
 <template>
   <div>
     <div class="flex items-center mb-4">
-      <AuButton variant="primary" @click="openNew">
-        <template #icon><i class="pi pi-plus" /></template>
+      <AuButton variant="primary" @click="openNew" :icon="PlusIcon">
         {{ $t('bookings.newBooking') }}
       </AuButton>
     </div>
@@ -131,7 +131,7 @@ function copyCode(code: string) {
 
     <EmptyState
       v-else-if="!store.items.length"
-      icon="pi pi-ticket"
+      :icon="TicketIcon"
       :title="$t('bookings.empty.title')"
       :subtitle="$t('bookings.empty.subtitle')"
     />
@@ -139,7 +139,7 @@ function copyCode(code: string) {
     <div v-else class="tt-stagger flex flex-col gap-8">
       <section v-for="group in grouped" :key="group.type">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-faint mb-3">
-          <i :class="BOOKING_TYPE_ICONS[group.type]" class="mr-1.5" />
+          <AuIcon :icon="BOOKING_TYPE_ICONS[group.type]" class="mr-1.5" />
           {{ $t(BOOKING_TYPE_KEYS[group.type]) }}
         </h2>
         <div class="flex flex-col gap-3">

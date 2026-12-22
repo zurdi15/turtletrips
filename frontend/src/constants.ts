@@ -1,3 +1,5 @@
+import { BanknoteIcon, BedIcon, BikeIcon, BookOpenIcon, BookUserIcon, BookmarkIcon, BriefcaseMedicalIcon, Building2Icon, BusIcon, CameraIcon, CarIcon, CardSimIcon, FileTextIcon, FolderIcon, FootprintsIcon, GlobeIcon, HouseIcon, LandmarkIcon, LightbulbIcon, MapIcon, MapPinIcon, MartiniIcon, MountainIcon, PlaneIcon, ShipIcon, ShoppingBagIcon, StarIcon, StoreIcon, SunIcon, TicketIcon, TrainFrontIcon, TreePalmIcon, UtensilsIcon, WarehouseIcon } from '@lucide/vue'
+import type { Component } from 'vue'
 import type { BookingType, PlaceCategory, TripStatus } from './api/types'
 import type { TransferMode } from './utils/transfers'
 
@@ -29,17 +31,17 @@ export const PLACE_CATEGORY_KEYS: Record<PlaceCategory, string> = {
   other: 'common.placeCategory.other',
 }
 
-export const PLACE_CATEGORY_ICONS: Record<PlaceCategory, string> = {
-  city: 'pi pi-building',
-  town: 'pi pi-home',
-  sight: 'pi pi-building-columns',
-  food: 'pi pi-shop',
-  museum: 'pi pi-warehouse',
-  nature: 'pi pi-sun',
-  viewpoint: 'pi pi-camera',
-  shopping: 'pi pi-shopping-bag',
-  lodging: 'mdi mdi-bed',
-  other: 'pi pi-map-marker',
+export const PLACE_CATEGORY_ICONS: Record<PlaceCategory, Component> = {
+  city: Building2Icon,
+  town: HouseIcon,
+  sight: LandmarkIcon,
+  food: StoreIcon,
+  museum: WarehouseIcon,
+  nature: SunIcon,
+  viewpoint: CameraIcon,
+  shopping: ShoppingBagIcon,
+  lodging: BedIcon,
+  other: MapPinIcon,
 }
 
 export const BOOKING_TYPE_KEYS: Record<BookingType, string> = {
@@ -90,15 +92,48 @@ export const LINK_GROUP_ICONS = [
   'web',
 ] as const
 
-export const BOOKING_TYPE_ICONS: Record<BookingType, string> = {
-  hotel: 'mdi mdi-bed',
-  flight: 'mdi mdi-airplane',
-  train: 'mdi mdi-train',
-  bus: 'mdi mdi-bus',
-  ferry: 'mdi mdi-ferry',
-  car_rental: 'mdi mdi-car',
-  activity: 'mdi mdi-ticket-outline',
-  other: 'mdi mdi-bookmark-outline',
+/** el componente Lucide de cada nombre guardado (los grupos guardan el nombre
+ * mdi de siempre; uno desconocido cae en la carpeta) */
+const LINK_GROUP_ICON_COMPONENTS: Record<string, Component> = {
+  'folder': FolderIcon,
+  'bed': BedIcon,
+  'airplane': PlaneIcon,
+  'train': TrainFrontIcon,
+  'bus': BusIcon,
+  'car': CarIcon,
+  'ferry': ShipIcon,
+  'passport': BookUserIcon,
+  'file-document': FileTextIcon,
+  'sim': CardSimIcon,
+  'silverware-fork-knife': UtensilsIcon,
+  'glass-cocktail': MartiniIcon,
+  'ticket': TicketIcon,
+  'map': MapIcon,
+  'camera': CameraIcon,
+  'shopping': ShoppingBagIcon,
+  'cash': BanknoteIcon,
+  'medical-bag': BriefcaseMedicalIcon,
+  'hiking': MountainIcon,
+  'beach': TreePalmIcon,
+  'star': StarIcon,
+  'lightbulb': LightbulbIcon,
+  'book-open-variant': BookOpenIcon,
+  'web': GlobeIcon,
+}
+
+export function linkGroupIcon(name: string | null | undefined): Component {
+  return (name && LINK_GROUP_ICON_COMPONENTS[name]) || FolderIcon
+}
+
+export const BOOKING_TYPE_ICONS: Record<BookingType, Component> = {
+  hotel: BedIcon,
+  flight: PlaneIcon,
+  train: TrainFrontIcon,
+  bus: BusIcon,
+  ferry: ShipIcon,
+  car_rental: CarIcon,
+  activity: TicketIcon,
+  other: BookmarkIcon,
 }
 
 // modo con el que se estiman los traslados entre paradas de un día
@@ -109,11 +144,11 @@ export const TRANSFER_MODE_KEYS: Record<TransferMode, string> = {
   car: 'common.transferMode.car',
 }
 
-export const TRANSFER_MODE_ICONS: Record<TransferMode, string> = {
-  walk: 'mdi mdi-walk',
-  bike: 'mdi mdi-bike',
-  transit: 'mdi mdi-bus',
-  car: 'mdi mdi-car',
+export const TRANSFER_MODE_ICONS: Record<TransferMode, Component> = {
+  walk: FootprintsIcon,
+  bike: BikeIcon,
+  transit: BusIcon,
+  car: CarIcon,
 }
 
 // Monedas del BCE (frankfurter) más las de destinos habituales: para estas

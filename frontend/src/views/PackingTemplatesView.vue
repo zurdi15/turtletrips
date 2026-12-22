@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuIconButton, AuInput, AuSelect, AuTooltip } from 'audhumla'
+import { ArrowUpDownIcon, BriefcaseIcon, CheckIcon, LockIcon, PencilIcon, Trash2Icon, XIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton, AuInput, AuSelect, AuTooltip } from 'audhumla'
 import { computed, onMounted, reactive, ref, watch, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
@@ -222,7 +223,7 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
       <div class="lg:col-span-2">
         <EmptyState
           v-if="!store.detail"
-          icon="pi pi-briefcase"
+          :icon="BriefcaseIcon"
           :title="$t('packing.templatesView.empty.title')"
           :subtitle="$t('packing.templatesView.empty.subtitle')"
         />
@@ -239,16 +240,12 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
               <AuIconButton
                 :label="$t('common.actions.save')"
                 variant="ghost"
-                @click="confirmRename"
-              >
-                <template #icon><i class="pi pi-check" /></template>
+                @click="confirmRename" :icon="CheckIcon">
               </AuIconButton>
               <AuIconButton
                 :label="$t('common.actions.cancel')"
                 variant="ghost"
-                @click="renaming = false"
-              >
-                <template #icon><i class="pi pi-times" /></template>
+                @click="renaming = false" :icon="XIcon">
               </AuIconButton>
             </template>
             <template v-else>
@@ -317,7 +314,7 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
                 <span
                   class="tt-pop-in inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-surface-muted text-ink-muted"
                 >
-                <i class="pi pi-lock text-3xs" /> {{ $t('packing.readOnly') }}
+                <AuIcon :icon="LockIcon" /> {{ $t('packing.readOnly') }}
               </span>
               </AuTooltip>
               <span class="flex-1" />
@@ -327,9 +324,7 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
                     :label="$t('packing.templatesView.rename')"
                     variant="ghost"
                     size="sm"
-                    @click="renaming = true; renameValue = store.detail.name"
-                  >
-                  <template #icon><i class="pi pi-pencil" /></template>
+                    @click="renaming = true; renameValue = store.detail.name" :icon="PencilIcon">
                 </AuIconButton>
                 </AuTooltip>
                 <AuTooltip :content="$t('packing.confirmRemoveTemplate.header')" side="top">
@@ -338,9 +333,7 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
                     variant="ghost"
                     tone="danger"
                     size="sm"
-                    @click="removeTemplate"
-                  >
-                  <template #icon><i class="pi pi-trash" /></template>
+                    @click="removeTemplate" :icon="Trash2Icon">
                 </AuIconButton>
                 </AuTooltip>
               </template>
@@ -368,9 +361,7 @@ function saveItem(item: PackingTemplateItem, payload: PackingAddPayload) {
                 :label="reordering ? $t('packing.reorderDone') : $t('packing.reorder')"
                 size="sm"
                 :aria-pressed="reordering"
-                @click="reordering = !reordering"
-              >
-              <template #icon><i :class="reordering ? 'pi pi-check' : 'pi pi-sort-alt'" /></template>
+                @click="reordering = !reordering" :icon="reordering ? CheckIcon : ArrowUpDownIcon">
             </AuIconButton>
             </AuTooltip>
           </div>

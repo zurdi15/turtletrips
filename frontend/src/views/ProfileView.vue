@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuChip, AuInput, AuTooltip } from 'audhumla'
+import { ShieldIcon, XIcon } from '@lucide/vue'
+import { AuButton, AuChip, AuIcon, AuInput, AuTooltip } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '../components/ui/PageHeader.vue'
@@ -156,9 +157,7 @@ async function removeAvatar() {
                 variant="ghost"
                 tone="danger"
                 v-if="traveler.avatar_url"
-                @click="removeAvatar"
-              >
-                <template #icon><i class="pi pi-times" /></template>
+                @click="removeAvatar" :icon="XIcon">
                 {{ t('profile.identity.removeAvatar') }}
               </AuButton>
             </div>
@@ -202,7 +201,7 @@ async function removeAvatar() {
             <dt class="text-ink-muted w-24">{{ t('profile.account.username') }}</dt>
             <dd class="text-ink font-medium flex items-center gap-2">
               {{ session.me.user.username }}
-              <AuChip size="sm" tone="accent" v-if="session.me.user.is_admin" class="tt-pop-in"><template #leading><i class="pi pi-shield" /></template>
+              <AuChip size="sm" tone="accent" v-if="session.me.user.is_admin" class="tt-pop-in"><template #leading><AuIcon :icon="ShieldIcon" /></template>
                 {{ t('profile.account.admin') }}
               </AuChip>
             </dd>

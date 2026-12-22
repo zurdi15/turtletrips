@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PlusIcon } from '@lucide/vue'
 import { AuButton } from 'audhumla'
 import CountrySelect from '../ui/CountrySelect.vue'
 
@@ -20,9 +21,7 @@ const codes = defineModel<string[]>('codes', { required: true })
   <div class="flex flex-wrap items-center gap-2 mb-3">
     <AuButton
       variant="primary"
-      @click="emit('add-city')"
-    >
-      <template #icon><i class="pi pi-plus" /></template>
+      @click="emit('add-city')" :icon="PlusIcon">
       {{ $t('world.search.addCity') }}
     </AuButton>
     <!-- acciones de la vista (orden, filtros) a la derecha de la misma fila -->
@@ -42,9 +41,7 @@ const codes = defineModel<string[]>('codes', { required: true })
       v-if="codes.length"
       class="tt-pop-in max-sm:w-full sm:order-3"
       :loading="adding"
-      @click="emit('add')"
-    >
-      <template #icon><i class="pi pi-plus" /></template>
+      @click="emit('add')" :icon="PlusIcon">
       {{ $t('world.search.addCountries', { n: codes.length }, codes.length) }}
     </AuButton>
   </div>

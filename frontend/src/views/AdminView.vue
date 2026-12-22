@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { KeyRoundIcon, PencilIcon, PlusIcon, ShieldIcon, Trash2Icon, UserMinusIcon, UserPlusIcon } from '@lucide/vue'
 import { AuButton, AuInput, AuMenu, type AuMenuEntry } from 'audhumla'
 import { computed, onMounted, provide, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -17,7 +18,6 @@ import { useTravelersStore } from '../stores/travelers'
 import { useUsersStore } from '../stores/users'
 import { useConfirmDelete } from '../composables/useConfirmDelete'
 import { useNotify } from '../composables/useNotify'
-import { fontIcon } from '../utils/fontIcon'
 
 const travelers = useTravelersStore()
 const families = useFamiliesStore()
@@ -141,23 +141,23 @@ const menuItems = computed<AuMenuEntry[]>(() => {
   if (!traveler) return []
   const user = menuUser.value
   const entries: AuMenuEntry[] = [
-    { label: t('common.actions.rename'), icon: fontIcon('pi pi-pencil'), onSelect: () => (renameRequest.value = traveler.id) },
+    { label: t('common.actions.rename'), icon: PencilIcon, onSelect: () => (renameRequest.value = traveler.id) },
     { type: 'separator' },
   ]
   if (!traveler.has_user) {
-    entries.push({ label: t('travelers.account.createAction'), icon: fontIcon('pi pi-user-plus'), onSelect: createAccount })
+    entries.push({ label: t('travelers.account.createAction'), icon: UserPlusIcon, onSelect: createAccount })
   } else if (user) {
     entries.push(
-      { label: t('travelers.account.resetPassword'), icon: fontIcon('pi pi-key'), onSelect: resetPassword },
+      { label: t('travelers.account.resetPassword'), icon: KeyRoundIcon, onSelect: resetPassword },
       {
         label: user.is_admin ? t('travelers.account.revokeAdmin') : t('travelers.account.makeAdmin'),
-        icon: fontIcon('pi pi-shield'),
+        icon: ShieldIcon,
         disabled: menuIsSelf.value,
         onSelect: toggleAdmin,
       },
       {
         label: t('travelers.account.deleteAction'),
-        icon: fontIcon('pi pi-user-minus'),
+        icon: UserMinusIcon,
         tone: 'danger',
         disabled: menuIsSelf.value,
         onSelect: removeAccount,
@@ -177,7 +177,7 @@ const menuItems = computed<AuMenuEntry[]>(() => {
   if (!traveler.has_user) {
     entries.push(
       { type: 'separator' },
-      { label: t('common.actions.delete'), icon: fontIcon('pi pi-trash'), tone: 'danger', onSelect: () => remove(traveler) },
+      { label: t('common.actions.delete'), icon: Trash2Icon, tone: 'danger', onSelect: () => remove(traveler) },
     )
   }
   return entries
@@ -279,9 +279,7 @@ async function moveFamily(familyId: number | null) {
         <AuButton
           variant="primary"
           class="self-start"
-          @click="showTravelerForm = true"
-        >
-          <template #icon><i class="pi pi-user-plus" /></template>
+          @click="showTravelerForm = true" :icon="UserPlusIcon">
           {{ t('travelers.newAction') }}
         </AuButton>
         <div v-if="session.isAdmin" class="flex gap-2">
@@ -294,9 +292,7 @@ async function moveFamily(familyId: number | null) {
           <AuButton
             collapse-label
             variant="secondary" class="shrink-0"
-            @click="addFamily"
-          >
-            <template #icon><i class="pi pi-plus" /></template>
+            @click="addFamily" :icon="PlusIcon">
       {{ t('common.actions.add') }}
     </AuButton>
         </div>

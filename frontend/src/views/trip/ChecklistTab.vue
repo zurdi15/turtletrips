@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCheckbox, AuProgress, AuTooltip } from 'audhumla'
+import { CalendarIcon, ExternalLinkIcon, PlusIcon, SquareCheckIcon } from '@lucide/vue'
+import { AuButton, AuCheckbox, AuIcon, AuProgress, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import EmptyState from '../../components/EmptyState.vue'
@@ -54,8 +55,7 @@ const { showForm, editing, openNew, openEdit, removeItem } = useCrudView<Checkli
   <div>
     <!-- alta y progreso en la misma fila -->
     <div class="flex items-center gap-4 mb-4">
-      <AuButton variant="primary" @click="openNew">
-        <template #icon><i class="pi pi-plus" /></template>
+      <AuButton variant="primary" @click="openNew" :icon="PlusIcon">
         {{ $t('checklist.newTask') }}
       </AuButton>
       <div v-if="!initialLoading && store.items.length" class="flex-1 min-w-0">
@@ -72,7 +72,7 @@ const { showForm, editing, openNew, openEdit, removeItem } = useCrudView<Checkli
 
       <EmptyState
         v-if="!store.items.length"
-        icon="pi pi-check-square"
+        :icon="SquareCheckIcon"
         :title="t('checklist.empty.title')"
         :subtitle="t('checklist.empty.subtitle')"
       />
@@ -100,7 +100,7 @@ const { showForm, editing, openNew, openEdit, removeItem } = useCrudView<Checkli
                 class="inline-flex items-center gap-1 text-xs whitespace-nowrap"
                 :class="isOverdue(item, todayIso) ? 'text-red-600 font-medium' : 'text-ink-faint'"
               >
-                <i class="pi pi-calendar text-2xs" />
+                <AuIcon :icon="CalendarIcon" />
                 {{ formatDate(item.due_date) }}
               </span>
               <AuTooltip v-if="item.url" :content="$t('checklist.linkTooltip')" side="top">
@@ -111,7 +111,7 @@ const { showForm, editing, openNew, openEdit, removeItem } = useCrudView<Checkli
                   class="text-info hover:underline text-xs"
                   @click.stop
                 >
-                <i class="pi pi-external-link" />
+                <AuIcon :icon="ExternalLinkIcon" />
               </a>
               </AuTooltip>
             </div>

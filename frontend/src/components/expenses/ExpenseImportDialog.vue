@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowLeftIcon, CheckIcon, UploadIcon } from '@lucide/vue'
 import { AuAlert, AuButton, AuChip, AuDataTable, AuDialog } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -86,7 +87,7 @@ async function confirmImport() {
       </p>
       <UploadButton
         :label="$t('expenses.import.chooseFile')"
-        icon="pi pi-upload"
+        :icon="UploadIcon"
         accept=".csv,text/csv"
         :loading="loading"
         @file="onFileChosen"
@@ -105,9 +106,7 @@ async function confirmImport() {
         <AuButton
           variant="ghost"
           size="sm"
-          @click="reset"
-        >
-          <template #icon><i class="pi pi-arrow-left" /></template>
+          @click="reset" :icon="ArrowLeftIcon">
           {{ $t('expenses.import.chooseAnother') }}
         </AuButton>
       </div>
@@ -144,9 +143,7 @@ async function confirmImport() {
         v-if="preview"
         :disabled="!preview.valid_rows.length"
         :loading="importing"
-        @click="confirmImport"
-      >
-        <template #icon><i class="pi pi-check" /></template>
+        @click="confirmImport" :icon="CheckIcon">
         {{ $t('expenses.import.confirm', { n: preview.valid_rows.length }) }}
       </AuButton>
     </template>

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { AuChip, AuTooltip } from 'audhumla'
+import { CircleCheckIcon } from '@lucide/vue'
+import { AuChip, AuIcon, AuTooltip } from 'audhumla'
 </script>
 
 <template>
   <AuTooltip :content="$t('trips.settled.tooltip')" side="bottom">
-    <AuChip size="sm" tone="accent" class="tt-pop-in"><template #leading><i class="pi pi-check-circle" /></template>
+    <AuChip size="sm" tone="accent" class="tt-pop-in"><template #leading><AuIcon :icon="CircleCheckIcon" /></template>
     {{ $t('trips.settled.label') }}
   </AuChip>
   </AuTooltip>

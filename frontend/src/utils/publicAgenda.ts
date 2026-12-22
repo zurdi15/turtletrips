@@ -3,6 +3,8 @@
 //
 // Reutiliza las cabeceras de utils/itinerary.ts ("Vuelo: 07:30", "Check-in:
 // 15:00") para que el plan compartido se lea igual que dentro de la app.
+import type { Component } from 'vue'
+import { HourglassIcon, TriangleAlertIcon } from '@lucide/vue'
 import type { Booking, ItineraryItem, Place } from '../api/types'
 import { BOOKING_TYPE_ICONS } from '../constants'
 import {
@@ -31,7 +33,7 @@ export interface PublicDayRow {
    *  versión imprimible puede enseñar las dos */
   note: string | null
   tone: RowTone
-  icon: string | null
+  icon: Component | null
   /** transporte: tipo y horas (salida–llegada) por separado para pintarlos
    *  con tipografía propia; head queda como fallback plano */
   transport?: TransportRowView
@@ -77,8 +79,8 @@ export function buildPublicDay(
       tone: view.shortLayover ? 'warn' : 'info',
       icon: layover
         ? view.shortLayover
-          ? 'mdi mdi-alert-outline'
-          : 'mdi mdi-timer-sand'
+          ? TriangleAlertIcon
+          : HourglassIcon
         : BOOKING_TYPE_ICONS[entry.b.type],
       transport: view,
     })

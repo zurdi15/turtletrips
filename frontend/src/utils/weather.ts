@@ -1,3 +1,5 @@
+import type { Component } from 'vue'
+import { CloudFogIcon, CloudIcon, CloudLightningIcon, CloudRainIcon, CloudRainWindIcon, CloudSnowIcon, CloudSunIcon, CloudSunRainIcon, SunIcon } from '@lucide/vue'
 import type { Booking, DayForecast, ItineraryItem, Place } from '../api/types'
 
 export interface Coord {
@@ -5,18 +7,18 @@ export interface Coord {
   lon: number
 }
 
-/** icono mdi para cada código WMO de Open-Meteo (agrupados por familia) */
-export function weatherIcon(code: number): string {
-  if (code === 0) return 'mdi mdi-weather-sunny'
-  if (code <= 2) return 'mdi mdi-weather-partly-cloudy'
-  if (code === 3) return 'mdi mdi-weather-cloudy'
-  if (code === 45 || code === 48) return 'mdi mdi-weather-fog'
-  if (code >= 51 && code <= 57) return 'mdi mdi-weather-partly-rainy'
-  if (code === 61 || code === 63 || code === 66) return 'mdi mdi-weather-rainy'
-  if (code === 65 || code === 67 || (code >= 80 && code <= 82)) return 'mdi mdi-weather-pouring'
-  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'mdi mdi-weather-snowy'
-  if (code >= 95) return 'mdi mdi-weather-lightning-rainy'
-  return 'mdi mdi-weather-partly-cloudy'
+/** icono Lucide para cada código WMO de Open-Meteo (agrupados por familia) */
+export function weatherIcon(code: number): Component {
+  if (code === 0) return SunIcon
+  if (code <= 2) return CloudSunIcon
+  if (code === 3) return CloudIcon
+  if (code === 45 || code === 48) return CloudFogIcon
+  if (code >= 51 && code <= 57) return CloudSunRainIcon
+  if (code === 61 || code === 63 || code === 66) return CloudRainIcon
+  if (code === 65 || code === 67 || (code >= 80 && code <= 82)) return CloudRainWindIcon
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return CloudSnowIcon
+  if (code >= 95) return CloudLightningIcon
+  return CloudSunIcon
 }
 
 /** la agenda solo avisa de lluvia desde este % de probabilidad */

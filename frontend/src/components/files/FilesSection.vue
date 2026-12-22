@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { DownloadIcon, PencilIcon, Trash2Icon } from '@lucide/vue'
 import RowActions from '../ui/RowActions.vue'
-import { AuChip, AuDataTable, AuIconButton, AuTooltip } from 'audhumla'
+import { AuChip, AuDataTable, AuIcon, AuIconButton, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import EntityLink from '../trip/EntityLink.vue'
@@ -8,7 +9,7 @@ import type { Attachment } from '../../api/types'
 import { useAttachmentsStore } from '../../stores/attachments'
 import { formatDate } from '../../composables/useMoney'
 import { useMediaQuery } from '../../composables/useMediaQuery'
-import { fileIcon, formatSize } from '../../utils/files'
+import { fileIcon, fileIconTone, formatSize } from '../../utils/files'
 
 // Una sección de la pestaña Ficheros (documentación del viaje o recibos de
 // gastos): tabla en escritorio y, en móvil, tarjetas con cada dato en su
@@ -56,7 +57,7 @@ function rowClass(row: Attachment): string {
   >
     <template #cell-file="{ row }">
         <div class="flex items-center gap-2">
-          <i :class="fileIcon(row.content_type)" />
+          <AuIcon :icon="fileIcon(row.content_type)" :class="fileIconTone(row.content_type)" />
           <a
             :href="store.downloadUrl(row.id, true)"
             target="_blank"
@@ -94,9 +95,7 @@ function rowClass(row: Attachment): string {
               :label="$t('bookings.files.rename.action')"
               variant="ghost"
               size="sm"
-              @click="$emit('rename', row)"
-            >
-            <template #icon><i class="pi pi-pencil" /></template>
+              @click="$emit('rename', row)" :icon="PencilIcon">
           </AuIconButton>
           </AuTooltip>
           <AuIconButton
@@ -105,18 +104,14 @@ function rowClass(row: Attachment): string {
               download
               :label="$t('common.actions.download')"
               variant="ghost"
-              size="sm"
-            >
-              <template #icon><i class="pi pi-download" /></template>
+              size="sm" :icon="DownloadIcon">
             </AuIconButton>
           <AuIconButton
             :label="$t('common.actions.delete')"
             variant="ghost"
             tone="danger"
             size="sm"
-            @click="$emit('remove', row.id, row.original_name)"
-          >
-            <template #icon><i class="pi pi-trash" /></template>
+            @click="$emit('remove', row.id, row.original_name)" :icon="Trash2Icon">
           </AuIconButton>
         </div>
     </template>
@@ -131,7 +126,7 @@ function rowClass(row: Attachment): string {
       :class="rowClass(att)"
     >
       <div class="flex items-start gap-2">
-        <i :class="fileIcon(att.content_type)" class="mt-0.5 shrink-0" />
+        <AuIcon :icon="fileIcon(att.content_type)" :class="fileIconTone(att.content_type)" class="mt-0.5 shrink-0" />
         <a
           :href="store.downloadUrl(att.id, true)"
           target="_blank"
@@ -147,9 +142,7 @@ function rowClass(row: Attachment): string {
             download
             :label="$t('common.actions.download')"
             variant="ghost"
-            size="sm"
-          >
-            <template #icon><i class="pi pi-download" /></template>
+            size="sm" :icon="DownloadIcon">
           </AuIconButton>
           <RowActions always @edit="$emit('rename', att)" @remove="$emit('remove', att.id, att.original_name)" />
         </div>

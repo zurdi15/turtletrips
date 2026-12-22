@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowLeftIcon, PrinterIcon } from '@lucide/vue'
 import { RouterLink } from 'vue-router'
 import { AuButton, AuCheckbox } from 'audhumla'
 import type { PrintOptions } from '../../utils/print'
@@ -18,9 +19,7 @@ defineEmits<{ print: [] }>()
       :as="RouterLink"
       :to="backTo"
       variant="ghost"
-      size="sm"
-    >
-      <template #icon><i class="pi pi-arrow-left" /></template>
+      size="sm" :icon="ArrowLeftIcon">
       {{ $t('print.back') }}
     </AuButton>
 
@@ -44,9 +43,7 @@ defineEmits<{ print: [] }>()
       variant="primary"
       size="sm"
       class="ml-auto"
-      @click="$emit('print')"
-    >
-      <template #icon><i class="pi pi-print" /></template>
+      @click="$emit('print')" :icon="PrinterIcon">
       {{ $t('print.action') }}
     </AuButton>
   </div>

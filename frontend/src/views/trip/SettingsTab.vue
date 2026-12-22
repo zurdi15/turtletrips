@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CheckIcon, Trash2Icon } from '@lucide/vue'
 import { AuButton } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -61,9 +62,7 @@ function removeTrip() {
         <AuButton
           variant="primary"
           :loading="saving"
-          @click="save"
-        >
-          <template #icon><i class="pi pi-check" /></template>
+          @click="save" :icon="CheckIcon">
           {{ t('trips.settings.saveChanges') }}
         </AuButton>
       </div>
@@ -78,9 +77,7 @@ function removeTrip() {
       <AuButton
         variant="secondary"
         tone="danger"
-        @click="removeTrip"
-      >
-        <template #icon><i class="pi pi-trash" /></template>
+        @click="removeTrip" :icon="Trash2Icon">
         {{ t('trips.settings.deleteTrip') }}
       </AuButton>
     </section>

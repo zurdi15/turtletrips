@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuTextarea } from 'audhumla'
+import { PencilIcon } from '@lucide/vue'
+import { AuButton, AuIcon, AuIconButton, AuTextarea } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Trip } from '../../api/types'
@@ -65,9 +66,7 @@ async function save() {
         variant="ghost"
         size="sm"
         v-else
-        @click="startEdit"
-      >
-        <template #icon><i class="pi pi-pencil" /></template>
+        @click="startEdit" :icon="PencilIcon">
       </AuIconButton>
     </div>
     <AuTextarea

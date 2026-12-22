@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { ArrowLeftIcon, ServerIcon } from '@lucide/vue'
+import { AuButton, AuIcon } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -22,7 +23,7 @@ const sent = ref(false)
         <div
           class="tt-pop-in rounded-card border border-brand-tint-strong bg-brand-tint p-4 flex gap-3"
         >
-          <i class="pi pi-server text-brand-strong mt-0.5" />
+          <AuIcon :icon="ServerIcon" class="text-brand-strong mt-0.5" />
           <div class="flex flex-col gap-1">
             <p class="text-sm font-semibold text-ink-heading">
               {{ t('auth.forgot.sent.title') }}
@@ -41,9 +42,7 @@ const sent = ref(false)
     <AuButton
       variant="ghost"
       size="sm"
-      @click="router.push({ name: 'login' })"
-    >
-      <template #icon><i class="pi pi-arrow-left" /></template>
+      @click="router.push({ name: 'login' })" :icon="ArrowLeftIcon">
       {{ t('auth.forgot.back') }}
     </AuButton>
   </AuthCard>

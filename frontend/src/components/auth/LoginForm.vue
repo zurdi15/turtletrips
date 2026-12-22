@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { LogInIcon } from '@lucide/vue'
 import { AuAlert, AuButton, AuField, AuInput, AuPasswordInput } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -73,9 +74,7 @@ async function submit() {
       data-testid="sso-btn"
       :loading="redirecting"
       @click="startSso"
-      :aria-label="t('auth.sso.button')"
-    >
-      <template #icon><i class="pi pi-sign-in" /></template>
+      :aria-label="t('auth.sso.button')" :icon="LogInIcon">
       SSO
     </AuButton>
     <RouterLink

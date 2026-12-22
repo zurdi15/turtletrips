@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { FlagIcon, XIcon } from '@lucide/vue'
 import { AuButton, AuInput, AuMultiSelect } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -89,18 +90,14 @@ const filters = computed(() => props.filters)
     <AuButton
       :variant="!countriesOnly ? 'secondary' : 'primary'"
       size="sm"
-      @click="$emit('update:countriesOnly', !countriesOnly)"
-    >
-      <template #icon><i class="pi pi-flag" /></template>
+      @click="$emit('update:countriesOnly', !countriesOnly)" :icon="FlagIcon">
       {{ t('world.filters.countriesOnly') }}
     </AuButton>
     <AuButton
       variant="ghost"
       size="sm"
       v-if="activeFilterCount"
-      @click="$emit('clear')"
-    >
-      <template #icon><i class="pi pi-times" /></template>
+      @click="$emit('clear')" :icon="XIcon">
       {{ t('common.actions.clear') }}
     </AuButton>
   </div>

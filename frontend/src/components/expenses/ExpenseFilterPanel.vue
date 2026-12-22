@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { XIcon } from '@lucide/vue'
 import { AuButton, AuInput, AuMultiSelect, AuSelect } from 'audhumla'
 import DateRangePicker from '../DateRangePicker.vue'
 import PayerSelect from '../PayerSelect.vue'
@@ -67,9 +68,7 @@ defineEmits<{ clear: [] }>()
     <AuButton
       variant="ghost"
       v-if="activeFilterCount"
-      @click="$emit('clear')"
-    >
-      <template #icon><i class="pi pi-times" /></template>
+      @click="$emit('clear')" :icon="XIcon">
       {{ $t('common.actions.clear') }}
     </AuButton>
   </div>

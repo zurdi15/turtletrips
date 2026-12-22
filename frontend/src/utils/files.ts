@@ -1,9 +1,18 @@
 // Helpers puros para presentar ficheros adjuntos (icono por tipo y tamaño legible)
+import { FileIcon, FileTextIcon, ImageIcon } from '@lucide/vue'
+import type { Component } from 'vue'
 
-export function fileIcon(contentType: string): string {
-  if (contentType === 'application/pdf') return 'pi pi-file-pdf text-red-500'
-  if (contentType.startsWith('image/')) return 'pi pi-image text-sky-500'
-  return 'pi pi-file text-ink-faint'
+/** icono Lucide por tipo de fichero (con su color en `fileIconTone`) */
+export function fileIcon(contentType: string): Component {
+  if (contentType === 'application/pdf') return FileTextIcon
+  if (contentType.startsWith('image/')) return ImageIcon
+  return FileIcon
+}
+
+export function fileIconTone(contentType: string): string {
+  if (contentType === 'application/pdf') return 'text-red-500'
+  if (contentType.startsWith('image/')) return 'text-sky-500'
+  return 'text-ink-faint'
 }
 
 export function formatSize(bytes: number): string {

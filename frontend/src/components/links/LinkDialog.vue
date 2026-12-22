@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, AuMedia, AuSelect, AuTextarea } from 'audhumla'
-import { computed, nextTick, ref, watch } from 'vue'
+import { FolderPlusIcon, GlobeIcon, ImageIcon, XIcon } from '@lucide/vue'
+import { AuButton, AuField, AuIcon, AuInput, AuMedia, AuSelect, AuTextarea } from 'audhumla'
+import { computed, nextTick, ref, watch, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormDialog from '../ui/FormDialog.vue'
 import UploadButton from '../ui/UploadButton.vue'
@@ -44,9 +45,9 @@ const pendingPreview = computed(() =>
 // "Nuevo bloque" va el primero y con un filete debajo: es una acción, no un
 // bloque más de la lista
 const groupOptions = computed(() => [
-  { value: NEW_GROUP, label: t('links.newGroup'), iconClass: 'pi pi-folder-plus' as string | null },
-  { value: NO_GROUP, label: t('links.noGroup'), iconClass: null },
-  ...groups.items.map((g) => ({ value: g.id, label: g.name, iconClass: null })),
+  { value: NEW_GROUP, label: t('links.newGroup'), icon: FolderPlusIcon as Component | undefined },
+  { value: NO_GROUP, label: t('links.noGroup'), icon: undefined },
+  ...groups.items.map((g) => ({ value: g.id, label: g.name, icon: undefined })),
 ])
 
 // elegir "Nuevo bloque" lleva el foco al nombre (autofocus no vale en un
@@ -172,7 +173,7 @@ async function removeImage() {
       >
         <template #item="{ item }">
           <span class="flex items-center gap-2">
-            <i v-if="item.iconClass" :class="item.iconClass" />
+            <AuIcon :icon="item.icon" v-if="item.icon" />
             {{ item.label }}
           </span>
         </template>
@@ -208,14 +209,12 @@ async function removeImage() {
           variant="secondary"
           v-if="link"
           :loading="imageBusy"
-          @click="fetchFromWeb"
-        >
-          <template #icon><i class="pi pi-globe" /></template>
+          @click="fetchFromWeb" :icon="GlobeIcon">
           {{ $t('links.dialog.fetchImage') }}
         </AuButton>
         <UploadButton
           :label="$t('links.dialog.uploadImage')"
-          icon="pi pi-image"
+          :icon="ImageIcon"
           severity="secondary"
           outlined
           accept="image/*"
@@ -227,9 +226,7 @@ async function removeImage() {
           tone="danger"
           v-if="imageUrl || pendingImage"
           :disabled="imageBusy"
-          @click="removeImage"
-        >
-          <template #icon><i class="pi pi-times" /></template>
+          @click="removeImage" :icon="XIcon">
           {{ $t('links.dialog.removeImage') }}
         </AuButton>
       </div>

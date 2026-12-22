@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuAlert, AuButton, AuCheckbox, AuIconButton, AuInput, AuTooltip } from 'audhumla'
+import { CheckIcon, CircleXIcon, CopyIcon, LockIcon, RefreshCwIcon, Share2Icon } from '@lucide/vue'
+import { AuAlert, AuButton, AuCheckbox, AuIcon, AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { api } from '../../api/client'
@@ -113,9 +114,7 @@ function copy() {
           <AuIconButton
             :label="t('share.link.copyTooltip')"
             variant="secondary"
-            @click="copy"
-          >
-          <template #icon><i class="pi pi-copy" /></template>
+            @click="copy" :icon="CopyIcon">
         </AuIconButton>
         </AuTooltip>
       </div>
@@ -124,18 +123,14 @@ function copy() {
           variant="primary"
           size="sm"
           :loading="working"
-          @click="share"
-        >
-          <template #icon><i class="pi pi-check" /></template>
+          @click="share" :icon="CheckIcon">
           {{ t('share.link.save') }}
         </AuButton>
         <AuTooltip :content="t('share.link.rotateTooltip')" side="top">
           <AuButton
             variant="ghost"
             size="sm"
-            @click="rotate"
-          >
-          <template #icon><i class="pi pi-refresh" /></template>
+            @click="rotate" :icon="RefreshCwIcon">
           {{ t('share.link.rotate') }}
         </AuButton>
         </AuTooltip>
@@ -144,9 +139,7 @@ function copy() {
           tone="danger"
           size="sm"
           class="ml-auto"
-          @click="stop"
-        >
-          <template #icon><i class="pi pi-times-circle" /></template>
+          @click="stop" :icon="CircleXIcon">
           {{ t('share.link.stop') }}
         </AuButton>
       </div>
@@ -156,15 +149,13 @@ function copy() {
       v-else
       class="w-fit"
       :loading="working"
-      @click="share"
-    >
-      <template #icon><i class="pi pi-share-alt" /></template>
+      @click="share" :icon="Share2Icon">
       {{ t('share.link.start') }}
     </AuButton>
 
     <!-- qué nunca sale del enlace: una nota discreta, no un aviso -->
     <p class="flex gap-2 text-xs text-ink-faint">
-      <i class="pi pi-lock mt-0.5 shrink-0 text-3xs" />
+      <AuIcon :icon="LockIcon" class="mt-0.5 shrink-0" />
       <span>{{ t('share.link.privacy') }}</span>
     </p>
   </div>

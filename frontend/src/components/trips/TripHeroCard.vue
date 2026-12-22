@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuMedia } from 'audhumla'
+import { PlaneIcon } from '@lucide/vue'
+import { AuIcon, AuMedia } from 'audhumla'
 import { focusStyle } from '../../utils/imageFocus'
 import type { Trip } from '../../api/types'
 import { daysUntil } from '../../utils/dates'
@@ -29,7 +30,7 @@ defineProps<{ trip: Trip; image: string | null }>()
           <div class="min-w-0">
             <p class="text-xs font-semibold uppercase tracking-widest text-white/70 mb-1">
               <template v-if="trip.status === 'ongoing'">
-                <i class="mdi mdi-airplane text-xs" /> {{ $t('common.tripStatus.ongoing') }}
+                <AuIcon :icon="PlaneIcon" size="xs" /> {{ $t('common.tripStatus.ongoing') }}
               </template>
               <template v-else>{{ $t('trips.hero.upcoming') }}</template>
             </p>

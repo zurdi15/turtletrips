@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CalendarIcon, ChartColumnIcon, CompassIcon, GlobeIcon, WalletIcon } from '@lucide/vue'
 import { AuChip, AuProgress } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -65,10 +66,10 @@ const metric = ref<Metric>('days')
 const metricOptions = computed(
   () =>
     [
-      { value: 'days', label: t('world.years.metricDays'), icon: 'pi pi-calendar' },
-      { value: 'trips', label: t('world.years.metricTrips'), icon: 'pi pi-compass' },
-      { value: 'countries', label: t('world.years.metricCountries'), icon: 'pi pi-globe' },
-      { value: 'spent', label: t('world.years.metricSpent'), icon: 'pi pi-wallet' },
+      { value: 'days', label: t('world.years.metricDays'), icon: CalendarIcon },
+      { value: 'trips', label: t('world.years.metricTrips'), icon: CompassIcon },
+      { value: 'countries', label: t('world.years.metricCountries'), icon: GlobeIcon },
+      { value: 'spent', label: t('world.years.metricSpent'), icon: WalletIcon },
     ] as const,
 )
 
@@ -168,7 +169,7 @@ const chartOptions = computed(() => {
 
   <EmptyState
     v-else-if="!years.length && !countryCodes.length"
-    icon="pi pi-chart-bar"
+    :icon="ChartColumnIcon"
     :title="t('world.years.emptyTitle')"
     :subtitle="t('world.years.emptySubtitle')"
   />

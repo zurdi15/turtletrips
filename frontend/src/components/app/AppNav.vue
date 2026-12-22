@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { AuMenu, type AuMenuEntry } from 'audhumla'
+import { LogOutIcon, SettingsIcon, ShieldIcon, UserIcon } from '@lucide/vue'
+import { AuIcon, AuMenu, type AuMenuEntry } from 'audhumla'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { fontIcon } from '../../utils/fontIcon'
 import BrandMark from '../BrandMark.vue'
 import TravelerAvatar from '../ui/TravelerAvatar.vue'
 import { useMediaQuery } from '../../composables/useMediaQuery'
@@ -20,34 +20,7 @@ const isDesktop = useMediaQuery('(min-width: 640px)')
 
 const { items: navItems, activeIndex, pendingTo } = useNavItems()
 
-// --- skeleton hasta que las fuentes de iconos estén listas ---
-// Los glifos pi/mdi llegan por @font-face: hasta que cargan, los ítems se
-// pintan sin icono y cambian de ancho de golpe (y el guion se mide mal).
-// Mientras tanto se muestran skeletons con la silueta de los ítems.
-
-const ICON_FONTS = ["1rem 'primeicons'", "1rem 'Material Design Icons'"] as const
-
-function iconFontsLoaded(): boolean {
-  try {
-    return ICON_FONTS.every((font) => document.fonts.check(font))
-  } catch {
-    return true // sin Font Loading API, mejor no bloquear la nav
-  }
-}
-
-// recarga en caliente con fuentes cacheadas: ni un frame de skeleton
-const navReady = ref(iconFontsLoaded())
-
 onMounted(async () => {
-  if (!navReady.value) {
-    try {
-      await Promise.all(ICON_FONTS.map((font) => document.fonts.load(font)))
-      await document.fonts.ready
-    } catch {
-      /* sin Font Loading API: se muestra igualmente */
-    }
-    navReady.value = true
-  }
   await nextTick()
   placeDash(true)
   window.addEventListener('resize', onResize)
@@ -93,14 +66,14 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 // el nombre del viajero lo titula y el usuario va como cabecera
 const menuItems = computed<AuMenuEntry[]>(() => [
   { type: 'label', label: session.me?.user.username ?? '' },
-  { label: t('common.userMenu.profile'), icon: fontIcon('pi pi-user'), onSelect: () => router.push('/profile') },
+  { label: t('common.userMenu.profile'), icon: UserIcon, onSelect: () => router.push('/profile') },
   // el panel de administración (usuarios, viajeros, familias): solo admin
   ...(session.isAdmin
-    ? [{ label: t('common.userMenu.admin'), icon: fontIcon('pi pi-shield'), onSelect: () => router.push('/admin') }]
+    ? [{ label: t('common.userMenu.admin'), icon: ShieldIcon, onSelect: () => router.push('/admin') }]
     : []),
-  { label: t('common.userMenu.settings'), icon: fontIcon('pi pi-cog'), onSelect: () => router.push('/settings') },
+  { label: t('common.userMenu.settings'), icon: SettingsIcon, onSelect: () => router.push('/settings') },
   { type: 'separator' },
-  { label: t('common.userMenu.logout'), icon: fontIcon('pi pi-sign-out'), onSelect: logout },
+  { label: t('common.userMenu.logout'), icon: LogOutIcon, onSelect: logout },
 ])
 
 async function logout() {
@@ -120,38 +93,32 @@ async function logout() {
         >
       </router-link>
       <nav v-if="isDesktop" class="absolute left-1/2 -translate-x-1/2">
-        <!-- la nav no se pinta hasta que las fuentes de iconos están listas
-             (evita el baile de anchos del FOUT) y entra con un fade; al estar
-             centrada en absoluto, su ausencia no desplaza nada. El guion se
-             coloca cuando el bloque entra de verdad en el DOM (hook enter). -->
-        <Transition name="tt-fade" @enter="() => placeDash(true)">
-          <div v-if="navReady" class="relative flex items-center gap-1">
-            <router-link
-              v-for="(item, index) in navItems"
-              :key="item.to"
-              :ref="(comp) => setItemEl(comp, index)"
-              :to="item.to"
-              class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-sm font-medium no-underline transition-colors whitespace-nowrap"
-              :class="
-                index === activeIndex
-                  ? 'text-ink-strong'
-                  : 'text-ink-muted hover:text-ink hover:bg-surface-hover'
-              "
-              @click="pendingTo = item.to"
-            >
-              <i :class="item.icon" class="text-sm mr-1.5" />
-              <span>{{ item.label }}</span>
-            </router-link>
-            <!-- el guion viaja hasta el centro del ítem activo (translateX -50% lo centra) -->
-            <span
-              v-show="activeIndex >= 0 && dashX !== null"
-              class="tt-nav-dash absolute -bottom-1 left-0 h-0.5 w-8 rounded-full bg-primary"
-              :class="dashSnap ? 'tt-nav-dash-snap' : ''"
-              :style="{ transform: `translateX(calc(${dashX ?? 0}px - 50%))` }"
-              aria-hidden="true"
-            />
-          </div>
-        </Transition>
+        <div class="relative flex items-center gap-1">
+          <router-link
+            v-for="(item, index) in navItems"
+            :key="item.to"
+            :ref="(comp) => setItemEl(comp, index)"
+            :to="item.to"
+            class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-sm font-medium no-underline transition-colors whitespace-nowrap"
+            :class="
+              index === activeIndex
+                ? 'text-ink-strong'
+                : 'text-ink-muted hover:text-ink hover:bg-surface-hover'
+            "
+            @click="pendingTo = item.to"
+          >
+            <AuIcon :icon="item.icon" class="mr-1.5" />
+            <span>{{ item.label }}</span>
+          </router-link>
+          <!-- el guion viaja hasta el centro del ítem activo (translateX -50% lo centra) -->
+          <span
+            v-show="activeIndex >= 0 && dashX !== null"
+            class="tt-nav-dash absolute -bottom-1 left-0 h-0.5 w-8 rounded-full bg-primary"
+            :class="dashSnap ? 'tt-nav-dash-snap' : ''"
+            :style="{ transform: `translateX(calc(${dashX ?? 0}px - 50%))` }"
+            aria-hidden="true"
+          />
+        </div>
       </nav>
       <span class="flex-1" />
       <AuMenu v-if="session.me" :items="menuItems" :title="session.me.traveler.name">

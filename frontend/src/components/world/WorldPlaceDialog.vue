@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuAutoComplete, AuButton, AuField, AuInput, AuSelect, AuTextarea } from 'audhumla'
+import { ImageIcon, InfoIcon } from '@lucide/vue'
+import { AuAutoComplete, AuButton, AuField, AuIcon, AuInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CountrySelect from '../ui/CountrySelect.vue'
@@ -222,7 +223,7 @@ const { saving, save } = useFormDialog({
       <div class="flex items-center gap-2">
         <UploadButton
           :label="photoUrl ? t('world.form.changePhoto') : t('world.form.uploadPhoto')"
-          icon="pi pi-image"
+          :icon="ImageIcon"
           severity="secondary"
           outlined
           accept="image/*"
@@ -240,7 +241,7 @@ const { saving, save } = useFormDialog({
       </div>
     </div>
     <p v-if="place?.auto" class="text-xs text-ink-faint">
-      <i class="pi pi-info-circle" /> {{ t('world.form.autoInfo', { origin: place.origin }) }}
+      <AuIcon :icon="InfoIcon" /> {{ t('world.form.autoInfo', { origin: place.origin }) }}
     </p>
   </FormDialog>
 </template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { ArrowRightIcon, HourglassIcon, TriangleAlertIcon } from '@lucide/vue'
 import { RouterLink } from 'vue-router'
-import { AuButton, AuProgress, AuTooltip } from 'audhumla'
+import { AuButton, AuIcon, AuProgress, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import PlaceMap from '../../components/PlaceMap.vue'
 import LodgingGapsCard from '../../components/trip/LodgingGapsCard.vue'
@@ -125,7 +126,7 @@ const initialLoading = computed(
             size="sm"
           >
             {{ $t('trips.overview.viewExpenses') }}
-            <template #icon-end><i class="pi pi-arrow-right" /></template>
+            <template #icon-end><AuIcon :icon="ArrowRightIcon" /></template>
           </AuButton>
         </div>
         <div class="flex items-baseline gap-2">
@@ -160,7 +161,7 @@ const initialLoading = computed(
             size="sm"
           >
             {{ $t('trips.overview.viewBookings') }}
-            <template #icon-end><i class="pi pi-arrow-right" /></template>
+            <template #icon-end><AuIcon :icon="ArrowRightIcon" /></template>
           </AuButton>
         </div>
         <div v-if="nextBookings.length" class="tt-stagger flex flex-col gap-2">
@@ -169,7 +170,7 @@ const initialLoading = computed(
             :key="`${entry.b.id}-${entry.dt}`"
             class="flex items-start gap-3 p-2 rounded-lg bg-surface-soft"
           >
-            <i :class="BOOKING_TYPE_ICONS[entry.b.type]" class="text-ink-faint mt-0.5" />
+            <AuIcon :icon="BOOKING_TYPE_ICONS[entry.b.type]" class="text-ink-faint mt-0.5" />
             <div class="flex-1 min-w-0">
               <p class="font-medium text-sm text-ink truncate">{{ entry.b.title }}</p>
               <p class="text-xs text-ink-faint truncate">
@@ -202,14 +203,11 @@ const initialLoading = computed(
                       class="text-xs truncate"
                       :class="layoverInfo(entry.journey, i)!.short ? 'text-warn-strong' : 'text-ink-faint'"
                     >
-                    <i
-                      :class="
+                    <AuIcon :icon="
                         layoverInfo(entry.journey, i)!.short
-                          ? 'mdi mdi-alert-outline'
-                          : 'mdi mdi-timer-sand'
-                      "
-                      class="text-2xs"
-                    />
+                          ? TriangleAlertIcon
+                          : HourglassIcon
+                      " size="xs" />
                     {{ $t('bookings.card.layover') }} · {{ layoverInfo(entry.journey, i)!.text }}
                   </p>
                   </AuTooltip>

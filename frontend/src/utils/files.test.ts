@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { fileExtension, fileIcon, formatSize } from './files'
+import { FileIcon, FileTextIcon, ImageIcon } from '@lucide/vue'
+import { fileExtension, fileIcon, fileIconTone, formatSize } from './files'
 
 describe('fileIcon', () => {
   it('distingue pdf, imagen y genérico', () => {
-    expect(fileIcon('application/pdf')).toContain('pi-file-pdf')
-    expect(fileIcon('image/png')).toContain('pi-image')
-    expect(fileIcon('image/jpeg')).toContain('pi-image')
-    expect(fileIcon('text/plain')).toContain('pi-file')
+    expect(fileIcon('application/pdf')).toBe(FileTextIcon)
+    expect(fileIcon('image/png')).toBe(ImageIcon)
+    expect(fileIcon('image/jpeg')).toBe(ImageIcon)
+    expect(fileIcon('text/plain')).toBe(FileIcon)
+    expect(fileIconTone('application/pdf')).toBe('text-red-500')
+    expect(fileIconTone('text/plain')).toBe('text-ink-faint')
   })
 })
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AsteriskIcon, CircleCheckIcon, ClockIcon, LayoutGridIcon, ListIcon, MapIcon, MapPinIcon, PlusIcon, SlidersHorizontalIcon } from '@lucide/vue'
 import { AuButton, AuCollapse, AuInput, AuSelect } from 'audhumla'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -43,11 +44,11 @@ const isWide = useMediaQuery('(min-width: 1024px)')
 const panel = ref<'list' | 'both' | 'map'>(isWide.value ? 'both' : 'list')
 const mapRef = ref<InstanceType<typeof PlaceMap> | null>(null)
 const panelOptions = computed(() => [
-  { value: 'list', label: t('places.view.list'), icon: 'pi pi-list' },
+  { value: 'list', label: t('places.view.list'), icon: ListIcon },
   ...(isWide.value
-    ? [{ value: 'both', label: t('places.view.both'), icon: 'pi pi-objects-column' }]
+    ? [{ value: 'both', label: t('places.view.both'), icon: LayoutGridIcon }]
     : []),
-  { value: 'map', label: t('places.view.map'), icon: 'pi pi-map' },
+  { value: 'map', label: t('places.view.map'), icon: MapIcon },
 ])
 
 watch(isWide, (wide) => {
@@ -85,9 +86,9 @@ const categoryOptions = computed(() => [
 const visitedOptions = computed(
   () =>
     [
-      { value: 'pending', label: t('places.filters.pending'), icon: 'pi pi-clock' },
-      { value: 'all', label: t('places.filters.all'), icon: 'pi pi-asterisk' },
-      { value: 'visited', label: t('places.filters.visited'), icon: 'pi pi-check-circle' },
+      { value: 'pending', label: t('places.filters.pending'), icon: ClockIcon },
+      { value: 'all', label: t('places.filters.all'), icon: AsteriskIcon },
+      { value: 'visited', label: t('places.filters.visited'), icon: CircleCheckIcon },
     ] as const,
 )
 
@@ -146,8 +147,7 @@ const {
          plegados debajo, como en Gastos y en la lista de viajes -->
     <div class="flex flex-col gap-3 mb-4">
       <div class="flex items-center gap-2">
-        <AuButton variant="primary" @click="openNew">
-          <template #icon><i class="pi pi-plus" /></template>
+        <AuButton variant="primary" @click="openNew" :icon="PlusIcon">
           {{ t('places.form.newTitle') }}
         </AuButton>
         <span class="hidden sm:block text-sm text-ink-faint">
@@ -164,9 +164,7 @@ const {
           collapse-label
           :pressed="showFilters"
           :count="activeFilterCount || undefined"
-          @click="showFilters = !showFilters"
-        >
-          <template #icon><i class="pi pi-sliders-h" /></template>
+          @click="showFilters = !showFilters" :icon="SlidersHorizontalIcon">
           {{ $t('common.actions.filters') }}
         </AuButton>
       </div>
@@ -211,7 +209,7 @@ const {
         />
         <EmptyState
           v-else-if="!store.items.length"
-          icon="pi pi-map-marker"
+          :icon="MapPinIcon"
           :title="t('places.empty.title')"
           :subtitle="t('places.empty.subtitle')"
         />

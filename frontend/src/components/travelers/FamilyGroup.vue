@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { CheckIcon, MenuIcon, UsersIcon, XIcon } from '@lucide/vue'
 import RowActions from '../ui/RowActions.vue'
-import { AuIconButton, AuInput, AuTooltip } from 'audhumla'
+import { AuIcon, AuIconButton, AuInput, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TravelerItem from './TravelerItem.vue'
@@ -81,13 +82,9 @@ function usernameOf(traveler: Traveler): string | null {
     <div class="flex items-center gap-2 mb-2 px-3 group">
       <!-- asa del drag & drop de familias (el <draggable> vive en la vista) -->
       <AuTooltip v-if="family && session.isAdmin" :content="t('travelers.families.dragHint')" side="top">
-        <i
-          class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing"
-        />
+        <AuIcon :icon="MenuIcon" class="text-ink-faint hover:text-ink-secondary tt-drag-handle cursor-grab active:cursor-grabbing" />
       </AuTooltip>
-      <i
-        class="text-sm pi pi-users"
-      />
+      <AuIcon :icon="UsersIcon" />
       <template v-if="editing">
         <AuInput
           v-model="editName"
@@ -101,17 +98,13 @@ function usernameOf(traveler: Traveler): string | null {
           :label="$t('common.actions.save')"
           variant="ghost"
           size="sm"
-          @click="confirmEdit"
-        >
-          <template #icon><i class="pi pi-check" /></template>
+          @click="confirmEdit" :icon="CheckIcon">
         </AuIconButton>
         <AuIconButton
           :label="$t('common.actions.cancel')"
           variant="ghost"
           size="sm"
-          @click="editing = false"
-        >
-          <template #icon><i class="pi pi-times" /></template>
+          @click="editing = false" :icon="XIcon">
         </AuIconButton>
       </template>
       <template v-else>

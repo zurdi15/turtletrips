@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, AuSpinner } from 'audhumla'
+import { ArrowLeftIcon, TriangleAlertIcon } from '@lucide/vue'
+import { AuButton, AuField, AuIcon, AuInput, AuSpinner } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -79,7 +80,7 @@ function onSuccess() {
         <div
           class="tt-pop-in rounded-card border border-warn-tint-strong bg-warn-tint p-4 flex gap-3"
         >
-          <i class="pi pi-exclamation-triangle text-warn-strong mt-0.5" />
+          <AuIcon :icon="TriangleAlertIcon" class="text-warn-strong mt-0.5" />
           <div class="flex flex-col gap-1">
             <p class="text-sm font-semibold text-ink-heading">
               {{ t('auth.reset.invalid.title') }}
@@ -121,9 +122,7 @@ function onSuccess() {
     <AuButton
       variant="ghost"
       size="sm"
-      @click="router.push({ name: 'login' })"
-    >
-      <template #icon><i class="pi pi-arrow-left" /></template>
+      @click="router.push({ name: 'login' })" :icon="ArrowLeftIcon">
       {{ t('auth.forgot.back') }}
     </AuButton>
   </AuthCard>

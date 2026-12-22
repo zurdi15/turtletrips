@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuIcon } from 'audhumla'
 import { useNavItems } from '../../composables/useNavItems'
 
 // Navegación principal en móvil: barra FLOTANTE al pie (el pulgar llega, y la
@@ -32,7 +33,7 @@ const { items, activeIndex, pendingTo } = useNavItems()
         :class="index === activeIndex ? 'text-brand-strong' : 'text-ink-muted'"
         @click="pendingTo = item.to"
       >
-        <i :class="item.icon" class="text-base" />
+        <AuIcon :icon="item.icon" />
         <span class="max-w-full truncate">{{ item.label }}</span>
       </router-link>
     </div>

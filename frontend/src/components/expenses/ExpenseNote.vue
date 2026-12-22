@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuTooltip } from 'audhumla'
+import { ChevronDownIcon } from '@lucide/vue'
+import { AuIcon, AuTooltip } from 'audhumla'
 // Nota de un gasto en la tabla: una línea recortada y, SOLO si de verdad no
 // cabe, un chevron a la derecha que la despliega entera. El recorte se mide en
 // el DOM (`scrollWidth` contra `clientWidth`): con el ancho de la columna
@@ -68,10 +69,7 @@ function toggle() {
       <span
         class="shrink-0 h-4 flex items-center"
       >
-      <i
-        class="pi pi-chevron-down text-4xs transition-transform duration-200"
-        :class="{ 'rotate-180': open }"
-      />
+      <AuIcon :icon="ChevronDownIcon" size="xs" class="transition-transform duration-200" :class="{ 'rotate-180': open }" />
     </span>
     </AuTooltip>
   </component>

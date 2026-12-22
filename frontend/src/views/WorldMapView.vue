@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCollapse, AuIconButton, AuTooltip } from 'audhumla'
+import { ArrowDownWideNarrowIcon, ArrowUpNarrowWideIcon, BuildingIcon, ChartColumnIcon, EarthIcon, HistoryIcon, ListIcon, MapIcon, MapPinIcon, SlidersHorizontalIcon, Trash2Icon, XIcon } from '@lucide/vue'
+import { AuButton, AuCollapse, AuIcon, AuIconButton, AuTooltip } from 'audhumla'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ClusterBtn from '../components/ui/ClusterBtn.vue'
@@ -43,10 +44,10 @@ const viewMode = ref<'map' | 'list' | 'stats' | 'timeline'>('map')
 const viewOptions = computed(
   () =>
     [
-      { value: 'map', label: t('world.view.map'), icon: 'pi pi-map' },
-      { value: 'list', label: t('world.view.list'), icon: 'pi pi-list' },
-      { value: 'stats', label: t('world.view.years'), icon: 'pi pi-chart-bar' },
-      { value: 'timeline', label: t('world.view.timeline'), icon: 'pi pi-history' },
+      { value: 'map', label: t('world.view.map'), icon: MapIcon },
+      { value: 'list', label: t('world.view.list'), icon: ListIcon },
+      { value: 'stats', label: t('world.view.years'), icon: ChartColumnIcon },
+      { value: 'timeline', label: t('world.view.timeline'), icon: HistoryIcon },
     ] as const,
 )
 // orden cronológico compartido por lista, años y cronología (el mapa no ordena)
@@ -258,20 +259,20 @@ function bulkDelete() {
     <!-- estadísticas de diario -->
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4 text-sm text-ink-muted">
       <span>
-        <i class="mdi mdi-earth mr-1" />
+        <AuIcon :icon="EarthIcon" class="mr-1" />
         <span class="font-semibold text-ink">{{ stats.countries }}</span> {{ t('world.stats.countries') }}
         <span class="text-ink-faint">{{ t('world.stats.worldPct', { pct: stats.worldPct }) }}</span>
       </span>
       <span v-if="stats.regions">
-        <i class="mdi mdi-map-outline mr-1" />
+        <AuIcon :icon="MapIcon" class="mr-1" />
         <span class="font-semibold text-ink">{{ stats.regions }}</span> {{ t('world.stats.regions') }}
       </span>
       <span>
-        <i class="mdi mdi-city-variant-outline mr-1" />
+        <AuIcon :icon="BuildingIcon" class="mr-1" />
         <span class="font-semibold text-ink">{{ stats.cities }}</span> {{ t('world.stats.cities') }}
       </span>
       <span>
-        <i class="mdi mdi-map-marker mr-1" />
+        <AuIcon :icon="MapPinIcon" class="mr-1" />
         <span class="font-semibold text-ink">{{ stats.places }}</span> {{ t('world.stats.places') }}
       </span>
     </div>
@@ -288,18 +289,14 @@ function bulkDelete() {
         <AuIconButton
           :label="sortDesc ? t('world.sort.newestFirst') : t('world.sort.oldestFirst')"
           variant="secondary"
-          @click="sortDesc = !sortDesc"
-        >
-          <template #icon><i :class="sortDesc ? 'pi pi-sort-amount-down' : 'pi pi-sort-amount-up'" /></template>
+          @click="sortDesc = !sortDesc" :icon="sortDesc ? ArrowDownWideNarrowIcon : ArrowUpNarrowWideIcon">
         </AuIconButton>
       </AuTooltip>
       <AuButton
         collapse-label
         :pressed="showFilters"
         :count="activeFilterCount || undefined"
-        @click="showFilters = !showFilters"
-      >
-        <template #icon><i class="pi pi-sliders-h" /></template>
+        @click="showFilters = !showFilters" :icon="SlidersHorizontalIcon">
         {{ $t('common.actions.filters') }}
       </AuButton>
     </WorldAddBar>
@@ -362,18 +359,14 @@ function bulkDelete() {
           variant="secondary"
           tone="danger"
           :loading="bulkWorking"
-          @click="bulkDelete"
-        >
-          <template #icon><i class="pi pi-trash" /></template>
+          @click="bulkDelete" :icon="Trash2Icon">
           {{ t('common.actions.delete') }}
         </AuButton>
         <AuTooltip :content="t('world.bulk.clearSelection')" side="bottom">
           <AuIconButton
             :label="t('world.bulk.clearSelection')"
             variant="ghost"
-            @click="selectedIds = []"
-          >
-          <template #icon><i class="pi pi-times" /></template>
+            @click="selectedIds = []" :icon="XIcon">
         </AuIconButton>
         </AuTooltip>
       </div>

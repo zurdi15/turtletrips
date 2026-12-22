@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { AuIconButton, AuMenu } from 'audhumla'
+import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from '@lucide/vue'
+import { AuIcon, AuIconButton, AuMenu } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useMediaQuery } from '../../composables/useMediaQuery'
-import { fontIcon } from '../../utils/fontIcon'
 
 // Editar y borrar de una fila. Con ratón, dos iconos (ocultos hasta el hover
 // salvo `always`; el reveal depende de una clase .group en el ANCESTRO de la
@@ -18,9 +18,9 @@ const { t } = useI18n()
 const touch = useMediaQuery('(pointer: coarse)')
 
 const menuItems = computed(() => [
-  { label: t('common.actions.edit'), icon: fontIcon('pi pi-pencil'), onSelect: () => emit('edit') },
+  { label: t('common.actions.edit'), icon: PencilIcon, onSelect: () => emit('edit') },
   { type: 'separator' as const },
-  { label: t('common.actions.delete'), icon: fontIcon('pi pi-trash'), tone: 'danger' as const, onSelect: () => emit('remove') },
+  { label: t('common.actions.delete'), icon: Trash2Icon, tone: 'danger' as const, onSelect: () => emit('remove') },
 ])
 </script>
 
@@ -29,8 +29,7 @@ const menuItems = computed(() => [
     <slot name="before" />
     <AuMenu v-if="touch" :items="menuItems" :title="t('common.actions.more')">
       <template #trigger>
-        <AuIconButton :label="t('common.actions.more')" variant="ghost" size="sm">
-          <template #icon><i class="pi pi-ellipsis-v" /></template>
+        <AuIconButton :label="t('common.actions.more')" variant="ghost" size="sm" :icon="EllipsisVerticalIcon">
         </AuIconButton>
       </template>
     </AuMenu>
@@ -39,18 +38,14 @@ const menuItems = computed(() => [
         :label="t('common.actions.edit')"
         variant="ghost"
         size="sm"
-        @click="emit('edit')"
-      >
-        <template #icon><i class="pi pi-pencil" /></template>
+        @click="emit('edit')" :icon="PencilIcon">
       </AuIconButton>
       <AuIconButton
         :label="t('common.actions.delete')"
         variant="ghost"
         tone="danger"
         size="sm"
-        @click="emit('remove')"
-      >
-        <template #icon><i class="pi pi-trash" /></template>
+        @click="emit('remove')" :icon="Trash2Icon">
       </AuIconButton>
     </template>
   </div>

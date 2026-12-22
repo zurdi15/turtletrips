@@ -1,15 +1,14 @@
 <script setup lang="ts" generic="T extends string">
 import { AuSegmented } from 'audhumla'
-import { computed, useAttrs } from 'vue'
+import { computed, useAttrs, type Component } from 'vue'
 
 import { useMediaQuery } from '../../composables/useMediaQuery'
-import { fontIcon } from '../../utils/fontIcon'
 
 // Segmented control: opciones con icono de fuente (pi/mdi) sobre AuSegmented,
 // que ya trae la pastilla deslizante y el foco por flechas.
 const props = withDefaults(
   defineProps<{
-    options: readonly { value: T; label?: string; icon?: string }[]
+    options: readonly { value: T; label?: string; icon?: Component }[]
     size?: 'normal' | 'small'
     /** solo icono (`mobile`: solo por debajo de sm); el label queda como nombre accesible */
     iconOnly?: boolean | 'mobile'
@@ -29,7 +28,7 @@ const items = computed(() =>
   props.options.map((option) => ({
     value: option.value,
     label: option.label ?? option.value,
-    icon: option.icon ? fontIcon(option.icon) : undefined,
+    icon: option.icon,
     iconOnly: compact.value || !option.label,
   })),
 )

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuChip, AuTooltip } from 'audhumla'
+import { CalendarIcon, HourglassIcon, MapPinIcon, TriangleAlertIcon, WalletIcon } from '@lucide/vue'
+import { AuButton, AuChip, AuIcon, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import AttachmentList from '../AttachmentList.vue'
 import MemberChip from '../MemberChip.vue'
@@ -109,7 +110,7 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
               </span>
               <template v-for="(seg, i) in journey" :key="seg.id">
                 <span class="flex items-center gap-1.5 flex-wrap">
-                  <i :class="BOOKING_TYPE_ICONS[booking.type]" class="text-xs" />
+                  <AuIcon :icon="BOOKING_TYPE_ICONS[booking.type]" size="xs" />
                   {{ segmentLabel(seg) ?? booking.title }}
                   <span v-if="seg.departure_dt" class="text-ink-faint">
                     {{ formatDateTime(seg.departure_dt) }}
@@ -134,7 +135,7 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
                     class="flex items-center gap-1.5 text-xs pl-4"
                     :class="layoverInfo(journey, i)!.short ? 'text-warn-strong' : 'text-ink-faint'"
                   >
-                  <i :class="layoverInfo(journey, i)!.short ? 'mdi mdi-alert-outline' : 'mdi mdi-timer-sand'" />
+                  <AuIcon :icon="layoverInfo(journey, i)!.short ? TriangleAlertIcon : HourglassIcon" />
                   {{ $t('bookings.card.layover') }}: {{ layoverInfo(journey, i)!.text }}
                 </span>
                 </AuTooltip>
@@ -143,17 +144,17 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
           </template>
           <template v-else>
             <span v-if="booking.origin || booking.destination" class="flex items-center gap-1.5">
-              <i :class="BOOKING_TYPE_ICONS[booking.type]" class="text-xs" />
+              <AuIcon :icon="BOOKING_TYPE_ICONS[booking.type]" size="xs" />
               {{ booking.origin ?? '?' }} → {{ booking.destination ?? '?' }}
             </span>
             <span v-if="booking.start_dt" class="flex items-center gap-1.5">
-              <i class="pi pi-calendar text-xs" />
+              <AuIcon :icon="CalendarIcon" />
               {{ formatDateTime(booking.start_dt) }}
               <template v-if="booking.end_dt"> → {{ formatDateTime(booking.end_dt) }}</template>
             </span>
           </template>
           <span v-if="addressLine" class="flex items-center gap-1 min-w-0">
-            <i class="pi pi-map-marker text-xs shrink-0" />
+            <AuIcon :icon="MapPinIcon" class="shrink-0" />
             <AuTooltip :content="booking.address ?? undefined" side="top">
               <span class="truncate max-w-[24rem]">
               {{ addressLine }}
@@ -174,7 +175,7 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
         <!-- envuelto: la clase hidden sobre el chip perdía contra su propio inline-flex -->
         <div class="mt-0.5 hidden sm:block">
           <AuTooltip v-if="booking.paid_by_common" :content="$t('bookings.card.paidFromCommon')" side="left">
-            <AuChip size="sm" tone="warning"><template #leading><i class="pi pi-wallet" /></template>
+            <AuChip size="sm" tone="warning"><template #leading><AuIcon :icon="WalletIcon" /></template>
               {{ $t('bookings.card.commonFund') }}
             </AuChip>
           </AuTooltip>
@@ -187,9 +188,7 @@ const addressLine = computed(() => bookingAddressLine(props.booking.address, pro
           size="sm"
           v-if="booking.cost_amount != null && !expenseId"
           :loading="creatingExpense"
-          @click="$emit('create-expense')"
-        >
-          <template #icon><i class="pi pi-wallet" /></template>
+          @click="$emit('create-expense')" :icon="WalletIcon">
           {{ $t('bookings.card.createExpense') }}
         </AuButton>
       </div>

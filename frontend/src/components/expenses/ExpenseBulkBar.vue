@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuSelect, AuTooltip } from 'audhumla'
+import { Trash2Icon, XIcon } from '@lucide/vue'
+import { AuButton, AuIcon, AuIconButton, AuSelect, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import PayerSelect from '../PayerSelect.vue'
 import type { Traveler } from '../../api/types'
@@ -65,18 +66,14 @@ function onPayer(value: number | 'none' | 'common' | null) {
       variant="secondary"
       tone="danger"
       :loading="working"
-      @click="$emit('delete')"
-    >
-      <template #icon><i class="pi pi-trash" /></template>
+      @click="$emit('delete')" :icon="Trash2Icon">
       {{ $t('common.actions.delete') }}
     </AuButton>
     <AuTooltip :content="$t('expenses.bulk.clearSelection')" side="bottom">
       <AuIconButton
         :label="$t('expenses.bulk.clearSelection')"
         variant="ghost"
-        @click="$emit('clear')"
-      >
-      <template #icon><i class="pi pi-times" /></template>
+        @click="$emit('clear')" :icon="XIcon">
     </AuIconButton>
     </AuTooltip>
   </div>

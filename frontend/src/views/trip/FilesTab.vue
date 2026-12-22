@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PaperclipIcon } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
@@ -87,7 +88,7 @@ function remove(id: number, name: string) {
     <!-- vacío: un único mensaje con el botón de añadir como acción -->
     <EmptyState
       v-else-if="!store.items.length"
-      icon="pi pi-paperclip"
+      :icon="PaperclipIcon"
       :title="$t('bookings.files.empty.title')"
       :subtitle="$t('bookings.files.empty.subtitle')"
     >

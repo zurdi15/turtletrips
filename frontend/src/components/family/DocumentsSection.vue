@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuIconButton } from 'audhumla'
+import { DownloadIcon, IdCardIcon, PaperclipIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import RowActions from '../ui/RowActions.vue'
@@ -11,7 +12,7 @@ import { useDocumentsStore } from '../../stores/documents'
 import { useConfirmDelete } from '../../composables/useConfirmDelete'
 import { useNotify } from '../../composables/useNotify'
 import { formatDate } from '../../composables/useMoney'
-import { fileIcon, formatSize } from '../../utils/files'
+import { fileIcon, fileIconTone, formatSize } from '../../utils/files'
 
 // Documentos personales de la familia (DNI, pasaporte, carnet…): uno por
 // viajero, incluidos los que no tienen cuenta. Los ve y los gestiona toda la
@@ -64,7 +65,7 @@ function remove(doc: Document) {
 <template>
   <section class="bg-surface rounded-card border border-line p-4">
     <div class="flex items-center gap-2 mb-1 px-3">
-      <i class="text-sm pi pi-id-card" />
+      <AuIcon :icon="IdCardIcon" />
       <h2 class="flex-1 font-semibold text-ink">{{ t('family.documents.title') }}</h2>
       <span class="text-2xs text-ink-faint">{{ store.items.length }}</span>
     </div>
@@ -88,7 +89,7 @@ function remove(doc: Document) {
           </span>
           <UploadButton
             :label="t('family.documents.add')"
-            icon="pi pi-paperclip"
+            :icon="PaperclipIcon"
             outlined
             size="small"
             accept="application/pdf,image/*"
@@ -105,7 +106,7 @@ function remove(doc: Document) {
             :key="doc.id"
             class="flex items-center gap-2 rounded-lg bg-surface-soft px-2.5 py-1"
           >
-            <i :class="fileIcon(doc.content_type)" class="shrink-0" />
+            <AuIcon :icon="fileIcon(doc.content_type)" :class="fileIconTone(doc.content_type)" class="shrink-0" />
             <a
               :href="store.downloadUrl(doc.id, true)"
               target="_blank"
@@ -124,9 +125,7 @@ function remove(doc: Document) {
                 download
                 :label="$t('common.actions.download')"
                 variant="ghost"
-                size="sm"
-              >
-                <template #icon><i class="pi pi-download" /></template>
+                size="sm" :icon="DownloadIcon">
               </AuIconButton>
               <RowActions always @edit="openRename(doc)" @remove="remove(doc)" />
             </span>

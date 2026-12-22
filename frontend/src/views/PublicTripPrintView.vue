@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { LinkIcon, RefreshCwIcon, TriangleAlertIcon } from '@lucide/vue'
 import { AuButton } from 'audhumla'
 import { computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -70,22 +71,20 @@ const ready = computed(() => !loading.value && !!trip.value)
       <TabSkeleton v-if="loading" variant="cards" :rows="3" />
       <EmptyState
         v-else-if="failed"
-        icon="pi pi-exclamation-triangle"
+        :icon="TriangleAlertIcon"
         :title="t('share.public.errorTitle')"
         :subtitle="t('share.public.errorSubtitle')"
       >
         <AuButton
           variant="secondary"
-          @click="retry"
-        >
-          <template #icon><i class="pi pi-refresh" /></template>
+          @click="retry" :icon="RefreshCwIcon">
           {{ t('share.public.retry') }}
         </AuButton>
       </EmptyState>
 
       <EmptyState
         v-else-if="gone || !trip"
-        icon="pi pi-link"
+        :icon="LinkIcon"
         :title="t('share.public.goneTitle')"
         :subtitle="t('share.public.goneSubtitle')"
       />

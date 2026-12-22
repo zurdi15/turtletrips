@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuMenu, type AuMenuEntry } from 'audhumla'
+import { ArrowDownRightIcon, BedIcon, CalendarIcon, CalendarPlusIcon, CalendarSyncIcon, EllipsisIcon, ListIcon, PlusIcon, TicketIcon, TramFrontIcon } from '@lucide/vue'
+import { AuButton, AuIcon, AuIconButton, AuMenu, type AuMenuEntry } from 'audhumla'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ClusterBtn from '../../components/ui/ClusterBtn.vue'
-import { fontIcon } from '../../utils/fontIcon'
 import draggable from 'vuedraggable'
 import ItineraryFormDialog from '../../components/itinerary/ItineraryFormDialog.vue'
 import CalendarSubscribeDialog from '../../components/itinerary/CalendarSubscribeDialog.vue'
@@ -56,8 +56,8 @@ const view = ref<'agenda' | 'calendar'>('agenda')
 const viewOptions = computed(
   () =>
     [
-      { value: 'agenda', label: t('itinerary.view.agenda'), icon: 'pi pi-list' },
-      { value: 'calendar', label: t('itinerary.view.calendar'), icon: 'pi pi-calendar' },
+      { value: 'agenda', label: t('itinerary.view.agenda'), icon: ListIcon },
+      { value: 'calendar', label: t('itinerary.view.calendar'), icon: CalendarIcon },
     ] as const,
 )
 
@@ -68,11 +68,11 @@ const icsUrl = computed(() => `${API_BASE}/trips/${props.trip.id}/calendar.ics`)
 
 // calendario (.ics y suscripción): al menú, a la derecha de "Nueva actividad"
 const actionItems = computed<AuMenuEntry[]>(() => [
-  { label: t('itinerary.actions.export'), icon: fontIcon('pi pi-calendar-plus'), href: icsUrl.value, download: true },
+  { label: t('itinerary.actions.export'), icon: CalendarPlusIcon, href: icsUrl.value, download: true },
   {
     label: t('itinerary.actions.subscribe'),
     hint: t('itinerary.actions.subscribeHint'),
-    icon: fontIcon('mdi mdi-calendar-sync'),
+    icon: CalendarSyncIcon,
     onSelect: () => (showSubscribe.value = true),
   },
 ])
@@ -264,14 +264,12 @@ function openNew(day?: string) {
          la estimación de tiempos) va aparte y en pequeño, que es un ajuste -->
     <div class="flex flex-col gap-2 mb-4">
       <div class="flex items-center gap-2">
-        <AuButton variant="primary" @click="openNew()">
-          <template #icon><i class="pi pi-plus" /></template>
+        <AuButton variant="primary" @click="openNew()" :icon="PlusIcon">
           {{ t('itinerary.actions.newActivity') }}
         </AuButton>
         <AuMenu :items="actionItems" :title="t('common.actions.more')">
         <template #trigger>
-          <AuIconButton :label="t('common.actions.more')" variant="secondary" tooltip tooltip-side="bottom" class="shrink-0">
-            <template #icon><i class="pi pi-ellipsis-h" /></template>
+          <AuIconButton :label="t('common.actions.more')" variant="secondary" tooltip tooltip-side="bottom" class="shrink-0" :icon="EllipsisIcon">
           </AuIconButton>
         </template>
       </AuMenu>
@@ -298,15 +296,13 @@ function openNew(day?: string) {
 
     <EmptyState
       v-else-if="!store.loading && !store.items.length && !days.length"
-      icon="pi pi-calendar"
+      :icon="CalendarIcon"
       :title="t('itinerary.empty.title')"
       :subtitle="t('itinerary.empty.subtitle')"
     >
       <AuButton
         variant="primary"
-        @click="openNew()"
-      >
-        <template #icon><i class="pi pi-plus" /></template>
+        @click="openNew()" :icon="PlusIcon">
         {{ t('itinerary.actions.newActivity') }}
       </AuButton>
     </EmptyState>
@@ -331,7 +327,7 @@ function openNew(day?: string) {
           v-if="transportRows(day).length"
           tone="info"
           :title="t('itinerary.agenda.transport')"
-          icon="mdi mdi-plane-train"
+          :icon="TramFrontIcon"
           :tripId="trip.id"
           :rows="transportRows(day)"
         />
@@ -341,7 +337,7 @@ function openNew(day?: string) {
           v-if="otherBookingRows(day).length"
           tone="warn"
           :title="t('itinerary.agenda.bookings')"
-          icon="mdi mdi-ticket-outline"
+          :icon="TicketIcon"
           :tripId="trip.id"
           :rows="otherBookingRows(day)"
         />
@@ -377,7 +373,7 @@ function openNew(day?: string) {
           class="flex items-center gap-3 px-4 py-1.5 border-b border-line-faint last:border-b-0 text-sm text-nature-strong opacity-70 cursor-pointer hover:bg-nature-tint-hover"
           @click="openEdit(cont)"
         >
-          <i class="pi pi-arrow-down-right text-xs w-4 text-center" />
+          <AuIcon :icon="ArrowDownRightIcon" class="w-4 text-center" />
           <span class="w-24 shrink-0 text-xs">{{ t('itinerary.agenda.continues') }}</span>
           <span class="italic">{{ cont.title }}</span>
         </div>
@@ -386,7 +382,7 @@ function openNew(day?: string) {
           v-if="lodgingRows(day).length"
           tone="lodging"
           :title="t('itinerary.agenda.lodging')"
-          icon="mdi mdi-bed"
+          :icon="BedIcon"
           :tripId="trip.id"
           :rows="lodgingRows(day)"
           position="bottom"

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCollapse, AuProgress, AuTooltip } from 'audhumla'
+import { ChevronDownIcon, ChevronUpIcon, EyeOffIcon } from '@lucide/vue'
+import { AuButton, AuCollapse, AuIcon, AuProgress, AuTooltip } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { TripSummary } from '../../api/types'
@@ -82,7 +83,7 @@ const extraCards = computed(() => [
           <p
             class="text-xs text-info mt-0.5"
           >
-          <i class="pi pi-eye-slash mr-0.5" style="font-size: inherit" />
+          <AuIcon :icon="EyeOffIcon" class="mr-0.5" style="font-size: inherit" />
           {{ $t('expenses.stats.outOfStats', { amount: formatMoney(excludedTotal, currency) }) }}
         </p>
         </AuTooltip>
@@ -148,9 +149,7 @@ const extraCards = computed(() => [
         variant="ghost"
         size="sm"
         class="w-full mb-3"
-        @click="showMore = !showMore"
-      >
-        <template #icon><i :class="showMore ? 'pi pi-chevron-up' : 'pi pi-chevron-down'" /></template>
+        @click="showMore = !showMore" :icon="showMore ? ChevronUpIcon : ChevronDownIcon">
         {{ showMore ? $t('expenses.stats.showLess') : $t('expenses.stats.showMore') }}
       </AuButton>
     </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { LinkIcon, RefreshCwIcon, TriangleAlertIcon } from '@lucide/vue'
+import { AuButton, AuIcon } from 'audhumla'
 import { computed, onMounted, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PlaceMap from '../components/PlaceMap.vue'
@@ -170,22 +171,20 @@ const has = (scope: string) => !!trip.value?.scopes.includes(scope as never)
 
     <EmptyState
       v-else-if="failed"
-      icon="pi pi-exclamation-triangle"
+      :icon="TriangleAlertIcon"
       :title="t('share.public.errorTitle')"
       :subtitle="t('share.public.errorSubtitle')"
     >
       <AuButton
         variant="secondary"
-        @click="retry"
-      >
-        <template #icon><i class="pi pi-refresh" /></template>
+        @click="retry" :icon="RefreshCwIcon">
         {{ t('share.public.retry') }}
       </AuButton>
     </EmptyState>
 
     <EmptyState
       v-else-if="gone || !trip"
-      icon="pi pi-link"
+      :icon="LinkIcon"
       :title="t('share.public.goneTitle')"
       :subtitle="t('share.public.goneSubtitle')"
     />
@@ -263,7 +262,7 @@ const has = (scope: string) => !!trip.value?.scopes.includes(scope as never)
             :key="booking.id"
             class="bg-surface rounded-card border border-line px-3 py-2 flex items-start gap-3"
           >
-            <i :class="BOOKING_TYPE_ICONS[booking.type]" class="text-ink-faint mt-0.5" />
+            <AuIcon :icon="BOOKING_TYPE_ICONS[booking.type]" class="text-ink-faint mt-0.5" />
             <div class="min-w-0 flex-1">
               <p class="text-sm font-medium text-ink">{{ booking.title }}</p>
               <p class="text-xs text-ink-faint">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { ArrowRightIcon, BedDoubleIcon, BedSingleIcon } from '@lucide/vue'
 import { RouterLink } from 'vue-router'
-import { AuButton, AuChip } from 'audhumla'
+import { AuButton, AuChip, AuIcon } from 'audhumla'
 import { computed } from 'vue'
 import type { Booking, Trip } from '../../api/types'
 import { fmtDayShort } from '../../utils/itinerary'
@@ -30,7 +31,7 @@ function gapLabel(gap: LodgingGap): string {
       <span
         class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-warn-tint text-warn-strong"
       >
-        <i class="mdi mdi-bed-empty" />
+        <AuIcon :icon="BedSingleIcon" />
       </span>
       <div class="min-w-0 flex-1">
         <h3 v-if="uncovered" class="text-sm font-semibold text-ink-heading">
@@ -53,7 +54,7 @@ function gapLabel(gap: LodgingGap): string {
           </AuChip>
         </div>
         <p v-if="coverage.overlapNights.length" class="text-xs text-ink-faint mt-2">
-          <i class="mdi mdi-bed-double-outline" />
+          <AuIcon :icon="BedDoubleIcon" />
           {{
             $t(
               'trips.lodging.overlapHint',
@@ -72,7 +73,7 @@ function gapLabel(gap: LodgingGap): string {
         size="sm"
       >
         {{ $t('trips.lodging.viewBookings') }}
-        <template #icon-end><i class="pi pi-arrow-right" /></template>
+        <template #icon-end><AuIcon :icon="ArrowRightIcon" /></template>
       </AuButton>
     </div>
   </div>

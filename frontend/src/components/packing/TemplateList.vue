@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuIconButton, AuInput, AuSelect } from 'audhumla'
+import { BriefcaseIcon, PlusIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton, AuInput, AuSelect } from 'audhumla'
 import { computed, ref, watchEffect } from 'vue'
 import TravelerAvatar from '../ui/TravelerAvatar.vue'
 import type { PackingTemplate } from '../../api/types'
@@ -80,7 +81,7 @@ function create() {
               "
               @click="$emit('select', template.id)"
             >
-              <i class="pi pi-briefcase text-xs text-ink-faint" />
+              <AuIcon :icon="BriefcaseIcon" class="text-ink-faint" />
               <span class="flex-1">{{ template.name }}</span>
               <span class="text-xs text-ink-faint">{{ template.item_count }}</span>
             </button>
@@ -138,9 +139,7 @@ function create() {
         <AuIconButton
           :label="$t('common.actions.add')"
           variant="primary"
-          @click="create"
-        >
-          <template #icon><i class="pi pi-plus" /></template>
+          @click="create" :icon="PlusIcon">
         </AuIconButton>
       </div>
     </div>

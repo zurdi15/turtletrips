@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { XIcon } from '@lucide/vue'
+import { AuIcon } from 'audhumla'
 import TravelerAvatar from './ui/TravelerAvatar.vue'
 
 // acepta un Traveler completo o proyecciones {name, color} (saldos, CSV…)
@@ -44,7 +46,7 @@ defineEmits<{ remove: [event: Event] }>()
       :aria-label="$t('common.actions.removeItem', { name: member.name })"
       @click.stop="$emit('remove', $event)"
     >
-      <i class="pi pi-times text-3xs" />
+      <AuIcon :icon="XIcon" />
     </button>
   </span>
 </template>

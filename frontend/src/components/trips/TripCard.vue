@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuMedia } from 'audhumla'
+import { CalendarIcon, LuggageIcon, UsersIcon } from '@lucide/vue'
+import { AuIcon, AuMedia } from 'audhumla'
 import { focusStyle } from '../../utils/imageFocus'
 import StatusTag from '../StatusTag.vue'
 import SettledPill from '../trip/SettledPill.vue'
@@ -28,7 +29,7 @@ defineProps<{ trip: Trip; image: string | null }>()
           <template v-if="trip.countries.length">
             {{ trip.countries.map(flagEmoji).join(' ') }}
           </template>
-          <i v-else class="mdi mdi-bag-suitcase-outline text-ink-faint" />
+          <AuIcon :icon="LuggageIcon" v-else class="text-ink-faint" />
         </div>
         <!-- fondo opaco bajo la etiqueta: sus tonos son translúcidos y sobre una foto no se leían -->
         <div class="absolute top-2 right-2 rounded-pill bg-surface">
@@ -42,13 +43,13 @@ defineProps<{ trip: Trip; image: string | null }>()
           <SettledPill v-if="trip.debts_settled" />
         </h3>
         <p class="text-sm text-ink-muted mt-1 flex items-center gap-1.5">
-          <i class="pi pi-calendar text-xs" /> {{ tripDateRange(trip) ?? $t('trips.noDates') }}
+          <AuIcon :icon="CalendarIcon" /> {{ tripDateRange(trip) ?? $t('trips.noDates') }}
         </p>
         <p
           v-if="trip.travelers.length"
           class="text-xs text-ink-faint mt-1.5 flex items-center gap-1"
         >
-          <i class="pi pi-users" /> {{ trip.travelers.map((t) => t.name).join(', ') }}
+          <AuIcon :icon="UsersIcon" /> {{ trip.travelers.map((t) => t.name).join(', ') }}
         </p>
       </div>
     </div>

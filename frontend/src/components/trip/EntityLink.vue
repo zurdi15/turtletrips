@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { AuTooltip } from 'audhumla'
-import { computed } from 'vue'
+import { MapPinIcon, PaperclipIcon, TicketIcon, WalletIcon } from '@lucide/vue'
+import { AuIcon, AuTooltip } from 'audhumla'
+import { computed, type Component } from 'vue'
 
 type EntityType = 'place' | 'booking' | 'expense' | 'attachment'
 
@@ -23,32 +24,32 @@ const props = withDefaults(
 
 // enlaces cruzados sitio/reserva/gasto: cada tipo lleva su pestaña, su query
 // de highlight, su icono y su color de dominio
-const META: Record<EntityType, { route: string; query: string; icon: string; color: string; tooltipKey: string }> = {
+const META: Record<EntityType, { route: string; query: string; icon: Component; color: string; tooltipKey: string }> = {
   place: {
     route: 'trip-places',
     query: 'place',
-    icon: 'pi pi-map-marker',
+    icon: MapPinIcon,
     color: 'text-brand',
     tooltipKey: 'common.entityLink.viewPlace',
   },
   booking: {
     route: 'trip-bookings',
     query: 'booking',
-    icon: 'pi pi-ticket',
+    icon: TicketIcon,
     color: 'text-lodging',
     tooltipKey: 'common.entityLink.viewBooking',
   },
   expense: {
     route: 'trip-expenses',
     query: 'expense',
-    icon: 'pi pi-wallet',
+    icon: WalletIcon,
     color: 'text-warn',
     tooltipKey: 'common.entityLink.viewExpense',
   },
   attachment: {
     route: 'trip-files',
     query: 'attachment',
-    icon: 'pi pi-paperclip',
+    icon: PaperclipIcon,
     color: 'text-ink-muted',
     tooltipKey: 'common.entityLink.viewAttachment',
   },
@@ -70,7 +71,7 @@ const to = computed(() => ({
       :class="[inheritColor ? 'text-inherit' : meta.color, dimmed ? 'opacity-50 hover:opacity-100' : '']"
       @click.stop
     >
-    <i :class="[meta.icon, size === '2xs' ? 'text-2xs' : 'text-xs']" />
+      <AuIcon :icon="meta.icon" :size="size === '2xs' ? 'sm' : 'md'" />
   </router-link>
   </AuTooltip>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PrinterIcon } from '@lucide/vue'
 import { RouterLink } from 'vue-router'
 import { AuButton } from 'audhumla'
 import { useI18n } from 'vue-i18n'
@@ -32,9 +33,7 @@ const printTo = `/trips/${props.trip.id}/print`
         <AuButton
           :as="RouterLink"
           :to="printTo"
-          variant="secondary"
-        >
-          <template #icon><i class="pi pi-print" /></template>
+          variant="secondary" :icon="PrinterIcon">
           {{ t('print.open') }}
         </AuButton>
       </div>

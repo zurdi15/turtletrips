@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuInput, AuStepper, AuTooltip } from 'audhumla'
+import { LinkIcon, PlusIcon } from '@lucide/vue'
+import { AuButton, AuIcon, AuIconButton, AuInput, AuStepper, AuTooltip } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PackingCategorySelect from './PackingCategorySelect.vue'
@@ -56,9 +57,7 @@ async function add() {
       collapse-label
       variant="primary"
       class="shrink-0 sm:order-6"
-      @click="add"
-    >
-      <template #icon><i class="pi pi-plus" /></template>
+      @click="add" :icon="PlusIcon">
       {{ t('common.actions.add') }}
     </AuButton>
     <span class="basis-full sm:hidden" />
@@ -70,9 +69,7 @@ async function add() {
         variant="secondary"
         :aria-pressed="showUrlField"
         :class="['sm:order-4', showUrlField && 'bg-surface-sunken']"
-        @click="showUrlField = !showUrlField"
-      >
-        <template #icon><i class="pi pi-link" /></template>
+        @click="showUrlField = !showUrlField" :icon="LinkIcon">
       </AuIconButton>
     </AuTooltip>
     <AuInput

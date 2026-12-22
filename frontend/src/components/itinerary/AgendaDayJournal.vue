@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuTextarea } from 'audhumla'
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, ImageIcon, ImagePlusIcon, NotebookIcon, PencilIcon, StampIcon, Trash2Icon, ZoomInIcon } from '@lucide/vue'
+import { AuButton, AuIcon, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ImageFramer from '../ui/ImageFramer.vue'
@@ -123,17 +124,14 @@ function confirmDeletePhoto() {
       class="flex items-center gap-2 w-full px-4 py-2.5 text-left hover:bg-surface-hover"
       @click="expanded = !expanded"
     >
-      <i class="mdi mdi-notebook-outline text-ink-faint" />
+      <AuIcon :icon="NotebookIcon" class="text-ink-faint" />
       <span class="text-sm font-medium text-ink-secondary shrink-0">
         {{ t('itinerary.journal.title') }}
       </span>
       <span v-if="!expanded && !hasContent" class="text-xs text-ink-disabled truncate">
         {{ t('itinerary.journal.empty') }}
       </span>
-      <i
-        class="pi shrink-0 ml-auto text-ink-faint text-xs"
-        :class="expanded ? 'pi-chevron-up' : hasContent ? 'pi-pencil' : 'pi-chevron-down'"
-      />
+      <AuIcon :icon="expanded ? ChevronUpIcon : hasContent ? PencilIcon : ChevronDownIcon" class="shrink-0 ml-auto text-ink-faint" />
     </button>
 
     <!-- modo lectura: texto sin truncar con la postal (marco de papel ladeado) a la derecha -->
@@ -177,7 +175,7 @@ function confirmDeletePhoto() {
             v-if="savedFlash"
             class="mt-1 inline-flex items-center gap-1 text-xs text-brand-strong"
           >
-            <i class="pi pi-check text-2xs" /> {{ t('itinerary.journal.saved') }}
+            <AuIcon :icon="CheckIcon" /> {{ t('itinerary.journal.saved') }}
           </span>
         </transition>
       </div>
@@ -185,7 +183,7 @@ function confirmDeletePhoto() {
       <!-- postal: una foto del día -->
       <div>
         <div class="flex items-center gap-2 mb-1.5 text-xs font-medium text-ink-secondary">
-          <i class="mdi mdi-postage-stamp text-ink-faint" />
+          <AuIcon :icon="StampIcon" class="text-ink-faint" />
           {{ t('itinerary.journal.postcard') }}
         </div>
         <div v-if="entry?.photo_url" ref="framerBox" class="flex flex-col items-start gap-2">
@@ -205,14 +203,12 @@ function confirmDeletePhoto() {
             <AuButton
               variant="ghost"
               size="sm"
-              @click="zoom?.openFrom(framerBox)"
-            >
-              <template #icon><i class="pi pi-search-plus" /></template>
+              @click="zoom?.openFrom(framerBox)" :icon="ZoomInIcon">
               {{ t('itinerary.journal.viewPhoto') }}
             </AuButton>
             <UploadButton
               :label="t('itinerary.journal.replacePhoto')"
-              icon="pi pi-image"
+              :icon="ImageIcon"
               severity="secondary"
               outlined
               size="small"
@@ -224,9 +220,7 @@ function confirmDeletePhoto() {
               variant="ghost"
               tone="danger"
               size="sm"
-              @click="confirmDeletePhoto"
-            >
-              <template #icon><i class="pi pi-trash" /></template>
+              @click="confirmDeletePhoto" :icon="Trash2Icon">
               {{ t('itinerary.journal.deletePhoto') }}
             </AuButton>
           </div>
@@ -234,7 +228,7 @@ function confirmDeletePhoto() {
         <UploadButton
           v-else
           :label="t('itinerary.journal.addPhoto')"
-          icon="mdi mdi-image-plus"
+          :icon="ImagePlusIcon"
           severity="secondary"
           outlined
           size="small"

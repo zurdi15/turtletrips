@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuIconButton, AuSelect, AuTextarea } from 'audhumla'
+import { CheckIcon, XIcon } from '@lucide/vue'
+import { AuButton, AuIcon, AuIconButton, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { flagEmoji } from '../../countries'
@@ -81,9 +82,7 @@ function confirm() {
           variant="ghost"
           size="sm"
           class="-mr-1.5 -mt-1.5"
-          @click="$emit('cancel')"
-        >
-          <template #icon><i class="pi pi-times" /></template>
+          @click="$emit('cancel')" :icon="XIcon">
         </AuIconButton>
       </div>
 
@@ -121,9 +120,7 @@ function confirm() {
           variant="primary"
           size="sm"
           :loading="saving"
-          @click="confirm"
-        >
-          <template #icon><i class="pi pi-check" /></template>
+          @click="confirm" :icon="CheckIcon">
           {{ t('common.actions.add') }}
         </AuButton>
       </div>

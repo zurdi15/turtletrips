@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { AuButton, AuCollapse, AuIconButton, AuMenu, AuSelect, type AuMenuEntry } from 'audhumla'
+import { ArrowLeftRightIcon, ChartPieIcon, EllipsisIcon, FileInputIcon, FileOutputIcon, PlusIcon, SlidersHorizontalIcon, TableIcon, UsersIcon, WalletIcon } from '@lucide/vue'
+import { AuButton, AuCollapse, AuIcon, AuIconButton, AuMenu, AuSelect, type AuMenuEntry } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import ClusterBtn from '../../components/ui/ClusterBtn.vue'
-import { fontIcon } from '../../utils/fontIcon'
 import ExpenseFormDialog from '../../components/expenses/ExpenseFormDialog.vue'
 import ExpenseImportDialog from '../../components/expenses/ExpenseImportDialog.vue'
 import EmptyState from '../../components/EmptyState.vue'
@@ -63,11 +63,11 @@ const showConverter = ref(false)
 
 // acciones secundarias de la barra: al menú, a la derecha de "Nuevo gasto"
 const actionItems = computed<AuMenuEntry[]>(() => [
-  { label: t('expenses.actions.importCsv'), icon: fontIcon('pi pi-file-import'), onSelect: () => (showImport.value = true) },
-  { label: t('expenses.actions.exportCsv'), icon: fontIcon('pi pi-file-export'), href: store.exportUrl(), download: true },
+  { label: t('expenses.actions.importCsv'), icon: FileInputIcon, onSelect: () => (showImport.value = true) },
+  { label: t('expenses.actions.exportCsv'), icon: FileOutputIcon, href: store.exportUrl(), download: true },
   {
     label: t('expenses.actions.converter'),
-    icon: fontIcon('pi pi-arrow-right-arrow-left'),
+    icon: ArrowLeftRightIcon,
     onSelect: () => (showConverter.value = true),
   },
 ])
@@ -88,9 +88,9 @@ const viewMode = ref<'table' | 'charts' | 'balances'>('table')
 const viewOptions = computed(
   () =>
     [
-      { value: 'table', label: t('expenses.view.table'), icon: 'pi pi-table' },
-      { value: 'charts', label: t('expenses.view.charts'), icon: 'pi pi-chart-pie' },
-      { value: 'balances', label: t('expenses.view.balances'), icon: 'pi pi-users' },
+      { value: 'table', label: t('expenses.view.table'), icon: TableIcon },
+      { value: 'charts', label: t('expenses.view.charts'), icon: ChartPieIcon },
+      { value: 'balances', label: t('expenses.view.balances'), icon: UsersIcon },
     ] as const,
 )
 
@@ -278,14 +278,12 @@ const {
          vista a la derecha (solo iconos en móvil); debajo, filtros y agrupar
          con su panel -->
     <div class="flex flex-wrap items-center gap-2 mb-3">
-      <AuButton variant="primary" @click="openNew">
-        <template #icon><i class="pi pi-plus" /></template>
+      <AuButton variant="primary" @click="openNew" :icon="PlusIcon">
         {{ $t('expenses.actions.newExpense') }}
       </AuButton>
       <AuMenu :items="actionItems" :title="$t('common.actions.more')">
         <template #trigger>
-          <AuIconButton :label="$t('common.actions.more')" variant="secondary" tooltip tooltip-side="bottom" class="shrink-0">
-            <template #icon><i class="pi pi-ellipsis-h" /></template>
+          <AuIconButton :label="$t('common.actions.more')" variant="secondary" tooltip tooltip-side="bottom" class="shrink-0" :icon="EllipsisIcon">
           </AuIconButton>
         </template>
       </AuMenu>
@@ -296,9 +294,7 @@ const {
           collapse-label
           :pressed="showFilters"
           :count="activeFilterCount || undefined"
-          @click="showFilters = !showFilters"
-        >
-          <template #icon><i class="pi pi-sliders-h" /></template>
+          @click="showFilters = !showFilters" :icon="SlidersHorizontalIcon">
           {{ $t('common.actions.filters') }}
         </AuButton>
         <AuSelect
@@ -327,7 +323,7 @@ const {
 
     <EmptyState
       v-if="!store.loading && !store.items.length"
-      icon="pi pi-wallet"
+      :icon="WalletIcon"
       :title="$t('expenses.empty.title')"
       :subtitle="$t('expenses.empty.subtitle')"
     />

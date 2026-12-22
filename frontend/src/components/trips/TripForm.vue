@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuIconButton, AuInput, AuMultiSelect, AuNumberInput, AuSelect } from 'audhumla'
+import { ImageIcon, LoaderCircleIcon, SearchIcon } from '@lucide/vue'
+import { AuButton, AuField, AuIcon, AuIconButton, AuInput, AuMultiSelect, AuNumberInput, AuSelect } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DateRangePicker from '../DateRangePicker.vue'
@@ -272,16 +273,12 @@ defineExpose({ validate, submit })
         <AuButton
           variant="secondary"
           :loading="uploadingCover"
-          @click="coverInput?.click()"
-        >
-          <template #icon><i class="pi pi-image" /></template>
+          @click="coverInput?.click()" :icon="ImageIcon">
           {{ trip.cover_url ? t('trips.form.changePhoto') : t('trips.form.uploadPhoto') }}
         </AuButton>
         <AuButton
           variant="secondary"
-          @click="togglePhotoSearch"
-        >
-          <template #icon><i class="pi pi-search" /></template>
+          @click="togglePhotoSearch" :icon="SearchIcon">
           {{ t('trips.form.searchOnline') }}
         </AuButton>
         <AuButton
@@ -320,9 +317,7 @@ defineExpose({ validate, submit })
             :label="$t('common.actions.search')"
             variant="primary"
             :loading="searchingPhotos"
-            @click="searchPhotos"
-          >
-            <template #icon><i class="pi pi-search" /></template>
+            @click="searchPhotos" :icon="SearchIcon">
           </AuIconButton>
         </div>
         <div v-if="photoResults.length" class="grid grid-cols-3 gap-2 max-h-60 overflow-y-auto">
@@ -339,7 +334,7 @@ defineExpose({ validate, submit })
               v-if="applyingPhoto === r.image_url"
               class="absolute inset-0 bg-black/40 flex items-center justify-center text-white"
             >
-              <i class="pi pi-spinner pi-spin" />
+              <AuIcon :icon="LoaderCircleIcon" class="animate-spin" />
             </span>
           </button>
         </div>

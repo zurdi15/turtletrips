@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { AuField, AuInput } from 'audhumla'
+
+import { AuField, AuIcon, AuInput } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormDialog from '../ui/FormDialog.vue'
 import type { LinkGroup } from '../../api/types'
-import { LINK_GROUP_ICONS } from '../../constants'
+import { LINK_GROUP_ICONS, linkGroupIcon } from '../../constants'
 import { useLinkGroupsStore } from '../../stores/linkGroups'
 import { useFormDialog } from '../../composables/useFormDialog'
 
@@ -62,7 +63,7 @@ const { saving, save } = useFormDialog<LinkGroup>({
           "
           @click="icon = name"
         >
-          <i :class="`mdi mdi-${name}`" />
+          <AuIcon :icon="linkGroupIcon(name)" />
         </button>
       </div>
     </AuField>

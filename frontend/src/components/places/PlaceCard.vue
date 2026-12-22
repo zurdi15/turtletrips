@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuChip, AuIconButton, AuTooltip } from 'audhumla'
+import { CircleCheckIcon, CircleIcon, ExternalLinkIcon, StarIcon } from '@lucide/vue'
+import { AuChip, AuIcon, AuIconButton, AuTooltip } from 'audhumla'
 import { useI18n } from 'vue-i18n'
 import RowActions from '../ui/RowActions.vue'
 import EntityLink from '../trip/EntityLink.vue'
@@ -39,14 +40,14 @@ defineEmits<{ select: []; edit: []; remove: []; 'toggle-visited': [] }>()
         :class="{ 'ring-2 ring-emerald-400': place.visited }"
         :style="{ background: PLACE_CATEGORY_COLORS[place.category] }"
       >
-        <i :class="PLACE_CATEGORY_ICONS[place.category]" class="text-sm" />
+        <AuIcon :icon="PLACE_CATEGORY_ICONS[place.category]" />
       </span>
       <div class="flex-1 min-w-0">
         <!-- min-h igual al icono (h-9): el nombre queda centrado a su altura -->
         <div class="flex items-center gap-2 flex-wrap min-h-9">
           <span class="font-medium">{{ place.name }}</span>
           <AuTooltip v-if="place.priority > 0" :content="t('places.mustSee')" side="top">
-            <i class="pi pi-star-fill text-amber-400 text-xs" />
+            <AuIcon :icon="StarIcon" class="text-amber-400" />
           </AuTooltip>
           <AuChip
             :style="{
@@ -90,7 +91,7 @@ defineEmits<{ select: []; edit: []; remove: []; 'toggle-visited': [] }>()
           class="text-xs text-info hover:underline"
           @click.stop
         >
-          <i class="pi pi-external-link text-3xs" /> {{ t('places.card.link') }}
+          <AuIcon :icon="ExternalLinkIcon" /> {{ t('places.card.link') }}
         </a>
       </div>
       <!-- .stop: las acciones no deben seleccionar la tarjeta -->
@@ -105,9 +106,7 @@ defineEmits<{ select: []; edit: []; remove: []; 'toggle-visited': [] }>()
                 variant="ghost"
                 size="sm"
                 :class="place.visited ? 'text-success' : ''"
-                @click="$emit('toggle-visited')"
-              >
-              <template #icon><i :class="place.visited ? 'pi pi-check-circle' : 'pi pi-circle'" /></template>
+                @click="$emit('toggle-visited')" :icon="place.visited ? CircleCheckIcon : CircleIcon">
             </AuIconButton>
             </AuTooltip>
           </template>

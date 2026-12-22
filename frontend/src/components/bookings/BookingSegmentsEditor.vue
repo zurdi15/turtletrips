@@ -97,7 +97,8 @@ export function rowRangeInvalid(row: SegmentRow): boolean {
 </script>
 
 <script setup lang="ts">
-import { AuAutoComplete, AuButton, AuField, AuIconButton, AuInput } from 'audhumla'
+import { ArrowLeftRightIcon, PlusIcon, XIcon } from '@lucide/vue'
+import { AuAutoComplete, AuButton, AuField, AuIcon, AuIconButton, AuInput } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TimeField from '../ui/TimeField.vue'
@@ -180,9 +181,7 @@ const overlapAt = computed(() =>
           variant="ghost"
           size="sm"
           v-if="rows.length > 1"
-          @click="removeRow(index)"
-        >
-          <template #icon><i class="pi pi-times" /></template>
+          @click="removeRow(index)" :icon="XIcon">
         </AuIconButton>
       </div>
       <div class="grid grid-cols-2 gap-3">
@@ -266,18 +265,14 @@ const overlapAt = computed(() =>
       <AuButton
         variant="ghost"
         size="sm"
-        @click="addRow"
-      >
-        <template #icon><i class="pi pi-plus" /></template>
+        @click="addRow" :icon="PlusIcon">
         {{ t('bookings.form.segments.add') }}
       </AuButton>
       <AuButton
         variant="ghost"
         size="sm"
         v-if="canAddReturn"
-        @click="addReturn"
-      >
-        <template #icon><i class="mdi mdi-swap-horizontal" /></template>
+        @click="addReturn" :icon="ArrowLeftRightIcon">
         {{ t('bookings.form.segments.addReturn') }}
       </AuButton>
     </div>

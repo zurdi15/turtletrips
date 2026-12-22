@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuAutoComplete, AuCheckbox, AuField, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
+import { MapPinIcon, StarIcon } from '@lucide/vue'
+import { AuAutoComplete, AuCheckbox, AuField, AuIcon, AuInput, AuNumberInput, AuSelect, AuTextarea } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormDialog from '../ui/FormDialog.vue'
@@ -104,7 +105,7 @@ function onGeocodeSelect(r: GeocodeResult) {
       />
       <template #hint>
         <p v-if="lat != null && lon != null" class="text-xs text-ink-faint">
-          <i class="pi pi-map-marker text-3xs" /> {{ lat.toFixed(5) }}, {{ lon.toFixed(5) }}
+          <AuIcon :icon="MapPinIcon" /> {{ lat.toFixed(5) }}, {{ lon.toFixed(5) }}
         </p>
       </template>
     </AuField>
@@ -145,7 +146,7 @@ function onGeocodeSelect(r: GeocodeResult) {
     <div class="flex items-center gap-6">
       <label class="flex items-center gap-2 text-sm">
         <AuCheckbox v-model="mustSee" /> {{ t('places.mustSee') }}
-        <i class="pi pi-star-fill text-amber-400 text-xs" />
+        <AuIcon :icon="StarIcon" class="text-amber-400" />
       </label>
       <label class="flex items-center gap-2 text-sm">
         <AuCheckbox v-model="visited" /> {{ t('places.form.visited') }}

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuTooltip } from 'audhumla'
+import { InfoIcon } from '@lucide/vue'
+import { AuIcon, AuTooltip } from 'audhumla'
 defineProps<{
   title: string
   /** texto del tooltip informativo (icono ⓘ junto al título) */
@@ -16,7 +17,7 @@ defineProps<{
         class="text-ink-faint hover:text-ink-secondary transition-colors"
         :aria-label="$t('common.pageHeader.infoAria', { title: title.toLowerCase() })"
       >
-      <i class="pi pi-info-circle" />
+      <AuIcon :icon="InfoIcon" />
     </button>
     </AuTooltip>
     <span v-if="$slots.actions" class="flex-1" />

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCheckbox, AuNumberInput } from 'audhumla'
+import { BanknoteIcon, EqualIcon, PercentIcon, UsersIcon } from '@lucide/vue'
+import { AuButton, AuCheckbox, AuIcon, AuNumberInput } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ClusterBtn from './ui/ClusterBtn.vue'
@@ -36,9 +37,9 @@ watch(
 const modeOptions = computed(
   () =>
     [
-      { value: 'equal', label: t('expenses.split.mode.equal'), icon: 'pi pi-equals' },
-      { value: 'amount', label: t('expenses.split.mode.amount'), icon: 'pi pi-money-bill' },
-      { value: 'percent', label: t('expenses.split.mode.percent'), icon: 'pi pi-percentage' },
+      { value: 'equal', label: t('expenses.split.mode.equal'), icon: EqualIcon },
+      { value: 'amount', label: t('expenses.split.mode.amount'), icon: BanknoteIcon },
+      { value: 'percent', label: t('expenses.split.mode.percent'), icon: PercentIcon },
     ] as const,
 )
 
@@ -132,7 +133,7 @@ function fmt(v: number): string {
   <div class="rounded-lg bg-surface-soft border border-line p-3">
     <div class="flex items-center gap-2">
       <span class="text-sm text-ink-secondary">
-        <i class="pi pi-users text-xs mr-1" />{{ $t('expenses.split.title') }} {{ summary }}
+        <AuIcon :icon="UsersIcon" class="mr-1" />{{ $t('expenses.split.title') }} {{ summary }}
       </span>
       <span class="flex-1" />
       <AuButton

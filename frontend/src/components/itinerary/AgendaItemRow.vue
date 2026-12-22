@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuTooltip } from 'audhumla'
+import { ArrowDownIcon, MenuIcon, TramFrontIcon } from '@lucide/vue'
+import { AuIcon, AuTooltip } from 'audhumla'
 import RowActions from '../ui/RowActions.vue'
 import EntityLink from '../trip/EntityLink.vue'
 import ForecastChip from './ForecastChip.vue'
@@ -43,8 +44,8 @@ defineEmits<{ edit: []; remove: [] }>()
         transfer.covered ? 'text-info' : transfer.longHaul ? 'text-warn-strong' : 'text-ink-faint'
       "
       >
-      <i class="mdi mdi-arrow-down-thin" />
-      <i :class="transfer.covered ? 'mdi mdi-plane-train' : TRANSFER_MODE_ICONS[transferMode ?? 'walk']" />
+      <AuIcon :icon="ArrowDownIcon" />
+      <AuIcon :icon="transfer.covered ? TramFrontIcon : TRANSFER_MODE_ICONS[transferMode ?? 'walk']" />
       <span class="tabular-nums">
         {{ formatKm(transfer.km, intlLocale()) }}
         <template v-if="!transfer.covered"> · {{ formatMinutes(transfer.minutes) }}</template>
@@ -52,10 +53,7 @@ defineEmits<{ edit: []; remove: [] }>()
     </div>
     </AuTooltip>
     <div class="flex items-center gap-3 px-4 py-2.5">
-      <i
-        v-if="!readonly"
-        class="pi pi-bars drag-handle cursor-grab text-ink-disabled group-hover:text-ink-faint"
-      />
+      <AuIcon :icon="MenuIcon" v-if="!readonly" class="drag-handle cursor-grab text-ink-disabled group-hover:text-ink-faint" />
       <div class="flex-1 min-w-0" :class="readonly ? '' : 'ml-1'">
         <!-- hora y tiempo en su propia fila (no columna): sin ellos no se
              reserva espacio, y el título se queda con todo el ancho (con el

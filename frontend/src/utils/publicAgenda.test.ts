@@ -1,3 +1,4 @@
+import { HourglassIcon, TriangleAlertIcon } from '@lucide/vue'
 import { describe, expect, it, vi } from 'vitest'
 import type { Booking, ItineraryItem, Place } from '../api/types'
 
@@ -125,7 +126,7 @@ describe('buildPublicDay', () => {
       title: 'DOH · 3 h 25 min',
       place: null,
       tone: 'info',
-      icon: 'mdi mdi-timer-sand',
+      icon: HourglassIcon,
     })
   })
 
@@ -148,7 +149,7 @@ describe('buildPublicDay', () => {
       places,
       t,
     )
-    expect(rows[0]).toMatchObject({ tone: 'warn', icon: 'mdi mdi-alert-outline' })
+    expect(rows[0]).toMatchObject({ tone: 'warn', icon: TriangleAlertIcon })
   })
 
   it('las filas de transporte llevan tipo y horas estructuradas', () => {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuTooltip } from 'audhumla'
+import { DropletsIcon } from '@lucide/vue'
+import { AuIcon, AuTooltip } from 'audhumla'
 import type { DayForecast } from '../../api/types'
 import { RAIN_ALERT_PCT, weatherIcon } from '../../utils/weather'
 
@@ -10,7 +11,7 @@ defineProps<{ forecast: DayForecast }>()
 
 <template>
   <span class="inline-flex items-center gap-1.5 text-xs whitespace-nowrap">
-    <i :class="weatherIcon(forecast.weather_code)" class="text-sm" />
+    <AuIcon :icon="weatherIcon(forecast.weather_code)" size="sm" />
     <span class="tabular-nums">
       {{ Math.round(forecast.t_max) }}° / {{ Math.round(forecast.t_min) }}°
     </span>
@@ -18,7 +19,7 @@ defineProps<{ forecast: DayForecast }>()
       <span
         class="text-info"
       >
-      <i class="mdi mdi-water text-2xs" />{{ forecast.precip_prob }}%
+      <AuIcon :icon="DropletsIcon" size="xs" />{{ forecast.precip_prob }}%
     </span>
     </AuTooltip>
   </span>

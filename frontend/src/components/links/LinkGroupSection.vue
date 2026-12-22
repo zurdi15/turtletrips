@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { AuIconButton, AuTooltip } from 'audhumla'
+import { InboxIcon, MenuIcon, PlusIcon } from '@lucide/vue'
+import { AuIcon, AuIconButton, AuTooltip } from 'audhumla'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
 import LinkRow from './LinkRow.vue'
 import type { LinkGroup, TripLink } from '../../api/types'
-import { LINK_GROUP_ICONS } from '../../constants'
+import { linkGroupIcon } from '../../constants'
 import RowActions from '../ui/RowActions.vue'
 
 defineProps<{
@@ -27,7 +28,6 @@ defineEmits<{
   reorder: []
 }>()
 const { t } = useI18n()
-const DEFAULT_ICON = LINK_GROUP_ICONS[0]
 </script>
 
 <template>
@@ -38,14 +38,9 @@ const DEFAULT_ICON = LINK_GROUP_ICONS[0]
     >
       <!-- asa del drag & drop de BLOQUES (el <draggable> exterior vive en la pestaña) -->
       <AuTooltip v-if="group && reorderable" :content="t('links.dragHint')" side="top">
-        <i
-          class="pi pi-bars text-xs text-ink-faint hover:text-ink-secondary tt-group-handle cursor-grab active:cursor-grabbing"
-        />
+        <AuIcon :icon="MenuIcon" class="text-ink-faint hover:text-ink-secondary tt-group-handle cursor-grab active:cursor-grabbing" />
       </AuTooltip>
-      <i
-        :class="group ? `mdi mdi-${group.icon ?? DEFAULT_ICON}` : 'mdi mdi-tray'"
-        class="text-lg text-ink-muted leading-none"
-      />
+      <AuIcon :icon="group ? linkGroupIcon(group.icon) : InboxIcon" size="lg" class="text-ink-muted leading-none" />
       <h3 class="flex-1 font-semibold text-ink truncate text-sm">
         {{ group?.name ?? t('links.noGroup') }}
       </h3>
@@ -57,9 +52,7 @@ const DEFAULT_ICON = LINK_GROUP_ICONS[0]
           :label="t('links.addHere')"
           variant="ghost"
           size="sm"
-          @click="$emit('add')"
-        >
-        <template #icon><i class="pi pi-plus" /></template>
+          @click="$emit('add')" :icon="PlusIcon">
       </AuIconButton>
       </AuTooltip>
       <RowActions v-if="group" always @edit="$emit('edit')" @remove="$emit('remove')" />

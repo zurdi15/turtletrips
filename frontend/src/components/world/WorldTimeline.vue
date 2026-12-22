@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { HistoryIcon } from '@lucide/vue'
 import { AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import EmptyState from '../EmptyState.vue'
@@ -52,7 +53,7 @@ function showsCountry(year: number, place: WorldPlace): boolean {
 <template>
   <EmptyState
     v-if="!segments.length"
-    icon="pi pi-history"
+    :icon="HistoryIcon"
     :title="$t('world.timeline.emptyTitle')"
     :subtitle="$t('world.timeline.emptySubtitle')"
   />
